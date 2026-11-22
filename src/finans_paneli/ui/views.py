@@ -45,6 +45,8 @@ class View:
     cfg: EvalConfig
     deviations: list[str]
     obs_age_days: int
+    full: pd.DataFrame              # bitiş tarihine kadar TÜM geçmiş (olasılıksal model bunu kullanır)
+    day_open: bool                  # sağlayıcının "kapanışı" aslında gün başı fiyatı
 
     @property
     def last_obs(self) -> pd.Timestamp:
@@ -75,16 +77,8 @@ def plot(fig, key: str) -> None:
     st.plotly_chart(fig, width="stretch", theme=None, config=charts.CONFIG, key=key)
 
 
-# ---------------------------------------------------------------- Tahmin
-def before_run(v: View) -> None:
-    recent = v.df.loc[v.df.index >= v.last_obs - pd.Timedelta(days=365)]
-    plot(charts.price_chart(recent, None, v.decimals, False, height=220), "overview_price")
-    ui.note(f"Son bir yıl, {v.basis_text} ({v.currency}). Tahmin, geçmiş testle birlikte üretilir: son "
-            f"%{v.cfg.holdout_frac * 100:.0f} test dönemidir ve her geçmiş tahmin yalnızca o gün bilinen "
-            "veriyle yapılır. Hesap genellikle 30–60 saniye sürer.")
-
-
-def forecast(v: View, ev: EvaluationResult) -> None:
+# ---------------------------------------------------------------- Klasik modeller ve TDA karşılaştırması
+def classic_forecast(v: View, ev: EvaluationResult) -> None:
     info = ev.info
     h = info["horizon"]
     cal = analysis.horizon_calendar(v.price.index, h).get("medyan")
@@ -93,7 +87,7 @@ def forecast(v: View, ev: EvaluationResult) -> None:
     hi = next(c for c in ev.forecast.columns if c.startswith("Ampirik aralık üst"))
     d = v.decimals
 
-    st.subheader("Tahmin")
+    st.markdown("**Klasik modellerin nokta tahminleri**")
     ui.facts([
         ("Son gözlem", fmt.day(info["last_date"])),
         ("Ufuk", f"{h} işlem günü" + (f" (≈{cal:.0f} takvim)" if cal else "")),
@@ -129,12 +123,12 @@ def forecast(v: View, ev: EvaluationResult) -> None:
                 "gerçekleşen kapsamıdır. Bir güven yüzdesi değildir.")
 
 
-def test_results(v: View, ev: EvaluationResult) -> None:
+def classic_results(v: View, ev: EvaluationResult) -> None:
     info = ev.info
     m = ev.metrics[ev.metrics["Dönem"] == "Test"].set_index("Model")
     ref = m.loc[NAIVE, "MAE (%)"]
 
-    st.subheader("Geçmiş test başarısı")
+    st.markdown("**Klasik modellerin test ölçüleri**")
     ui.facts([("Test dönemi", f"{fmt.day(info['test_range'][0])} – {fmt.day(info['test_range'][1])}"),
               ("Tahmin sayısı", fmt.num(info["test_n"], 0)),
               ("Dönemde yükseliş oranı", fmt.pct(info["test_up_share"], 1))])
@@ -195,7 +189,7 @@ def tda_effect(ev: EvaluationResult) -> None:
     gain = t["MAE farkı (TDA'sız − TDA'lı, puan)"]
     p, stat = t["DM p (yaklaşık)"], t["DM (HLN, >0 TDA lehine)"]
 
-    st.subheader("TDA'nın ölçülen katkısı")
+    st.markdown("**Bu varlıkta, aynı ML yöntemiyle**")
     if np.isfinite(p) and p < 0.05 and stat > 0:
         ui.finding("TDA katkısı değerlendirildi: test döneminde TDA'lı modelin kare hatası istatistiksel olarak "
                    "daha düşük görünüyor. İç içe modeller nedeniyle bu kesin kanıt değildir.")
@@ -228,16 +222,23 @@ def tda_effect(ev: EvaluationResult) -> None:
         ui.bullets([*DM_CAVEATS, "Fark mutlak hatayı, DM kare hatayı kullanır; işaretleri farklı olabilir."])
 
 
-def limitations(v: View, ev: EvaluationResult) -> None:
+def limitations(v: View, ev: EvaluationResult | None) -> None:
     items = [
+        "Model fiyatın yönünü veya seviyesini değil, olası hareketin büyüklüğünü öngörür. Orta değer "
+        "“fiyat değişmez” varsayımından daha isabetli değildir.",
+        "%90 aralık, 10 durumun yaklaşık 1'inde aşılır. Aşıldığında ne kadar aşılacağını söylemez.",
         f"{v.res.provider_label}: gecikme ve düzeltmeler sağlayıcıya bağlıdır.",
         "Hedef toplam getiri fiyatındandır. Ufuk içinde temettü veya bölünme olursa borsada görülen fiyat "
         "tahminden farklı olur." if v.quality.price_basis == PRICE_ADJUSTED else
         "Ham kapanış kullanıldı: temettü günlerindeki düşüşler getiri olarak görünür.",
-        f"TDA yalnızca son {fmt.num(v.max_windows, 0)} pencere için hesaplanır; karşılaştırma bu tarihlerle sınırlıdır.",
-        "Modeller yalnızca bu varlığın geçmiş fiyatlarını kullanır; haber, makro veri ve diğer piyasalar girmez.",
-        "Geçmiş test başarısı geleceği garanti etmez; rejim değişimleri sonuçları bozabilir.",
+        "Yalnızca bu varlığın geçmiş fiyatları kullanılır: bilanço, haber, seçim, faiz kararı ve ani kur "
+        "politikası değişiklikleri önceden görülemez.",
+        "Geçmiş test başarısı geleceği garanti etmez; rejim değişimleri aralıkları bozabilir.",
+        "Olasılıksal model tüm geçmişi kullanır; Ayarlar'daki başlangıç tarihi ve model ayarları yalnızca "
+        "klasik model karşılaştırmasını etkiler.",
     ]
+    if ev is not None:
+        items.append(f"TDA karşılaştırması yalnızca son {fmt.num(v.max_windows, 0)} pencereyle sınırlıdır.")
     if "vadeli" in v.asset.instrument_type.lower() or v.res.meta.get("instrumentType") == "FUTURE":
         items.append("Sürekli ön vade serisidir; vade geçişindeki sıçramalar getiri olarak görünür.")
     if v.asset.provider == "derived":
@@ -249,7 +250,7 @@ def limitations(v: View, ev: EvaluationResult) -> None:
 
     st.subheader("Veri ve model sınırlamaları")
     ui.bullets(items)
-    for message in ev.messages:
+    for message in ev.messages if ev is not None else []:
         ui.note(message)
 
 

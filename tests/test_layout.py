@@ -52,7 +52,7 @@ def test_no_horizontally_scrolling_or_dragged_components(full_page):
     assert len(at.slider) == 0 and len(at.select_slider) == 0
     assert len(at.sidebar.children) == 0
     plots = at.get("plotly_chart")
-    assert len(plots) >= 8
+    assert len(plots) >= 10
     for element in plots:
         layout = json.loads(element.proto.spec)["layout"]
         assert layout["dragmode"] is False
@@ -129,3 +129,24 @@ def test_turkish_number_format(value, decimals, signed, expected):
 def test_turkish_percent_and_date_format():
     assert fmt.pct(0.69, signed=True) == "+%0,69" and fmt.pct(-1.9) == "−%1,90"
     assert fmt.day(pd.Timestamp("2026-11-20")) == "20.11.2026"
+
+
+def test_forecast_needs_no_button_and_claims_no_direction():
+    at = AppTest.from_file(APP, default_timeout=120)
+    at.run()
+    at.toggle(key="demo").set_value(True).run()
+    assert not at.exception
+    html = page_html(at)
+    assert 'data-field="interval90"' in html and any(b.key == "run_models" for b in at.button)
+    assert "yön öngörüsünde beceri bulunamadı" in html
+    for banned in ("yükseliş olasılığı", "düşüş olasılığı", ">al<", ">sat<", "güçlü al"):
+        assert banned not in html.lower()
+
+
+def test_horizon_changes_the_interval():
+    at = AppTest.from_file(APP, default_timeout=120)
+    at.run()
+    at.toggle(key="demo").set_value(True).run()
+    first = page_html(at).split('data-field="interval90">')[1].split("<")[0]
+    at.selectbox(key="horizon").set_value(20).run()
+    assert page_html(at).split('data-field="interval90">')[1].split("<")[0] != first

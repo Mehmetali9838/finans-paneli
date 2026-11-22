@@ -227,6 +227,15 @@ Zaman damgaları borsanın yerel saat dilimine çevrilip takvim gününe indirge
 sonuncu tutulur ve sayılır. Fiyatı eksik/sıfır/negatif satırlar çıkarılır ve sayılır; **eksik günler
 doldurulmaz**, 4 günden uzun boşluklar listelenir. |günlük log getiri| > %20 olan günler işaretlenir.
 
+## Tahmin: olasılıksal v1
+
+Panelin ana tahmini fiyat aralığıdır (%50/80/90); düğmesiz ve bir saniyenin altında gelir. Yön tahmini yoktur.
+Model kilitlendikten sonra 90 görülmemiş varlıkta doğrulandı: çalkantılı dönemde %90 aralığın tutma oranı (5 gün) %81,9 → %90,3.
+Yöntem, kanıt, sınırlar ve kaynaklar: [docs/TAHMIN_YONTEMI.md](docs/TAHMIN_YONTEMI.md).
+
+Referans / AR(p) / ML / ML+TDA karşılaştırması Tahmin sekmesinde ayrı düğmededir. Aşağıdaki "Yöntem" ve
+"Sabit değerlendirme sonuçları" bölümleri o karşılaştırmayı anlatır.
+
 ## Yöntem
 
 **Hedef:** `y_t = ln(P_{t+h} / P_t)`, h ∈ {1, 5, 20} **gözlem**, yani o varlığın kendi işlem takviminde

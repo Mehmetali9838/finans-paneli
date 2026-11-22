@@ -39,15 +39,15 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/catalog.py": {
-    "mtime": 1795259603.8629024,
-    "seen": 1795260338.8964155,
-    "ast_hash": "03882baa1be9b79655d1923cdfe0a9cf",
+    "mtime": 1795352502.506036,
+    "seen": 1795354482.3508217,
+    "ast_hash": "30ee066dd02f247c7c0fab7f0e68815d",
     "semantic_hash": ""
   },
   "src/finans_paneli/cleaning.py": {
-    "mtime": 1795341630.502872,
-    "seen": 1795342353.9685252,
-    "ast_hash": "98f5a16a9ccb3291990dd184f960bc32",
+    "mtime": 1795352775.3886726,
+    "seen": 1795354482.3508217,
+    "ast_hash": "e1940c49b77375920e0803e86b0b61d4",
     "semantic_hash": ""
   },
   "src/finans_paneli/data.py": {
@@ -111,15 +111,15 @@
     "semantic_hash": ""
   },
   "app.py": {
-    "mtime": 1795344018.9165418,
-    "seen": 1795344657.5957236,
-    "ast_hash": "02c2253a8752a93240495e780b003f5e",
+    "mtime": 1795354477.0441756,
+    "seen": 1795354482.3508217,
+    "ast_hash": "7beeda69fd7c09393468b33648e56d21",
     "semantic_hash": ""
   },
   "src/finans_paneli/charts.py": {
-    "mtime": 1795344136.536352,
-    "seen": 1795344657.5957236,
-    "ast_hash": "39a3125aa4056ffa64d29530ae7fb021",
+    "mtime": 1795353877.7985647,
+    "seen": 1795354482.3508217,
+    "ast_hash": "05e4b48e3e2adae62a0640a407f0e465",
     "semantic_hash": ""
   },
   "tests/test_app.py": {
@@ -165,9 +165,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795350893.0328524,
-    "seen": 1795350896.672131,
-    "ast_hash": "a6dd57724924be1beebf629d2d7fcf94",
+    "mtime": 1795354477.0441756,
+    "seen": 1795354482.3508217,
+    "ast_hash": "1acdb44503d411f1df42ec0d030d6176",
     "semantic_hash": ""
   },
   "scripts/check_network.py": {
@@ -189,9 +189,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/catalog_store.py": {
-    "mtime": 1795259603.9334145,
-    "seen": 1795260338.8964155,
-    "ast_hash": "9ecc4c63bd49b54630f1ce382a352d45",
+    "mtime": 1795354671.052489,
+    "seen": 1795354676.066823,
+    "ast_hash": "7281aa01950f427d16a156f9c6d8a27f",
     "semantic_hash": ""
   },
   "src/finans_paneli/errors.py": {
@@ -207,9 +207,9 @@
     "semantic_hash": ""
   },
   "tests/test_catalog_store.py": {
-    "mtime": 1795260023.1556127,
-    "seen": 1795260338.897761,
-    "ast_hash": "5dc4e92898bb1ff2fd6ffd7b7cfbc238",
+    "mtime": 1795354670.1024594,
+    "seen": 1795354676.066823,
+    "ast_hash": "0c8ced02ef34bda678b090f120f0edc7",
     "semantic_hash": ""
   },
   "tests/test_search_and_fetch.py": {
@@ -225,9 +225,9 @@
     "semantic_hash": ""
   },
   "GRAPHIFY_LOG.md": {
-    "mtime": 1795344458.4286346,
-    "seen": 1795344657.5957236,
-    "ast_hash": "f6d4fac8b727e4e04ee012b5bb77c6c1",
+    "mtime": 1795354477.090388,
+    "seen": 1795354482.3508217,
+    "ast_hash": "06edb97dd866a06e1f086a426388c299",
     "semantic_hash": ""
   },
   "data/catalog/local_catalog.json": {
@@ -249,9 +249,9 @@
     "semantic_hash": ""
   },
   "scripts/evaluate_assets.py": {
-    "mtime": 1795341630.505408,
-    "seen": 1795342353.9685252,
-    "ast_hash": "10efd53efbff7dbc42403d767cd71ecc",
+    "mtime": 1795352367.104625,
+    "seen": 1795354482.3508217,
+    "ast_hash": "482b3aec0a89b17bbbac3e9c97034362",
     "semantic_hash": ""
   },
   "tests/test_audit.py": {
@@ -279,9 +279,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/components.py": {
-    "mtime": 1795344018.9150383,
-    "seen": 1795344657.5957236,
-    "ast_hash": "10ef087807ad05c6d5a5a3ab8a18f0e2",
+    "mtime": 1795353877.7995665,
+    "seen": 1795354482.3508217,
+    "ast_hash": "2f3568cfab92ece3f61e40ce73806c88",
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/fmt.py": {
@@ -291,21 +291,117 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/views.py": {
-    "mtime": 1795343827.7756567,
-    "seen": 1795344657.5957236,
-    "ast_hash": "a47e1a604696af47b7664072f857b5c6",
+    "mtime": 1795353877.7995665,
+    "seen": 1795354482.3508217,
+    "ast_hash": "8bdf1e9531332127016e79fe673221f8",
     "semantic_hash": ""
   },
   "tests/test_layout.py": {
-    "mtime": 1795343509.881468,
-    "seen": 1795344657.5957236,
-    "ast_hash": "21e40681f8802cf68a58f5eb896c54e7",
+    "mtime": 1795353877.8005702,
+    "seen": 1795354482.3508217,
+    "ast_hash": "85b076b7dabe00f5a604bf74de94bbe3",
     "semantic_hash": ""
   },
   "tests/ui_helpers.py": {
     "mtime": 1795343518.0179288,
     "seen": 1795344657.5957236,
     "ast_hash": "f6cb6b4a752a3c7ccb5abaa8811e0363",
+    "semantic_hash": ""
+  },
+  "config/protokol_olasiliksal_v1.json": {
+    "mtime": 1795353408.7224586,
+    "seen": 1795354482.3508217,
+    "ast_hash": "9f794d7d0dfd45d13afec9aecf65cfca",
+    "semantic_hash": ""
+  },
+  "reports/dogrulama_olasiliksal-v1__20261122-162204.json": {
+    "mtime": 1795353724.6176138,
+    "seen": 1795354482.3508217,
+    "ast_hash": "a1dbc8fa993b76f363e9c412d8edbaf7",
+    "semantic_hash": ""
+  },
+  "reports/gelistirme_olasiliksal__20261122-161341.json": {
+    "mtime": 1795353221.0611715,
+    "seen": 1795354482.3508217,
+    "ast_hash": "b19dec9ae1fd1060fe305add0469e93e",
+    "semantic_hash": ""
+  },
+  "scripts/confirm_forecast.py": {
+    "mtime": 1795353407.5685678,
+    "seen": 1795354482.3508217,
+    "ast_hash": "e27e60cd79fb0b3d344477e17d57bff8",
+    "semantic_hash": ""
+  },
+  "scripts/develop_forecast.py": {
+    "mtime": 1795353111.0948503,
+    "seen": 1795354482.3508217,
+    "ast_hash": "5d117b5e243cc97df18db94d5ae604d9",
+    "semantic_hash": ""
+  },
+  "scripts/fit_forecast_model.py": {
+    "mtime": 1795353323.3415318,
+    "seen": 1795354482.3508217,
+    "ast_hash": "e2b9873accbfd8c4f3fa5c6cf2408b84",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/model_data/olasiliksal_v1.json": {
+    "mtime": 1795353345.4606931,
+    "seen": 1795354482.3508217,
+    "ast_hash": "1cfc775da4394ed60233c25af75faa2c",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/probabilistic.py": {
+    "mtime": 1795353342.5036385,
+    "seen": 1795354482.3508217,
+    "ast_hash": "67fa8258ce1cdfb55f14618984811c44",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/ui/forecast_view.py": {
+    "mtime": 1795353876.831481,
+    "seen": 1795354482.3508217,
+    "ast_hash": "27ab78442edcb0493cec6726226294bd",
+    "semantic_hash": ""
+  },
+  "tests/test_adjusted_integrity.py": {
+    "mtime": 1795352295.9195871,
+    "seen": 1795354482.3508217,
+    "ast_hash": "da383026e4ad401bafb31129bdb3887a",
+    "semantic_hash": ""
+  },
+  "tests/test_forecast_scope.py": {
+    "mtime": 1795353877.1304162,
+    "seen": 1795354482.3508217,
+    "ast_hash": "335da0ec47fc76f74d7958ba8155a05e",
+    "semantic_hash": ""
+  },
+  "tests/test_no_trade_days.py": {
+    "mtime": 1795352296.16024,
+    "seen": 1795354482.3508217,
+    "ast_hash": "2b5db870bb99542b7e72e56ef8307217",
+    "semantic_hash": ""
+  },
+  "tests/test_probabilistic.py": {
+    "mtime": 1795353323.5448773,
+    "seen": 1795354482.3508217,
+    "ast_hash": "39eec61a4c26c68ab8778ffc8cd59364",
+    "semantic_hash": ""
+  },
+  "tests/test_report_safety.py": {
+    "mtime": 1795352295.5933647,
+    "seen": 1795354482.3508217,
+    "ast_hash": "2837a2ebd3d6aeee2ca36539adba3fd4",
+    "semantic_hash": ""
+  },
+  "tests/test_verification.py": {
+    "mtime": 1795352295.8599615,
+    "seen": 1795354482.3508217,
+    "ast_hash": "91d25e8c70c7a7c60f4da6ba0fdca470",
+    "semantic_hash": ""
+  },
+  "docs/TAHMIN_YONTEMI.md": {
+    "mtime": 1795354477.040303,
+    "seen": 1795354482.3508217,
+    "ast_hash": "8688e4cfae86ad65a87acfdb966533f8",
     "semantic_hash": ""
   }
 }

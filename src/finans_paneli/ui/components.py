@@ -53,7 +53,8 @@ def facts(items: Iterable[tuple[str, str]]) -> None:
 
 
 def quote(*, name: str, symbol: str, details: Sequence[str], last: str, currency: str,
-          change: float | None, date: str, state: str, warn: bool, note: str = "") -> None:
+          change: float | None, date: str, state: str, warn: bool, note: str = "",
+          date_label: str = "Son kapanış") -> None:
     chg = ""
     if not fmt.missing(change):
         cls = "fp-up" if change > 0 else "fp-down" if change < 0 else ""
@@ -66,7 +67,7 @@ def quote(*, name: str, symbol: str, details: Sequence[str], last: str, currency
         f'<div class="fp-meta">{meta}</div>{extra}</div>'
         f'<div class="fp-price"><strong data-field="last-price">{esc(last)}</strong>'
         f'<span class="fp-unit" data-field="currency">{esc(currency)}</span>{chg}'
-        f'<div class="fp-meta">Son kapanış <span data-field="last-date">{esc(date)}</span>'
+        f'<div class="fp-meta">{esc(date_label)} <span data-field="last-date">{esc(date)}</span>'
         f' · <span{state_cls}>{esc(state)}</span></div></div></div>')
 
 
@@ -84,6 +85,11 @@ def market_row(name: str, detail: str, price: str, unit: str, change: float | No
             f'<div class="fp-market-price">{esc(price)} <span class="fp-meta">{esc(unit)}</span></div>'
             f'<div class="fp-market-change {cls}">{esc(fmt.pct(change, signed=True))}</div>'
             f'<div class="fp-market-date">{esc(date)}</div></div>')
+
+
+def headline(label: str, value: str, unit: str) -> None:
+    st.html(f'<div class="fp-headline"><span>{esc(label)}</span>'
+            f'<strong data-field="interval90">{esc(value)}</strong><em>{esc(unit)}</em></div>')
 
 
 def finding(text: str) -> None:

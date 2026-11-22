@@ -52,3 +52,10 @@ Kod değiştikçe: `graphify update .` (AST, ücretsiz).
 |---|---|---|
 | Kapsam | `graphify query "app.py arayüz charts sekmeler tablo grafik streamlit sonuç ekranı"` | Sunum katmanı `app.py` + `charts.py` + `test_app.py` ile sınırlı → hesap modülleri değiştirilmeden `ui/` paketi eklendi. |
 | Güncelleme | `graphify update .` | `ui/components.py`, `ui/fmt.py`, `ui/views.py`, `tests/test_layout.py` eklendi. |
+
+## 2026-11-22 — Veri düzeltmeleri ve olasılıksal tahmin
+
+| Adım | Komut | Sonuç / nasıl kullanıldı |
+|---|---|---|
+| Etki | `graphify affected "with_verification()"`, `"result_record()"`, `"clean_prices()"` | Üç düzeltmenin çağıranları (`do_fetch`, rapor betiği, temizlik zinciri) belirlendi; her biri ayrı commit. |
+| Güncelleme | `graphify update .` | `probabilistic.py`, `ui/forecast_view.py`, geliştirme/doğrulama betikleri ve testleri eklendi. |

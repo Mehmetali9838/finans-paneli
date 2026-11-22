@@ -181,3 +181,54 @@ def forecast_ranges(fc: pd.DataFrame, last_price: float, lo_col: str, hi_col: st
     fig.update_xaxes(tickformat=f",.{decimals}f", hoverformat=f",.{decimals}f", nticks=6)
     fig.update_yaxes(range=[len(fc) - 0.6, -0.85], showgrid=False)
     return fig
+
+
+def _blue(alpha: float) -> str:
+    return f"rgba(57,135,229,{alpha})"
+
+
+def fan_chart(price: pd.Series, fc, decimals: int) -> go.Figure:
+    """Geçmiş + gelecekteki %50/%80/%90 bantları. Gelecekte takvim tarihi uydurulmaz: eksen işlem günüdür."""
+    h = fc.horizon
+    past = price.iloc[-{1: 15, 5: 40, 20: 90}.get(h, 40):]
+    x0 = np.arange(-len(past) + 1, 1)
+    x1 = np.arange(0, h + 1)
+    path = np.vstack([np.full(fc.quantiles.shape[1], fc.last_price), fc.last_price * np.exp(fc.quantiles)])
+    value = f"%{{y:,.{decimals}f}}"
+    fig = go.Figure()
+    for level, (lo, hi), alpha in ((90, (0, 18), 0.16), (80, (1, 17), 0.20), (50, (4, 14), 0.30)):
+        fig.add_trace(go.Scatter(x=x1, y=path[:, hi], mode="lines", line=dict(width=0), showlegend=False,
+                                 hoverinfo="skip"))
+        fig.add_trace(go.Scatter(x=x1, y=path[:, lo], mode="lines", line=dict(width=0), fill="tonexty",
+                                 fillcolor=_blue(alpha), name=f"%{level}", hoverinfo="skip"))
+    fig.add_trace(go.Scatter(x=x1, y=path[:, 9], mode="lines", name="Orta değer", hovertemplate=value,
+                             line=dict(color=TEXT, width=1, dash="dot")))
+    fig.add_trace(go.Scatter(x=x0, y=past, mode="lines", showlegend=False, name="Gerçekleşen",
+                             customdata=[fmt.day(d) for d in past.index],
+                             hovertemplate="%{customdata}<br>" + value + "<extra></extra>",
+                             line=dict(color="#f4f4f4", width=1.8)))
+    fig.add_vline(x=0, line=dict(color=AXIS, width=1))
+    fig = _layout(fig, 232, legend=True)
+    fig.update_layout(legend=dict(traceorder="reversed"))
+    first = int(x0[0])
+    ticks = [first, first // 2, 0, h]
+    labels = [fmt.day(past.index[t - first])[:5] for t in ticks[:3]] + [f"+{h} gün"]
+    fig.update_xaxes(tickvals=ticks, ticktext=labels, showgrid=False)
+    fig.update_yaxes(side="right", tickformat=f",.{decimals}f", nticks=6)
+    return fig
+
+
+def band_history(t: pd.DataFrame) -> go.Figure:
+    """Geçmişte verilen aralıklar ve gerçekleşen getiri."""
+    fig = go.Figure()
+    for level, alpha in ((90, 0.18), (80, 0.24)):
+        fig.add_trace(go.Scatter(x=t.index, y=t[f"ust{level}"] * 100, mode="lines", line=dict(width=0),
+                                 showlegend=False, hoverinfo="skip"))
+        fig.add_trace(go.Scatter(x=t.index, y=t[f"alt{level}"] * 100, mode="lines", line=dict(width=0),
+                                 fill="tonexty", fillcolor=_blue(alpha), name=f"%{level} aralık",
+                                 hoverinfo="skip"))
+    out = ((t["y"] < t["alt90"]) | (t["y"] > t["ust90"])).to_numpy()
+    for mask, name, color, size in ((~out, "İçeride", MUTED, 2.5), (out, "Dışarıda", SLOTS[1], 4.5)):
+        fig.add_trace(go.Scatter(x=t.index[mask], y=t["y"].to_numpy()[mask] * 100, mode="markers", name=name,
+                                 marker=dict(color=color, size=size), hovertemplate="%{y:.2f}"))
+    return _layout(fig, 240, dates=True, legend=True)

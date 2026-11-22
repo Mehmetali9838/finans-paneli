@@ -25,6 +25,7 @@ import pandas as pd
 import streamlit as st
 
 from finans_paneli import analysis
+from finans_paneli import probabilistic
 from finans_paneli.catalog import SOURCE_USER, Asset
 from finans_paneli.catalog_store import load_catalog, with_verification
 from finans_paneli.cleaning import (PRICE_ADJUSTED, PRICE_RAW, clean_fetched, new_close_available,
@@ -38,7 +39,7 @@ from finans_paneli.search_service import (ONLINE_COOLDOWN, ONLINE_NOT_REQUESTED,
                                           ONLINE_SKIPPED_EXACT, ONLINE_UNAVAILABLE, SymbolSearchService)
 from finans_paneli.tda import MAX_WINDOW, PROFILES, TDAParams, rolling_tda_features
 from finans_paneli.ui import components as ui
-from finans_paneli.ui import fmt, views
+from finans_paneli.ui import fmt, forecast_view, views
 
 st.set_page_config(page_title="Finans Paneli", layout="wide", initial_sidebar_state="collapsed")
 ui.inject_css()
@@ -352,7 +353,11 @@ if len(df) < 30:
     st.error(f"Seçilen tarih aralığında yalnızca {len(df)} gözlem var; analiz için yetersiz.")
     st.stop()
 price = df["price"]
+history = full.loc[full.index <= pd.Timestamp(end)]
 view = views.View(
+    full=history,
+    day_open=bool(history["open"].iloc[-250:].notna().sum() >= 20 and res.meta.get("instrumentType") == "CURRENCY"
+                  and probabilistic.open_stamped(history).iloc[-1]),
     asset=asset, res=res, quality=quality, df=df, price=price, returns=analysis.log_returns(price),
     ppy=analysis.periods_per_year(full.index), currency=res.meta.get("currency") or asset.currency,
     horizon=horizon, tda_params=tda_params, profile=profile, max_windows=max_windows,
@@ -366,7 +371,9 @@ with h_quote:
     kind = asset.instrument_type
     if kind == "bilinmiyor":
         kind = f"sağlayıcı: {res.meta.get('instrumentType') or 'bilinmiyor'}"
-    details = [res.meta.get("fullExchangeName") or asset.exchange, asset.country, kind,
+    details = [asset.exchange if res.meta.get("instrumentType") == "CURRENCY"
+               else res.meta.get("fullExchangeName") or asset.exchange,
+               "" if asset.country == "—" else asset.country, kind,
                res.provider_label.split(" (")[0]]
     if asset.source == SOURCE_USER:
         details.append(asset.verification_text)
@@ -374,6 +381,7 @@ with h_quote:
     ui.quote(name=asset.name, symbol=asset.symbol, details=details,
              last=fmt.num(price.iloc[-1], view.decimals), currency=view.currency,
              change=float(price.iloc[-1] / price.iloc[-2] - 1) * 100, date=fmt.day(view.last_obs),
+             date_label="Gün başı kuru" if view.day_open else "Son kapanış",
              state=state, warn=warn, note=asset.note.split(". ")[0].rstrip(".") if asset.note else "")
 if not demo_mode:
     if h_refresh.button("Yenile", key="refresh", width="stretch",
@@ -420,6 +428,20 @@ def get_tda(compute: bool) -> pd.DataFrame | None:
     return feats
 
 
+def get_forecast() -> tuple[probabilistic.Forecast | None, probabilistic.Backtest | None, str]:
+    """Olasılıksal tahmin hızlıdır (< 1 sn); yine de veri + ufuk değişmedikçe yeniden hesaplanmaz."""
+    store_key = (res.provider, res.symbol, str(res.fetched_at), str(end), basis, horizon)
+    store = ss.setdefault("forecast_store", {})
+    if store_key not in store:
+        try:
+            value = (probabilistic.forecast(history, horizon, view.ppy),
+                     probabilistic.backtest(history, horizon), "")
+        except probabilistic.NotEnoughHistoryError as exc:
+            value = (None, None, str(exc))
+        bounded_put("forecast_store", store_key, value, 6)
+    return ss.forecast_store[store_key]
+
+
 def run_models() -> None:
     errors = ss.setdefault("eval_error", {})
     errors.pop(run_key, None)
@@ -442,25 +464,37 @@ tab_forecast, tab_price, tab_stats, tab_tda, tab_data = st.tabs(
     ["Tahmin", "Fiyat", "İstatistik", "TDA", "Veri ve kalite"], key="tabs")
 
 with tab_forecast:
+    fc, bt, why = get_forecast()
+    if end < today - timedelta(days=5):
+        st.info(f"Bitiş tarihi bugünden önce; tahmin {fmt.day(view.last_obs)} itibarıyladır.")
+    forecast_view.forecast(view, fc, why)
+    if fc is not None:
+        forecast_view.history(view, bt)
+        st.download_button("Tahmin kaydı (JSON)", mime="application/json", key="forecast_record",
+                           data=json.dumps(forecast_view.record(view, fc, bt), ensure_ascii=False,
+                                           indent=1).encode("utf-8"),
+                           file_name=f"tahmin_{res.symbol}_h{horizon}.json")
+
+    st.subheader("TDA'nın ölçülen katkısı")
+    ui.finding("TDA bu modele alınmadı: 2012–2022 geliştirme verisinde dağılım tahminine tutarlı katkısı "
+               "görülmedi (1 günde %1,34 → %1,12, 5 günde %0,94 → %0,86, 20 günde %0,20 → %0,32 kazanç).")
+    result = ss.get("eval_results", {}).get(run_key)
     if tda_error:
-        st.error("TDA ayarları geçersiz; tahmin için önce Ayarlar'dan düzeltin.")
+        st.error("TDA ayarları geçersiz; karşılaştırma için önce Ayarlar'dan düzeltin.")
+    elif result is None:
+        ui.note("Referans, AR(p), makine öğrenmesi ve makine öğrenmesi + TDA modellerini bu varlıkta aynı "
+                "tarihlerde karşılaştırabilirsiniz. Genellikle 30–60 saniye sürer.")
+        if st.button("Modelleri değerlendir ve TDA katkısını ölç", key="run_models"):
+            run_models()
+            st.rerun()
+        error = ss.get("eval_error", {}).get(run_key)
+        if error:
+            st.error(f"Karşılaştırma üretilmedi: {error}")
     else:
-        result = ss.get("eval_results", {}).get(run_key)
-        if result is None:
-            if st.button("Modelleri değerlendir ve tahmin üret", type="primary", key="run_models"):
-                run_models()
-                st.rerun()
-            error = ss.get("eval_error", {}).get(run_key)
-            if error:
-                st.error(f"Tahmin üretilmedi: {error}")
-            views.before_run(view)
-        else:
-            if end < today - timedelta(days=5):
-                st.info(f"Bitiş tarihi bugünden önce; tahmin {fmt.day(view.last_obs)} itibarıyladır.")
-            views.forecast(view, result)
-            views.test_results(view, result)
-            views.tda_effect(result)
-            views.limitations(view, result)
+        views.tda_effect(result)
+        views.classic_forecast(view, result)
+        views.classic_results(view, result)
+    views.limitations(view, result)
 with tab_price:
     views.price(view)
 with tab_stats:
