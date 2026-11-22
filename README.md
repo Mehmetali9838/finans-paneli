@@ -202,6 +202,11 @@ model eğitiminde 2 ile sınırlı; Yahoo istekleri en fazla 2 eşzamanlı. Prof
 pencere sayısını (en son tarihler) sınırlar — yöntem değişmez; sınır dışı tarihlerde TDA özelliği
 NaN kalır ve model karşılaştırması bu ortak tarihlerle yapılır (panelde gösterilir).
 
+### İşlem olmayan günler
+Hisse/ETF'de hacmi 0, O=H=L=C ve önceki kapanışın aynısı olan satırlar (Yahoo'nun BIST tatil yer
+tutucuları) çıkarılır ve sayılır. 2026-11-22 öncesinde üretilen hisse sonuçları bu satırları işlem
+günü sayıyordu.
+
 ### Bozuk düzeltilmiş fiyat geçmişi
 `adj_close ≤ 0`, `adj_close > close × 1,01` veya `temettü ≥ önceki kapanış` görülürse o tarihten önceki
 düzeltilmiş geçmiş güvenilmez sayılır: düzeltilmiş fiyatla analize alınmaz ve panelde uyarılır

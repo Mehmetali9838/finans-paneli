@@ -14,6 +14,8 @@ if TYPE_CHECKING:
 # Seans sonu fiyatın kesinleştiği an değildir: BIST'te seans sonu 18:00, son fiyat ≈18:10
 # (kapanış seansı); ücretsiz veri ayrıca gecikmeli olabilir.
 CLOSE_FINAL_DELAY = pd.Timedelta(minutes=30)
+# İşlem yoksa fiyatın da olmadığı türler (vadelide uzlaşma fiyatı, endekste hesaplanan değer vardır)
+TRADED_ONLY = frozenset({"EQUITY", "ETF"})
 MAX_ADJ_RATIO = 1.01  # adj_close / close için kabul edilen üst sınır
 
 PRICE_ADJUSTED = "adj_close"
@@ -48,6 +50,7 @@ class QualityReport:
     incomplete_last_dropped: str = ""   # çıkarılan tamamlanmamış son günün tarihi (varsa)
     adjusted_invalid_rows: int = 0      # düzeltilmiş kapanışı güvenilmez olan baştaki satırlar
     adjusted_valid_from: pd.Timestamp | None = None
+    no_trade_removed: int = 0           # işlem olmayan gün satırları (tatil yer tutucusu)
 
     def adjustment_warning(self) -> str:
         if not self.adjusted_invalid_rows:
@@ -78,6 +81,7 @@ class QualityReport:
             ("Düzeltilmiş ≠ ham kapanış", "evet" if self.adj_differs_from_close else "hayır"),
             ("Kullanılan fiyat", PRICE_BASIS_TEXT[self.price_basis]),
             ("Tamamlanmamış son gün (çıkarıldı)", self.incomplete_last_dropped or "yok"),
+            ("İşlem olmayan gün (çıkarıldı)", f"{self.no_trade_removed}"),
             ("Bozuk düzeltilmiş fiyat geçmişi", self.adjustment_warning() or "yok"),
         ]
 
@@ -149,6 +153,22 @@ def adjusted_history_start(df: pd.DataFrame) -> int:
     return start
 
 
+def no_trade_days(df: pd.DataFrame) -> np.ndarray:
+    """Yahoo'nun tatil yer tutucuları: hacim 0, O=H=L=C ve önceki kapanışın aynısı.
+
+    BIST hisselerinde 2016–2019 resmî tatilleri böyle gelir; sahte sıfır getiri üretir ve "işlem günü"
+    ufkunu kaydırır. Hacim verisi hiç olmayan seride hiçbir satır işaretlenmez.
+    """
+    vol = df["volume"].to_numpy(float)
+    if not len(df) or not np.nanmedian(np.nan_to_num(vol)) > 0:
+        return np.zeros(len(df), dtype=bool)
+    o, h, lo, c = (df[k].to_numpy(float) for k in ("open", "high", "low", "close"))
+    tol = 1e-4 * np.abs(c)
+    flat = (np.abs(o - c) <= tol) & (np.abs(h - c) <= tol) & (np.abs(lo - c) <= tol)
+    unchanged = np.r_[False, np.abs(c[1:] - c[:-1]) <= tol[1:]]
+    return (vol == 0) & flat & unchanged
+
+
 def clean_fetched(res: FetchResult, basis: str = PRICE_ADJUSTED) -> tuple[pd.DataFrame, QualityReport]:
     """Sağlayıcı/önbellek sonucunu KENDİ çekilme anı ve seans bilgisiyle temizler.
 
@@ -157,12 +177,14 @@ def clean_fetched(res: FetchResult, basis: str = PRICE_ADJUSTED) -> tuple[pd.Dat
     """
     return clean_prices(res.data, res.meta.get("exchangeTimezoneName"), basis,
                         session_end=res.meta.get("session_end"), fetched_at=res.fetched_at,
-                        check_last_bar=res.provider != "derived")
+                        check_last_bar=res.provider != "derived",
+                        drop_no_trade=res.meta.get("instrumentType") in TRADED_ONLY)
 
 
 def clean_prices(raw: pd.DataFrame, tz: str | None = None, basis: str = PRICE_ADJUSTED,
                  session_end: str | None = None, fetched_at=None,
-                 check_last_bar: bool = True) -> tuple[pd.DataFrame, QualityReport]:
+                 check_last_bar: bool = True,
+                 drop_no_trade: bool = False) -> tuple[pd.DataFrame, QualityReport]:
     rep = QualityReport(rows_raw=len(raw))
     idx = pd.DatetimeIndex(raw.index)
     rep.source_timezone = str(idx.tz) if idx.tz is not None else (tz or "yok (tarih)")
@@ -177,6 +199,11 @@ def clean_prices(raw: pd.DataFrame, tz: str | None = None, basis: str = PRICE_AD
     if basis == PRICE_ADJUSTED and df["adj_close"].notna().sum() == 0:
         basis = PRICE_RAW
     rep.price_basis = basis
+
+    if drop_no_trade:
+        idle = no_trade_days(df)
+        rep.no_trade_removed = int(idle.sum())
+        df = df[~idle]
 
     valid_start = adjusted_history_start(df)
     if valid_start:
