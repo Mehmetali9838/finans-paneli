@@ -14,6 +14,7 @@ if TYPE_CHECKING:
 # Seans sonu fiyatın kesinleştiği an değildir: BIST'te seans sonu 18:00, son fiyat ≈18:10
 # (kapanış seansı); ücretsiz veri ayrıca gecikmeli olabilir.
 CLOSE_FINAL_DELAY = pd.Timedelta(minutes=30)
+MAX_ADJ_RATIO = 1.01  # adj_close / close için kabul edilen üst sınır
 
 PRICE_ADJUSTED = "adj_close"
 PRICE_RAW = "close"
@@ -45,6 +46,18 @@ class QualityReport:
     adj_differs_from_close: bool = False
     price_basis: str = PRICE_ADJUSTED
     incomplete_last_dropped: str = ""   # çıkarılan tamamlanmamış son günün tarihi (varsa)
+    adjusted_invalid_rows: int = 0      # düzeltilmiş kapanışı güvenilmez olan baştaki satırlar
+    adjusted_valid_from: pd.Timestamp | None = None
+
+    def adjustment_warning(self) -> str:
+        if not self.adjusted_invalid_rows:
+            return ""
+        until = (f"{self.adjusted_valid_from:%d.%m.%Y} öncesinde" if self.adjusted_valid_from is not None
+                 else "serinin tamamında")
+        action = ("Bu satırlar analize ve tahmine alınmadı." if self.price_basis == PRICE_ADJUSTED
+                  else "Ham kapanış kullanıldığı için analiz bu sütundan etkilenmiyor.")
+        return (f"Sağlayıcının düzeltilmiş kapanışı (adj_close) {until} bozuk "
+                f"({self.adjusted_invalid_rows} satır). {action}")
 
     def rows(self) -> list[tuple[str, str]]:
         fmt = lambda d: d.strftime("%Y-%m-%d") if d is not None else "—"  # noqa: E731
@@ -65,6 +78,7 @@ class QualityReport:
             ("Düzeltilmiş ≠ ham kapanış", "evet" if self.adj_differs_from_close else "hayır"),
             ("Kullanılan fiyat", PRICE_BASIS_TEXT[self.price_basis]),
             ("Tamamlanmamış son gün (çıkarıldı)", self.incomplete_last_dropped or "yok"),
+            ("Bozuk düzeltilmiş fiyat geçmişi", self.adjustment_warning() or "yok"),
         ]
 
 
@@ -115,6 +129,26 @@ def is_incomplete_last_bar(last_date: pd.Timestamp, tz: str | None, session_end:
     return day >= at.tz_convert(zone).normalize().tz_localize(None)
 
 
+def adjusted_history_start(df: pd.DataFrame) -> int:
+    """Düzeltilmiş kapanışın güvenilir olduğu ilk satırın konumu (0: tamamı güvenilir).
+
+    Geriye dönük düzeltme zincirleme olduğundan bir bozukluk kendisinden önceki her satırı bozar.
+    Yahoo'da kapanış bölünmeye göre düzeltilmiştir; temettü düzeltmesi fiyatı yalnızca küçültür. Bozukluk:
+    * adj_close ≤ 0, ya da adj_close > close × ``MAX_ADJ_RATIO``;
+    * temettü ≥ önceki kapanış (ör. FROTO 2004: fiyat 1,13 TL, temettü eski TL ile 18.756).
+    """
+    close, adj = df["close"].to_numpy(float), df["adj_close"].to_numpy(float)
+    ok = np.isfinite(close) & (close > 0) & np.isfinite(adj)
+    bad = np.flatnonzero(ok & ((adj <= 0) | (adj > close * MAX_ADJ_RATIO)))
+    start = int(bad[-1]) + 1 if len(bad) else 0
+    if len(df) > 1:
+        div, prev = df["dividends"].to_numpy(float)[1:], close[:-1]
+        bad_div = np.flatnonzero((prev > 0) & (div >= prev))
+        if len(bad_div):
+            start = max(start, int(bad_div[-1]) + 1)
+    return start
+
+
 def clean_fetched(res: FetchResult, basis: str = PRICE_ADJUSTED) -> tuple[pd.DataFrame, QualityReport]:
     """Sağlayıcı/önbellek sonucunu KENDİ çekilme anı ve seans bilgisiyle temizler.
 
@@ -143,6 +177,13 @@ def clean_prices(raw: pd.DataFrame, tz: str | None = None, basis: str = PRICE_AD
     if basis == PRICE_ADJUSTED and df["adj_close"].notna().sum() == 0:
         basis = PRICE_RAW
     rep.price_basis = basis
+
+    valid_start = adjusted_history_start(df)
+    if valid_start:
+        rep.adjusted_invalid_rows = valid_start
+        rep.adjusted_valid_from = df.index[valid_start] if valid_start < len(df) else None
+        if basis == PRICE_ADJUSTED:
+            df = df.iloc[valid_start:]
 
     missing = df[basis].isna()
     rep.missing_price_removed = int(missing.sum())

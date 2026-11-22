@@ -202,6 +202,11 @@ model eğitiminde 2 ile sınırlı; Yahoo istekleri en fazla 2 eşzamanlı. Prof
 pencere sayısını (en son tarihler) sınırlar — yöntem değişmez; sınır dışı tarihlerde TDA özelliği
 NaN kalır ve model karşılaştırması bu ortak tarihlerle yapılır (panelde gösterilir).
 
+### Bozuk düzeltilmiş fiyat geçmişi
+`adj_close ≤ 0`, `adj_close > close × 1,01` veya `temettü ≥ önceki kapanış` görülürse o tarihten önceki
+düzeltilmiş geçmiş güvenilmez sayılır: düzeltilmiş fiyatla analize alınmaz ve panelde uyarılır
+(ör. FROTO, 31.08.2004 öncesi: temettü eski TL ile gelmiş).
+
 ### Altın: enstrüman türleri ayrı tutulur
 * `GC=F` — COMEX altın **vadeli işlem**, sürekli ön vade (spot değildir; vade geçişlerinde sıçrama olabilir), USD/troy ons.
 * `GLD` — altın **ETF** pay fiyatı, USD.

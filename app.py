@@ -345,6 +345,9 @@ full, quality = clean_fetched(res, basis)
 # Oturumda tutulan veri de, çekildikten sonra yeni kapanış oluştuysa eskidir
 res.is_stale = res.is_stale or new_close_available(res.meta.get("session_end"), res.fetched_at)
 df = slice_dates(full, start, end)
+if quality.adjusted_invalid_rows and (quality.adjusted_valid_from is None
+                                      or pd.Timestamp(start) < quality.adjusted_valid_from):
+    st.warning(quality.adjustment_warning())
 if len(df) < 30:
     st.error(f"Seçilen tarih aralığında yalnızca {len(df)} gözlem var; analiz için yetersiz.")
     st.stop()
