@@ -3,13 +3,15 @@
     uv run python scripts/evaluate_assets.py [--assets FROTO.IS ...] [--horizons 5]
 
 Veri önce yerel önbellekten okunur (yoksa sağlayıcıdan çekilir). Sonuçlar
-``reports/degerlendirme_<ad>.json`` (tam kayıt) ve ``.md`` (özet) olarak yazılır.
+``reports/degerlendirme_<ad>[_kismi]__<zaman>.json`` (tam kayıt) ve ``.md`` (özet) olarak
+YENİ dosyalara yazılır; mevcut raporun üzerine asla yazılmaz.
 Bu betik test sonuçlarına göre HİÇBİR parametre seçmez.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -45,6 +47,28 @@ def load_series(ds: DataService, symbol: str):
     return asset, res, df, rep
 
 
+def fingerprint(price: pd.Series) -> str:
+    days = pd.DatetimeIndex(price.index).strftime("%Y-%m-%d")
+    return hashlib.sha256(",".join(days).encode() + price.to_numpy(dtype=float).tobytes()).hexdigest()
+
+
+def write_new(folder: Path, stem: str, json_text: str, md_text: str) -> str:
+    """Raporu yeni bir ada yazar (dışlayıcı oluşturma: var olan dosya ezilemez)."""
+    base = f"{stem}__{pd.Timestamp.now(tz='Europe/Istanbul'):%Y%m%d-%H%M%S}"
+    n = 1
+    while True:
+        name = base if n == 1 else f"{base}-{n}"
+        js, md = folder / f"{name}.json", folder / f"{name}.md"
+        n += 1
+        if js.exists() or md.exists():
+            continue
+        with js.open("x", encoding="utf-8") as f:
+            f.write(json_text)
+        with md.open("x", encoding="utf-8") as f:
+            f.write(md_text)
+        return name
+
+
 def main() -> None:
     cfg_all = json.loads(CONFIG.read_text(encoding="utf-8"))
     ap = argparse.ArgumentParser()
@@ -67,7 +91,7 @@ def main() -> None:
                      "para_birimi": res.meta.get("currency"), "gozlem": len(price),
                      "ilk": f"{price.index[0]:%Y-%m-%d}", "son": f"{price.index[-1]:%Y-%m-%d}",
                      "tamamlanmamis_son_gun_cikarildi": rep.incomplete_last_dropped or None,
-                     "fiyat_turu": rep.price_basis}
+                     "fiyat_turu": rep.price_basis, "veri_sha256": fingerprint(price)}
         t0 = time.monotonic()
         tda = rolling_tda_features(np.log(price).diff(), tda_params, max_windows=max_windows)
         base = base_features(price)
@@ -104,17 +128,17 @@ def main() -> None:
     out = ROOT / "reports"
     out.mkdir(exist_ok=True)
     name = cfg_all["ad"]
-    (out / f"degerlendirme_{name}.json").write_text(
-        json.dumps({"duzen": cfg_all, "kayitlar": records}, ensure_ascii=False, indent=1, default=str),
-        encoding="utf-8")
+    partial = set(args.assets) != set(cfg_all["varliklar"]) or set(args.horizons) != set(cfg_all["ufuklar"])
+    json_text = json.dumps({"duzen": cfg_all, "kismi": partial, "varliklar": args.assets, "ufuklar": args.horizons,
+                            "kayitlar": records}, ensure_ascii=False, indent=1, default=str)
     table = pd.DataFrame(rows)
     md = [f"# Sabit değerlendirme: {name}", "", cfg_all["aciklama"], "",
           f"Üretim: {pd.Timestamp.now(tz='Europe/Istanbul'):%Y-%m-%d %H:%M} TSİ. Hedef: h gözlem ileri log getiri. "
           "Ölçüler test döneminde, tüm modeller için ORTAK tarihlerde. MAE yüzde puan (log getiri ×100).", "",
           md_table(table) if len(table) else "(sonuç yok)", "",
           "## DM testi varsayımları", *[f"- {c}" for c in DM_CAVEATS]]
-    (out / f"degerlendirme_{name}.md").write_text("\n".join(md), encoding="utf-8")
-    print(f"Yazıldı: reports/degerlendirme_{name}.json / .md")
+    written = write_new(out, f"degerlendirme_{name}" + ("_kismi" if partial else ""), json_text, "\n".join(md))
+    print(f"Yazıldı: reports/{written}.json / .md")
 
 
 if __name__ == "__main__":

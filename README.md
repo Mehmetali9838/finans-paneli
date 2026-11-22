@@ -281,7 +281,7 @@ Düzen: `config/degerlendirme_standart.json` (parametreleri yazıldıktan sonra 
 2016-01-01'den itibaren düzeltilmiş kapanış; TDA pencere 40, τ=1, d=3, standart profil (2500
 pencere); Ridge; en az 500 eğitim satırı; her 20 anda yeniden eğitim; son %25 test. Tam kayıt:
 `reports/degerlendirme_standart-2026-11-21.json`, özet: `.md`. Yeniden üretmek için:
-`uv run python scripts/evaluate_assets.py`. Veri: Yahoo Finance, son gözlem 2026-11-20 (tümü güncel,
+`uv run python scripts/evaluate_assets.py` (zaman damgalı YENİ dosya yazar, bu raporu ezmez). Veri: Yahoo Finance, son gözlem 2026-11-20 (tümü güncel,
 tamamlanmamış gün yok). Test n = 490–500 an, yaklaşık 2024-11 → 2026-11; tüm modeller ortak tarihlerde.
 
 Test MAE (log getiri, yüzde puan) — RW: rastgele yürüyüş, AR: AR(p), ML: Ridge, ML+TDA: Ridge + TDA özellikleri:
