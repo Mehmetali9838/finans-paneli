@@ -12,6 +12,7 @@ Güncelleme atomiktir: yeni sürüm geçici dosyaya yazılır, ayrıştırılara
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import os
 import time
@@ -101,7 +102,7 @@ def read_doc(path: Path) -> dict:
 
 
 @lru_cache(maxsize=1)
-def _load_cached(user_path: str, mtime: float) -> CatalogInfo:
+def _load_cached(user_path: str, content_key: str) -> CatalogInfo:
     warnings: list[str] = []
     up = Path(user_path)
     for p, origin in ((up, "yerel güncellenmiş kopya"),
@@ -116,8 +117,9 @@ def _load_cached(user_path: str, mtime: float) -> CatalogInfo:
 
 def load_catalog() -> CatalogInfo:
     up = user_catalog_path()
-    mtime = up.stat().st_mtime if up.exists() else 0.0
-    return _load_cached(str(up), mtime)
+    # Saat damgası yetmez: aynı zaman dilimine düşen yazım fark edilmez
+    key = hashlib.sha256(up.read_bytes()).hexdigest() if up.exists() else ""
+    return _load_cached(str(up), key)
 
 
 def save_catalog(doc: dict, path: Path | None = None) -> Path:

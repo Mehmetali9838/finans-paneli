@@ -55,3 +55,16 @@ def test_meta_mismatch_detected():
     assert check_against_meta(a, {"currency": "TRY", "exchangeName": "IST", "instrumentType": "EQUITY"}) == []
     issues = check_against_meta(a, {"currency": "USD", "exchangeName": "NMS", "instrumentType": "ETF"})
     assert len(issues) == 3
+
+
+def test_change_is_detected_even_if_timestamp_does_not_move(cat_dir):
+    import os
+
+    doc = read_doc(SEED_PATH)
+    doc["catalog_version"] = "surum-a"
+    path = save_catalog(doc)
+    before = path.stat()
+    assert load_catalog().version == "surum-a"
+    path.write_text(path.read_text(encoding="utf-8").replace("surum-a", "surum-b"), encoding="utf-8")
+    os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns))  # aynı saat dilimine düşen yazım
+    assert load_catalog().version == "surum-b"
