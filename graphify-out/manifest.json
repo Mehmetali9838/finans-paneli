@@ -1,0 +1,311 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1795252618.5430102,
+    "seen": 1795253826.1772225,
+    "ast_hash": "6dfca56e319bffde2a0b322e1b66fde1",
+    "semantic_hash": "6dfca56e319bffde2a0b322e1b66fde1",
+    "ast_empty": true
+  },
+  ".vscode/launch.json": {
+    "mtime": 1795253348.3254874,
+    "seen": 1795253826.1772225,
+    "ast_hash": "599737f4f5477a2722a688a589e0644c",
+    "semantic_hash": "599737f4f5477a2722a688a589e0644c",
+    "ast_empty": true
+  },
+  ".vscode/settings.json": {
+    "mtime": 1795253348.2931132,
+    "seen": 1795253826.1772225,
+    "ast_hash": "af4ea888788d017ad10f8c4cc3c2fe29",
+    "semantic_hash": "af4ea888788d017ad10f8c4cc3c2fe29",
+    "ast_empty": true
+  },
+  "pyproject.toml": {
+    "mtime": 1795343509.7910054,
+    "seen": 1795344657.5957236,
+    "ast_hash": "a697742f4d895d458ac0e4d3ecaa7df0",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/__init__.py": {
+    "mtime": 1795253348.352976,
+    "seen": 1795253826.1772225,
+    "ast_hash": "78cf8c34f0f4c323146383ffe76d5a60",
+    "semantic_hash": "78cf8c34f0f4c323146383ffe76d5a60"
+  },
+  "src/finans_paneli/analysis.py": {
+    "mtime": 1795254206.572881,
+    "seen": 1795254807.69007,
+    "ast_hash": "b095102b6bc00a63ef80a3ad59025fd2",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/catalog.py": {
+    "mtime": 1795259603.8629024,
+    "seen": 1795260338.8964155,
+    "ast_hash": "03882baa1be9b79655d1923cdfe0a9cf",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/cleaning.py": {
+    "mtime": 1795341630.502872,
+    "seen": 1795342353.9685252,
+    "ast_hash": "98f5a16a9ccb3291990dd184f960bc32",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/data.py": {
+    "mtime": 1795341630.502872,
+    "seen": 1795342353.9685252,
+    "ast_hash": "d3ff68d2676c6b3166d8b4e52d426b2d",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/evaluation.py": {
+    "mtime": 1795341630.509817,
+    "seen": 1795342353.9685252,
+    "ast_hash": "6481de40507c23b5dc3b75ff8c9ffbd8",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/features.py": {
+    "mtime": 1795253555.543087,
+    "seen": 1795253826.1789386,
+    "ast_hash": "1b5c64cdf3f51ad98add6a4b34e5cb1a",
+    "semantic_hash": "1b5c64cdf3f51ad98add6a4b34e5cb1a"
+  },
+  "src/finans_paneli/models.py": {
+    "mtime": 1795261373.774622,
+    "seen": 1795261862.115327,
+    "ast_hash": "f4eac010d3f4bdd051089868635e7c4f",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/providers/__init__.py": {
+    "mtime": 1795253459.147964,
+    "seen": 1795253826.1789386,
+    "ast_hash": "b867f672803b96e7763e148698eeabfe",
+    "semantic_hash": "b867f672803b96e7763e148698eeabfe"
+  },
+  "src/finans_paneli/providers/base.py": {
+    "mtime": 1795259703.972799,
+    "seen": 1795260338.8964155,
+    "ast_hash": "9f4bfffc1d6d5a8c26895190972b6ecc",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/providers/demo.py": {
+    "mtime": 1795253459.903766,
+    "seen": 1795253826.1789386,
+    "ast_hash": "ab51f8138eee9c51e2abb7916859d28e",
+    "semantic_hash": "ab51f8138eee9c51e2abb7916859d28e"
+  },
+  "src/finans_paneli/providers/derived.py": {
+    "mtime": 1795341630.502872,
+    "seen": 1795342353.9685252,
+    "ast_hash": "858de4be49f3b5c8041c6524cc161730",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/providers/yahoo.py": {
+    "mtime": 1795261353.7776854,
+    "seen": 1795261862.115327,
+    "ast_hash": "4f867652c6932073d37c32ab351cdd97",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/tda.py": {
+    "mtime": 1795259819.1362782,
+    "seen": 1795260338.8964155,
+    "ast_hash": "b83f420b25514f54d2c20b095887c576",
+    "semantic_hash": ""
+  },
+  "app.py": {
+    "mtime": 1795344018.9165418,
+    "seen": 1795344657.5957236,
+    "ast_hash": "02c2253a8752a93240495e780b003f5e",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/charts.py": {
+    "mtime": 1795344136.536352,
+    "seen": 1795344657.5957236,
+    "ast_hash": "39a3125aa4056ffa64d29530ae7fb021",
+    "semantic_hash": ""
+  },
+  "tests/test_app.py": {
+    "mtime": 1795343509.7889967,
+    "seen": 1795344657.5957236,
+    "ast_hash": "47f71a6547d2246a32307ca6d62e4b2f",
+    "semantic_hash": ""
+  },
+  "tests/test_catalog.py": {
+    "mtime": 1795254077.8089035,
+    "seen": 1795254807.69007,
+    "ast_hash": "26fb8fca5acf08fac8216c07e229caa1",
+    "semantic_hash": ""
+  },
+  "tests/test_cleaning.py": {
+    "mtime": 1795254078.366454,
+    "seen": 1795254807.69007,
+    "ast_hash": "ea56c453436fdc5734589f578b9cbe86",
+    "semantic_hash": ""
+  },
+  "tests/test_leakage.py": {
+    "mtime": 1795254077.892096,
+    "seen": 1795254807.69007,
+    "ast_hash": "9b7e1b537e6dcb2113a19601605aac76",
+    "semantic_hash": ""
+  },
+  "tests/test_real_data.py": {
+    "mtime": 1795341630.506815,
+    "seen": 1795342353.9697762,
+    "ast_hash": "8b3fab3266f80562bd17caa4f1d64603",
+    "semantic_hash": ""
+  },
+  "tests/test_tda.py": {
+    "mtime": 1795254078.134865,
+    "seen": 1795254807.69007,
+    "ast_hash": "b16c1328203cdff3272acd847e36fd0c",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1795252618.5376573,
+    "seen": 1795254807.69007,
+    "ast_hash": "67d88e9d0760c3ba54c75dfd9551c1c5",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795350893.0328524,
+    "seen": 1795350896.672131,
+    "ast_hash": "a6dd57724924be1beebf629d2d7fcf94",
+    "semantic_hash": ""
+  },
+  "scripts/check_network.py": {
+    "mtime": 1795341630.505408,
+    "seen": 1795342353.9685252,
+    "ast_hash": "1aae7a2551f64527e1ecad8b234bbc95",
+    "semantic_hash": ""
+  },
+  "scripts/measure_memory.py": {
+    "mtime": 1795343509.7910054,
+    "seen": 1795344657.5957236,
+    "ast_hash": "0846f8f54340af82ce4633b766f457dd",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/catalog_data/local_catalog.json": {
+    "mtime": 1795259519.7119226,
+    "seen": 1795260338.8964155,
+    "ast_hash": "c336212425ecf71e98453225b0254323",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/catalog_store.py": {
+    "mtime": 1795259603.9334145,
+    "seen": 1795260338.8964155,
+    "ast_hash": "9ecc4c63bd49b54630f1ce382a352d45",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/errors.py": {
+    "mtime": 1795259422.8700948,
+    "seen": 1795260338.8964155,
+    "ast_hash": "bbacc407af86b581c340af9b9a1e22e3",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/search_service.py": {
+    "mtime": 1795259770.2775383,
+    "seen": 1795260338.8964155,
+    "ast_hash": "07cb225f8465617bb63c3ca2ec98b7c9",
+    "semantic_hash": ""
+  },
+  "tests/test_catalog_store.py": {
+    "mtime": 1795260023.1556127,
+    "seen": 1795260338.897761,
+    "ast_hash": "5dc4e92898bb1ff2fd6ffd7b7cfbc238",
+    "semantic_hash": ""
+  },
+  "tests/test_search_and_fetch.py": {
+    "mtime": 1795260519.2196805,
+    "seen": 1795260565.6801353,
+    "ast_hash": "66094a90e2d6ddec1c2aad5285538ba4",
+    "semantic_hash": ""
+  },
+  "tests/test_symbol_resolution.py": {
+    "mtime": 1795260022.7041261,
+    "seen": 1795260338.897761,
+    "ast_hash": "5a1b60b2557e861af396826d67b16048",
+    "semantic_hash": ""
+  },
+  "GRAPHIFY_LOG.md": {
+    "mtime": 1795344458.4286346,
+    "seen": 1795344657.5957236,
+    "ast_hash": "f6d4fac8b727e4e04ee012b5bb77c6c1",
+    "semantic_hash": ""
+  },
+  "data/catalog/local_catalog.json": {
+    "mtime": 1795260498.4395337,
+    "seen": 1795260565.6801353,
+    "ast_hash": "ad174f617c4fb2df0ddbb9bdac499730",
+    "semantic_hash": ""
+  },
+  "config/degerlendirme_standart.json": {
+    "mtime": 1795341630.5078151,
+    "seen": 1795342353.9685252,
+    "ast_hash": "5d1566b3afd2ea7ec164c4ef5a6e4a3f",
+    "semantic_hash": ""
+  },
+  "reports/degerlendirme_standart-2026-11-21.json": {
+    "mtime": 1795341630.5078151,
+    "seen": 1795342353.9685252,
+    "ast_hash": "2e13fe030a7ea418a190146b440ad61f",
+    "semantic_hash": ""
+  },
+  "scripts/evaluate_assets.py": {
+    "mtime": 1795341630.505408,
+    "seen": 1795342353.9685252,
+    "ast_hash": "10efd53efbff7dbc42403d767cd71ecc",
+    "semantic_hash": ""
+  },
+  "tests/test_audit.py": {
+    "mtime": 1795341630.506815,
+    "seen": 1795342353.9685252,
+    "ast_hash": "5948f92b13a759b846e2c682a2c9ae9a",
+    "semantic_hash": ""
+  },
+  "reports/degerlendirme_standart-2026-11-21.md": {
+    "mtime": 1795341630.508816,
+    "seen": 1795342353.9697762,
+    "ast_hash": "c791e6cbd058fa14273f239fb83c43f7",
+    "semantic_hash": ""
+  },
+  "tests/test_regressions.py": {
+    "mtime": 1795343509.7889967,
+    "seen": 1795344657.5957236,
+    "ast_hash": "7b37e71cd2cfe1c67cf7ef45fe8a07fd",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/ui/__init__.py": {
+    "mtime": 1795343422.3699162,
+    "seen": 1795344657.5957236,
+    "ast_hash": "a0395ae472e5c132d9e4b1b02addd317",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/ui/components.py": {
+    "mtime": 1795344018.9150383,
+    "seen": 1795344657.5957236,
+    "ast_hash": "10ef087807ad05c6d5a5a3ab8a18f0e2",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/ui/fmt.py": {
+    "mtime": 1795343422.7675717,
+    "seen": 1795344657.5957236,
+    "ast_hash": "275dc4b60d252f8b8d037d2e62049bfc",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/ui/views.py": {
+    "mtime": 1795343827.7756567,
+    "seen": 1795344657.5957236,
+    "ast_hash": "a47e1a604696af47b7664072f857b5c6",
+    "semantic_hash": ""
+  },
+  "tests/test_layout.py": {
+    "mtime": 1795343509.881468,
+    "seen": 1795344657.5957236,
+    "ast_hash": "21e40681f8802cf68a58f5eb896c54e7",
+    "semantic_hash": ""
+  },
+  "tests/ui_helpers.py": {
+    "mtime": 1795343518.0179288,
+    "seen": 1795344657.5957236,
+    "ast_hash": "f6cb6b4a752a3c7ccb5abaa8811e0363",
+    "semantic_hash": ""
+  }
+}

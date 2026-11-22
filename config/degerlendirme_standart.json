@@ -1,0 +1,10 @@
+{
+  "ad": "standart-2026-11-21",
+  "aciklama": "Sabit değerlendirme düzeni (2026-11-21). Kör bir ön kayıt DEĞİLDİR: düzen yazılmadan önce FROTO.IS ve THYAO.IS için örtüşen test dönemlerinin sonuçları görülmüştü; bu varlıklarda test dönemi bağımsız sayılamaz. XU100.IS, AAPL, USDTRY=X ve GC=F için düzenden önce model sonucu üretilmemişti; onların test dönemleri de bu düzenin ilk raporuyla görülmüş oldu. Düzen, yazıldıktan sonra test dönemi sonuçlarına bakılarak DEĞİŞTİRİLMEZ. Değişiklik gerekirse yeni bir ad/sürümle ayrı dosya oluşturulur ve eski sonuçlar korunur.",
+  "baslangic": "2016-01-01",
+  "fiyat_turu": "adj_close",
+  "ufuklar": [1, 5, 20],
+  "tda": {"window": 40, "delay": 1, "dim": 3, "profil": "standart"},
+  "model": {"ml_kind": "ridge", "min_train": 500, "refit_every": 20, "holdout_frac": 0.25, "interval_level": 0.9},
+  "varliklar": ["FROTO.IS", "XU100.IS", "AAPL", "USDTRY=X", "GC=F"]
+}

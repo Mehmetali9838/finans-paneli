@@ -1,0 +1,2039 @@
+{
+ "schema": 1,
+ "catalog_version": "2026-11-21.1",
+ "updated_at": "2026-11-21T11:28:18+00:00",
+ "source": "Elle derlenmiş başlangıç kataloğu (proje içi). Semboller Yahoo Finance sembol biçimindedir. Şirket adları elle girilmiştir; 'verified' alanı true olan kayıtlar sağlayıcı meta verisiyle (borsa, para birimi, enstrüman türü, ad) doğrulanmıştır.",
+ "membership_note": "Bu liste BIST 100 endeks üyeliğini TEMSİL ETMEZ; yalnızca sık işlem gören bir BIST hisse seçkisidir. Endeks bileşimi Borsa İstanbul tarafından dönemsel olarak değiştirilir.",
+ "markets": {
+  "BIST": {
+   "exchange": "Borsa İstanbul",
+   "country": "Türkiye",
+   "currency": "TRY",
+   "provider_exchange": "IST",
+   "calendar": "Borsa İstanbul: hafta içi işlem günleri, Türkiye resmî tatilleri hariç"
+  },
+  "US": {
+   "exchange": "ABD (NYSE/Nasdaq)",
+   "country": "ABD",
+   "currency": "USD",
+   "calendar": "NYSE/Nasdaq: hafta içi işlem günleri, ABD borsa tatilleri hariç"
+  },
+  "XETRA": {
+   "exchange": "Xetra",
+   "country": "Almanya",
+   "currency": "EUR",
+   "provider_exchange": "GER",
+   "calendar": "Xetra işlem günleri"
+  },
+  "LSE": {
+   "exchange": "Londra Borsası",
+   "country": "Birleşik Krallık",
+   "currency": "GBp",
+   "calendar": "Londra Borsası işlem günleri"
+  },
+  "TSE": {
+   "exchange": "Tokyo Borsası",
+   "country": "Japonya",
+   "currency": "JPY",
+   "calendar": "Tokyo Borsası işlem günleri"
+  },
+  "FX": {
+   "exchange": "Yahoo FX",
+   "country": "—",
+   "provider_exchange": "CCY",
+   "calendar": "Döviz (Yahoo): hafta içi günlük kayıtlar; hafta sonu kaydı yok"
+  },
+  "COMEX": {
+   "exchange": "COMEX",
+   "country": "ABD",
+   "currency": "USD",
+   "calendar": "CME/COMEX işlem günleri (ABD tatillerinde kayıt olmayabilir)"
+  },
+  "DERIVED": {
+   "exchange": "Türetilmiş",
+   "country": "Türkiye",
+   "currency": "TRY",
+   "calendar": "GC=F ve USDTRY=X ortak tarihleri"
+  }
+ },
+ "assets": [
+  {
+   "symbol": "XU100.IS",
+   "name": "BIST 100 Endeksi",
+   "market": "BIST",
+   "type": "Endeks",
+   "unit": "puan",
+   "aliases": [
+    "bist100",
+    "bist 100",
+    "xu100",
+    "bist"
+   ]
+  },
+  {
+   "symbol": "XU030.IS",
+   "name": "BIST 30 Endeksi",
+   "market": "BIST",
+   "type": "Endeks",
+   "unit": "puan",
+   "aliases": [
+    "bist30",
+    "bist 30",
+    "xu030"
+   ],
+   "provider_name": "BIST 30",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "INDEX",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:23:29+00:00"
+  },
+  {
+   "symbol": "XBANK.IS",
+   "name": "BIST Banka Endeksi",
+   "market": "BIST",
+   "type": "Endeks",
+   "unit": "puan",
+   "aliases": [
+    "bist banka",
+    "xbank",
+    "banka endeksi"
+   ],
+   "provider_name": "BIST BANKA",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "INDEX",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:23:31+00:00"
+  },
+  {
+   "symbol": "AEFES.IS",
+   "name": "Anadolu Efes",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "efes",
+    "anadolu efes"
+   ],
+   "provider_name": "Anadolu Efes Biracilik ve Malt Sanayii Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:23:34+00:00"
+  },
+  {
+   "symbol": "AGHOL.IS",
+   "name": "AG Anadolu Grubu Holding",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "anadolu grubu"
+   ],
+   "provider_name": "AG Anadolu Grubu Holding A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:23:36+00:00"
+  },
+  {
+   "symbol": "AKBNK.IS",
+   "name": "Akbank",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "akbank"
+   ],
+   "provider_name": "Akbank T.A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:23:39+00:00"
+  },
+  {
+   "symbol": "AKSA.IS",
+   "name": "Aksa Akrilik",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "aksa akrilik"
+   ],
+   "provider_name": "Aksa Akrilik Kimya Sanayii A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:23:41+00:00"
+  },
+  {
+   "symbol": "AKSEN.IS",
+   "name": "Aksa Enerji",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "aksa enerji"
+   ],
+   "provider_name": "Aksa Enerji Üretim A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:23:43+00:00"
+  },
+  {
+   "symbol": "ALARK.IS",
+   "name": "Alarko Holding",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "alarko"
+   ],
+   "provider_name": "Alarko Holding A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:23:46+00:00"
+  },
+  {
+   "symbol": "ALBRK.IS",
+   "name": "Albaraka Türk",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "albaraka"
+   ],
+   "provider_name": "Albaraka Türk Katilim Bankasi A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:23:48+00:00"
+  },
+  {
+   "symbol": "ALFAS.IS",
+   "name": "Alfa Solar Enerji",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "alfa solar"
+   ],
+   "provider_name": "Alfa Solar Enerji Sanayi ve Ticaret A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:23:51+00:00"
+  },
+  {
+   "symbol": "ANSGR.IS",
+   "name": "Anadolu Sigorta",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "anadolu sigorta"
+   ],
+   "provider_name": "Anadolu Anonim Türk Sigorta Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:23:53+00:00"
+  },
+  {
+   "symbol": "ARCLK.IS",
+   "name": "Arçelik",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "arcelik",
+    "arçelik"
+   ],
+   "provider_name": "Arçelik Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:23:55+00:00"
+  },
+  {
+   "symbol": "ASELS.IS",
+   "name": "Aselsan",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "aselsan"
+   ],
+   "provider_name": "ASELSAN Elektronik Sanayi ve Ticaret Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:23:58+00:00"
+  },
+  {
+   "symbol": "ASTOR.IS",
+   "name": "Astor Enerji",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "astor"
+   ],
+   "provider_name": "Astor Enerji A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:00+00:00"
+  },
+  {
+   "symbol": "BERA.IS",
+   "name": "Bera Holding",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "bera"
+   ],
+   "provider_name": "Bera Holding A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:03+00:00"
+  },
+  {
+   "symbol": "BIMAS.IS",
+   "name": "BİM Birleşik Mağazalar",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "bim"
+   ],
+   "provider_name": "BIM Birlesik Magazalar A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:05+00:00"
+  },
+  {
+   "symbol": "BRSAN.IS",
+   "name": "Borusan Boru Sanayi",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "borusan boru"
+   ],
+   "provider_name": "Borusan Birlesik Boru Fabrikalari Sanayi ve Ticaret A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:07+00:00"
+  },
+  {
+   "symbol": "BRYAT.IS",
+   "name": "Borusan Yatırım",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "borusan yatirim"
+   ],
+   "provider_name": "Borusan Yatirim ve Pazarlama A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:10+00:00"
+  },
+  {
+   "symbol": "BTCIM.IS",
+   "name": "Batıçim Batı Anadolu Çimento",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "batıçim",
+    "baticim"
+   ],
+   "provider_name": "Batiçim Bati Anadolu Çimento Sanayii Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:12+00:00"
+  },
+  {
+   "symbol": "CCOLA.IS",
+   "name": "Coca-Cola İçecek",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "coca cola icecek",
+    "coca-cola"
+   ],
+   "provider_name": "Coca-Cola Içecek Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:15+00:00"
+  },
+  {
+   "symbol": "CIMSA.IS",
+   "name": "Çimsa Çimento",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "çimsa",
+    "cimsa"
+   ],
+   "provider_name": "Çimsa Çimento Sanayi ve Ticaret A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:17+00:00"
+  },
+  {
+   "symbol": "CWENE.IS",
+   "name": "CW Enerji",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "cw enerji"
+   ],
+   "provider_name": "CW Enerji Mühendislik Ticaret ve Sanayi Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:19+00:00"
+  },
+  {
+   "symbol": "DOAS.IS",
+   "name": "Doğuş Otomotiv",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "dogus otomotiv"
+   ],
+   "provider_name": "Dogus Otomotiv Servis ve Ticaret A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:22+00:00"
+  },
+  {
+   "symbol": "DOHOL.IS",
+   "name": "Doğan Holding",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "dogan holding"
+   ],
+   "provider_name": "Dogan Sirketler Grubu Holding A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:24+00:00"
+  },
+  {
+   "symbol": "ECILC.IS",
+   "name": "EİS Eczacıbaşı İlaç",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "eczacıbaşı ilaç",
+    "eczacibasi"
+   ],
+   "provider_name": "EIS Eczacibasi Ilaç, Sinai ve Finansal Yatirimlar Sanayi ve Ticaret A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:27+00:00"
+  },
+  {
+   "symbol": "EGEEN.IS",
+   "name": "Ege Endüstri",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "ege endustri"
+   ],
+   "provider_name": "Ege Endüstri ve Ticaret A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:29+00:00"
+  },
+  {
+   "symbol": "EKGYO.IS",
+   "name": "Emlak Konut GYO",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "emlak konut"
+   ],
+   "provider_name": "Emlak Konut Gayrimenkul Yatirim Ortakligi A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:31+00:00"
+  },
+  {
+   "symbol": "ENJSA.IS",
+   "name": "Enerjisa Enerji",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "enerjisa"
+   ],
+   "provider_name": "Enerjisa Enerji A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:34+00:00"
+  },
+  {
+   "symbol": "ENKAI.IS",
+   "name": "Enka İnşaat",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "enka"
+   ],
+   "provider_name": "Enka Insaat ve Sanayi A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:36+00:00"
+  },
+  {
+   "symbol": "EREGL.IS",
+   "name": "Ereğli Demir Çelik",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "erdemir",
+    "eregli"
+   ],
+   "provider_name": "Eregli Demir ve Çelik Fabrikalari T.A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:38+00:00"
+  },
+  {
+   "symbol": "EUPWR.IS",
+   "name": "Europower Enerji",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "europower"
+   ],
+   "provider_name": "Europower Enerji ve Otomasyon Teknolojileri Sanayi Ticaret Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:41+00:00"
+  },
+  {
+   "symbol": "FROTO.IS",
+   "name": "Ford Otosan",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "ford otosan",
+    "ford otomotiv",
+    "ford otomotiv sanayi",
+    "otosan"
+   ],
+   "provider_name": "Ford Otomotiv Sanayi A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:43+00:00"
+  },
+  {
+   "symbol": "GARAN.IS",
+   "name": "Garanti BBVA",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "garanti",
+    "garanti bankasi"
+   ],
+   "provider_name": "Turkiye Garanti Bankasi A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:45+00:00"
+  },
+  {
+   "symbol": "GESAN.IS",
+   "name": "Girişim Elektrik",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "girisim elektrik"
+   ],
+   "provider_name": "Girisim Elektrik Sanayi Taahhüt ve Ticaret A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:48+00:00"
+  },
+  {
+   "symbol": "GLYHO.IS",
+   "name": "Global Yatırım Holding",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "global yatirim"
+   ],
+   "provider_name": "Global Yatirim Holding A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:50+00:00"
+  },
+  {
+   "symbol": "GUBRF.IS",
+   "name": "Gübre Fabrikaları",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "gubretas",
+    "gübretaş",
+    "gubre fabrikalari"
+   ],
+   "provider_name": "Gübre Fabrikalari Türk Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:52+00:00"
+  },
+  {
+   "symbol": "HALKB.IS",
+   "name": "Türkiye Halk Bankası",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "halkbank",
+    "halk bankasi"
+   ],
+   "provider_name": "Türkiye Halk Bankasi A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:55+00:00"
+  },
+  {
+   "symbol": "HEKTS.IS",
+   "name": "Hektaş",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "hektas"
+   ],
+   "provider_name": "Hektas Ticaret T.A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:24:57+00:00"
+  },
+  {
+   "symbol": "ISCTR.IS",
+   "name": "Türkiye İş Bankası (C)",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "is bankasi",
+    "iş bankası"
+   ],
+   "provider_name": "Türkiye Is Bankasi A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:25:00+00:00"
+  },
+  {
+   "symbol": "ISDMR.IS",
+   "name": "İskenderun Demir ve Çelik",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "isdemir",
+    "iskenderun demir"
+   ],
+   "provider_name": "Iskenderun Demir ve Çelik A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:25:02+00:00"
+  },
+  {
+   "symbol": "ISGYO.IS",
+   "name": "İş GYO",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "is gyo"
+   ],
+   "provider_name": "Is Gayrimenkul Yatirim Ortakligi A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:25:04+00:00"
+  },
+  {
+   "symbol": "ISMEN.IS",
+   "name": "İş Yatırım Menkul Değerler",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "is yatirim"
+   ],
+   "provider_name": "Is Yatirim Menkul Degerler Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:25:07+00:00"
+  },
+  {
+   "symbol": "KARSN.IS",
+   "name": "Karsan Otomotiv",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "karsan"
+   ],
+   "provider_name": "Karsan Otomotiv Sanayii ve Ticaret A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:25:09+00:00"
+  },
+  {
+   "symbol": "KCHOL.IS",
+   "name": "Koç Holding",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "koc",
+    "koç holding"
+   ],
+   "provider_name": "Koç Holding A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:25:12+00:00"
+  },
+  {
+   "symbol": "KONTR.IS",
+   "name": "Kontrolmatik Teknoloji",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "kontrolmatik"
+   ],
+   "provider_name": "Kontrolmatik Teknoloji Enerji Ve Muhendislik Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:25:14+00:00"
+  },
+  {
+   "symbol": "KORDS.IS",
+   "name": "Kordsa Teknik Tekstil",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "kordsa"
+   ],
+   "provider_name": "Kordsa Teknik Tekstil A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:25:16+00:00"
+  },
+  {
+   "symbol": "KOZAA.IS",
+   "name": "Koza Anadolu Metal",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "koza anadolu"
+   ]
+  },
+  {
+   "symbol": "KOZAL.IS",
+   "name": "Koza Altın İşletmeleri",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "koza altin"
+   ]
+  },
+  {
+   "symbol": "KRDMD.IS",
+   "name": "Kardemir (D)",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "kardemir"
+   ],
+   "provider_name": "Kardemir Karabük Demir Çelik Sanayi Ve Ticaret A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:02+00:00"
+  },
+  {
+   "symbol": "LOGO.IS",
+   "name": "Logo Yazılım",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "logo yazilim"
+   ],
+   "provider_name": "Logo Yazilim Sanayi ve Ticaret A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:05+00:00"
+  },
+  {
+   "symbol": "MAVI.IS",
+   "name": "Mavi Giyim",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "mavi"
+   ],
+   "provider_name": "Mavi Giyim Sanayi ve Ticaret A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:07+00:00"
+  },
+  {
+   "symbol": "MGROS.IS",
+   "name": "Migros Ticaret",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "migros"
+   ],
+   "provider_name": "Migros Ticaret A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:09+00:00"
+  },
+  {
+   "symbol": "MPARK.IS",
+   "name": "MLP Sağlık Hizmetleri",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "mlp saglik",
+    "medical park"
+   ],
+   "provider_name": "MLP Saglik Hizmetleri A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:12+00:00"
+  },
+  {
+   "symbol": "ODAS.IS",
+   "name": "Odaş Elektrik",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "odas"
+   ],
+   "provider_name": "Odas Elektrik Üretim Sanayi Ticaret A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:14+00:00"
+  },
+  {
+   "symbol": "OTKAR.IS",
+   "name": "Otokar",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "otokar"
+   ],
+   "provider_name": "Otokar Otomotiv ve Savunma Sanayi A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:16+00:00"
+  },
+  {
+   "symbol": "OYAKC.IS",
+   "name": "Oyak Çimento",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "oyak cimento"
+   ],
+   "provider_name": "OYAK Çimento Fabrikalari A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:19+00:00"
+  },
+  {
+   "symbol": "PETKM.IS",
+   "name": "Petkim",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "petkim"
+   ],
+   "provider_name": "Petkim Petrokimya Holding Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:21+00:00"
+  },
+  {
+   "symbol": "PGSUS.IS",
+   "name": "Pegasus Hava Taşımacılığı",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "pegasus"
+   ],
+   "provider_name": "Pegasus Hava Tasimaciligi Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:23+00:00"
+  },
+  {
+   "symbol": "SAHOL.IS",
+   "name": "Hacı Ömer Sabancı Holding",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "sabanci",
+    "sabancı holding"
+   ],
+   "provider_name": "Haci Ömer Sabanci Holding A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:26+00:00"
+  },
+  {
+   "symbol": "SASA.IS",
+   "name": "Sasa Polyester",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "sasa"
+   ],
+   "provider_name": "Sasa Polyester Sanayi A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:28+00:00"
+  },
+  {
+   "symbol": "SELEC.IS",
+   "name": "Selçuk Ecza Deposu",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "selcuk ecza"
+   ],
+   "provider_name": "Selçuk Ecza Deposu Ticaret ve Sanayi A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:31+00:00"
+  },
+  {
+   "symbol": "SISE.IS",
+   "name": "Türkiye Şişe ve Cam Fabrikaları (Şişecam)",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "sisecam",
+    "şişecam"
+   ],
+   "provider_name": "Türkiye Sise Ve Cam Fabrikalari A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:33+00:00"
+  },
+  {
+   "symbol": "SKBNK.IS",
+   "name": "Şekerbank",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "sekerbank"
+   ],
+   "provider_name": "Sekerbank T.A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:35+00:00"
+  },
+  {
+   "symbol": "SOKM.IS",
+   "name": "Şok Marketler",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "sok market",
+    "şok"
+   ],
+   "provider_name": "Sok Marketler Ticaret A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:38+00:00"
+  },
+  {
+   "symbol": "TAVHL.IS",
+   "name": "TAV Havalimanları",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "tav"
+   ],
+   "provider_name": "TAV Havalimanlari Holding A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:40+00:00"
+  },
+  {
+   "symbol": "TCELL.IS",
+   "name": "Turkcell",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "turkcell"
+   ],
+   "provider_name": "Turkcell Iletisim Hizmetleri A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:43+00:00"
+  },
+  {
+   "symbol": "THYAO.IS",
+   "name": "Türk Hava Yolları",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "thy",
+    "turk hava yollari"
+   ],
+   "provider_name": "Türk Hava Yollari Anonim Ortakligi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:45+00:00"
+  },
+  {
+   "symbol": "TKFEN.IS",
+   "name": "Tekfen Holding",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "tekfen"
+   ],
+   "provider_name": "Tekfen Holding Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:47+00:00"
+  },
+  {
+   "symbol": "TKNSA.IS",
+   "name": "Teknosa",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "teknosa"
+   ],
+   "provider_name": "Teknosa Iç ve Dis Ticaret Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:50+00:00"
+  },
+  {
+   "symbol": "TOASO.IS",
+   "name": "Tofaş Türk Otomobil Fabrikası",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "tofas",
+    "tofaş"
+   ],
+   "provider_name": "Tofas Türk Otomobil Fabrikasi Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:52+00:00"
+  },
+  {
+   "symbol": "TSKB.IS",
+   "name": "Türkiye Sınai Kalkınma Bankası",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "tskb"
+   ],
+   "provider_name": "Türkiye Sinai Kalkinma Bankasi A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:55+00:00"
+  },
+  {
+   "symbol": "TTKOM.IS",
+   "name": "Türk Telekom",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "turk telekom"
+   ],
+   "provider_name": "Türk Telekomünikasyon Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:57+00:00"
+  },
+  {
+   "symbol": "TTRAK.IS",
+   "name": "Türk Traktör",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "turk traktor"
+   ],
+   "provider_name": "Türk Traktör ve Ziraat Makineleri A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:26:59+00:00"
+  },
+  {
+   "symbol": "TUPRS.IS",
+   "name": "Tüpraş",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "tupras"
+   ],
+   "provider_name": "Türkiye Petrol Rafinerileri A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:02+00:00"
+  },
+  {
+   "symbol": "TURSG.IS",
+   "name": "Türkiye Sigorta",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "turkiye sigorta"
+   ],
+   "provider_name": "Türkiye Sigorta A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:04+00:00"
+  },
+  {
+   "symbol": "ULKER.IS",
+   "name": "Ülker Bisküvi",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "ulker",
+    "ülker"
+   ],
+   "provider_name": "Ülker Bisküvi Sanayi A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:06+00:00"
+  },
+  {
+   "symbol": "VAKBN.IS",
+   "name": "Türkiye Vakıflar Bankası",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "vakifbank",
+    "vakıfbank"
+   ],
+   "provider_name": "Türkiye Vakiflar Bankasi Türk Anonim Ortakligi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:09+00:00"
+  },
+  {
+   "symbol": "VESBE.IS",
+   "name": "Vestel Beyaz Eşya",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "vestel beyaz"
+   ],
+   "provider_name": "Vestel Beyaz Esya Sanayi ve Ticaret A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:11+00:00"
+  },
+  {
+   "symbol": "VESTL.IS",
+   "name": "Vestel Elektronik",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "vestel"
+   ],
+   "provider_name": "Vestel Elektronik Sanayi ve Ticaret Anonim Sirketi",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:14+00:00"
+  },
+  {
+   "symbol": "YKBNK.IS",
+   "name": "Yapı ve Kredi Bankası",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "yapi kredi",
+    "yapı kredi"
+   ],
+   "provider_name": "Yapi ve Kredi Bankasi A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:16+00:00"
+  },
+  {
+   "symbol": "ZOREN.IS",
+   "name": "Zorlu Enerji",
+   "market": "BIST",
+   "type": "Hisse",
+   "aliases": [
+    "zorlu"
+   ],
+   "provider_name": "Zorlu Enerji Elektrik Üretim A.S.",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Istanbul"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:18+00:00"
+  },
+  {
+   "symbol": "AAPL",
+   "name": "Apple Inc.",
+   "market": "US",
+   "type": "Hisse",
+   "exchange": "Nasdaq",
+   "aliases": [
+    "apple"
+   ],
+   "provider_name": "Apple Inc.",
+   "provider_meta": {
+    "currency": "USD",
+    "exchangeName": "NMS",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "NasdaqGS"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:21+00:00"
+  },
+  {
+   "symbol": "MSFT",
+   "name": "Microsoft Corp.",
+   "market": "US",
+   "type": "Hisse",
+   "exchange": "Nasdaq",
+   "aliases": [
+    "microsoft"
+   ],
+   "provider_name": "Microsoft Corporation",
+   "provider_meta": {
+    "currency": "USD",
+    "exchangeName": "NMS",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "NasdaqGS"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:26+00:00"
+  },
+  {
+   "symbol": "NVDA",
+   "name": "NVIDIA Corp.",
+   "market": "US",
+   "type": "Hisse",
+   "exchange": "Nasdaq",
+   "aliases": [
+    "nvidia"
+   ],
+   "provider_name": "NVIDIA Corporation",
+   "provider_meta": {
+    "currency": "USD",
+    "exchangeName": "NMS",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "NasdaqGS"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:29+00:00"
+  },
+  {
+   "symbol": "AMZN",
+   "name": "Amazon.com Inc.",
+   "market": "US",
+   "type": "Hisse",
+   "exchange": "Nasdaq",
+   "aliases": [
+    "amazon"
+   ],
+   "provider_name": "Amazon.com, Inc.",
+   "provider_meta": {
+    "currency": "USD",
+    "exchangeName": "NMS",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "NasdaqGS"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:31+00:00"
+  },
+  {
+   "symbol": "GOOGL",
+   "name": "Alphabet Inc. (A)",
+   "market": "US",
+   "type": "Hisse",
+   "exchange": "Nasdaq",
+   "aliases": [
+    "google",
+    "alphabet"
+   ],
+   "provider_name": "Alphabet Inc.",
+   "provider_meta": {
+    "currency": "USD",
+    "exchangeName": "NMS",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "NasdaqGS"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:34+00:00"
+  },
+  {
+   "symbol": "F",
+   "name": "Ford Motor Company",
+   "market": "US",
+   "type": "Hisse",
+   "exchange": "NYSE",
+   "aliases": [
+    "ford motor",
+    "ford"
+   ],
+   "provider_name": "Ford Motor Company",
+   "provider_meta": {
+    "currency": "USD",
+    "exchangeName": "NYQ",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "NYSE"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:36+00:00"
+  },
+  {
+   "symbol": "SAP",
+   "name": "SAP SE (ABD depo sertifikası, NYSE)",
+   "market": "US",
+   "type": "Hisse",
+   "exchange": "NYSE",
+   "aliases": [
+    "sap"
+   ],
+   "provider_name": "SAP SE",
+   "provider_meta": {
+    "currency": "USD",
+    "exchangeName": "NYQ",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "NYSE"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:38+00:00"
+  },
+  {
+   "symbol": "^GSPC",
+   "name": "S&P 500 Endeksi",
+   "market": "US",
+   "type": "Endeks",
+   "exchange": "ABD (S&P)",
+   "unit": "puan",
+   "aliases": [
+    "sp500",
+    "s&p 500",
+    "s&p500"
+   ],
+   "provider_name": "S&P 500",
+   "provider_meta": {
+    "currency": "USD",
+    "exchangeName": "SNP",
+    "instrumentType": "INDEX",
+    "fullExchangeName": "SNP"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:41+00:00"
+  },
+  {
+   "symbol": "^IXIC",
+   "name": "Nasdaq Bileşik Endeksi",
+   "market": "US",
+   "type": "Endeks",
+   "exchange": "Nasdaq",
+   "unit": "puan",
+   "aliases": [
+    "nasdaq",
+    "nasdaq composite"
+   ],
+   "provider_name": "NASDAQ Composite",
+   "provider_meta": {
+    "currency": "USD",
+    "exchangeName": "NIM",
+    "instrumentType": "INDEX",
+    "fullExchangeName": "Nasdaq GIDS"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:43+00:00"
+  },
+  {
+   "symbol": "^DJI",
+   "name": "Dow Jones Sanayi Ortalaması",
+   "market": "US",
+   "type": "Endeks",
+   "exchange": "ABD (DJ)",
+   "unit": "puan",
+   "aliases": [
+    "dow jones",
+    "dow"
+   ],
+   "provider_name": "Dow Jones Industrial Average",
+   "provider_meta": {
+    "currency": "USD",
+    "exchangeName": "DJI",
+    "instrumentType": "INDEX",
+    "fullExchangeName": "DJI"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:46+00:00"
+  },
+  {
+   "symbol": "^GDAXI",
+   "name": "DAX Endeksi",
+   "market": "XETRA",
+   "type": "Endeks",
+   "unit": "puan",
+   "aliases": [
+    "dax"
+   ],
+   "provider_name": "DAX P",
+   "provider_meta": {
+    "currency": "EUR",
+    "exchangeName": "GER",
+    "instrumentType": "INDEX",
+    "fullExchangeName": "XETRA"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:48+00:00"
+  },
+  {
+   "symbol": "SAP.DE",
+   "name": "SAP SE (Xetra)",
+   "market": "XETRA",
+   "type": "Hisse",
+   "aliases": [
+    "sap"
+   ],
+   "provider_name": "SAP SE",
+   "provider_meta": {
+    "currency": "EUR",
+    "exchangeName": "GER",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "XETRA"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:50+00:00"
+  },
+  {
+   "symbol": "SIE.DE",
+   "name": "Siemens AG",
+   "market": "XETRA",
+   "type": "Hisse",
+   "aliases": [
+    "siemens"
+   ],
+   "provider_name": "Siemens Aktiengesellschaft",
+   "provider_meta": {
+    "currency": "EUR",
+    "exchangeName": "GER",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "XETRA"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:53+00:00"
+  },
+  {
+   "symbol": "^FTSE",
+   "name": "FTSE 100 Endeksi",
+   "market": "LSE",
+   "type": "Endeks",
+   "currency": "GBP",
+   "unit": "puan",
+   "aliases": [
+    "ftse",
+    "ftse 100"
+   ],
+   "provider_name": "FTSE 100",
+   "provider_meta": {
+    "currency": "GBP",
+    "exchangeName": "FGI",
+    "instrumentType": "INDEX",
+    "fullExchangeName": "FTSE Index"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:55+00:00"
+  },
+  {
+   "symbol": "^N225",
+   "name": "Nikkei 225 Endeksi",
+   "market": "TSE",
+   "type": "Endeks",
+   "unit": "puan",
+   "aliases": [
+    "nikkei"
+   ],
+   "provider_name": "Nikkei 225",
+   "provider_meta": {
+    "currency": "JPY",
+    "exchangeName": "OSA",
+    "instrumentType": "INDEX",
+    "fullExchangeName": "Osaka"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:27:57+00:00"
+  },
+  {
+   "symbol": "7203.T",
+   "name": "Toyota Motor Corp.",
+   "market": "TSE",
+   "type": "Hisse",
+   "aliases": [
+    "toyota"
+   ],
+   "provider_name": "Toyota Motor Corporation",
+   "provider_meta": {
+    "currency": "JPY",
+    "exchangeName": "JPX",
+    "instrumentType": "EQUITY",
+    "fullExchangeName": "Tokyo"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:28:00+00:00"
+  },
+  {
+   "symbol": "GC=F",
+   "name": "Altın vadeli işlem (COMEX, sürekli ön vade)",
+   "market": "COMEX",
+   "type": "Altın - vadeli işlem",
+   "unit": "USD / troy ons",
+   "aliases": [
+    "altın",
+    "altin",
+    "gold",
+    "ons altın",
+    "xau"
+   ],
+   "note": "Spot fiyat değildir. Sürekli ön vade serisidir; vade geçişlerinde sıçrama olabilir.",
+   "provider_name": "Gold Dec 26",
+   "provider_meta": {
+    "currency": "USD",
+    "exchangeName": "CMX",
+    "instrumentType": "FUTURE",
+    "fullExchangeName": "COMEX"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:28:02+00:00"
+  },
+  {
+   "symbol": "GLD",
+   "name": "SPDR Gold Shares (altın ETF)",
+   "market": "US",
+   "type": "Altın - ETF",
+   "exchange": "NYSE Arca",
+   "unit": "USD / pay",
+   "aliases": [
+    "altın",
+    "altin",
+    "gold",
+    "gold etf"
+   ],
+   "note": "ETF pay fiyatıdır; spot altın değildir, yönetim gideri içerir.",
+   "provider_name": "SPDR Gold Shares",
+   "provider_meta": {
+    "currency": "USD",
+    "exchangeName": "PCX",
+    "instrumentType": "ETF",
+    "fullExchangeName": "NYSEArca"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:28:04+00:00"
+  },
+  {
+   "symbol": "GRAM_ALTIN",
+   "name": "Gram altın (türetilmiş, TRY/gram)",
+   "market": "DERIVED",
+   "type": "Altın - türetilmiş (gram)",
+   "provider": "derived",
+   "unit": "TRY / gram",
+   "aliases": [
+    "gram altın",
+    "gram altin",
+    "altın",
+    "altin",
+    "gram"
+   ],
+   "note": "Gram = GC=F (USD/ons) × USDTRY=X ÷ 31,1034768. Vadeli fiyattan türetilir; kuyumcu/banka gram altın fiyatı değildir."
+  },
+  {
+   "symbol": "USDTRY=X",
+   "name": "ABD Doları / Türk Lirası",
+   "market": "FX",
+   "type": "Döviz çifti",
+   "currency": "TRY",
+   "unit": "TRY / USD",
+   "aliases": [
+    "dolar",
+    "usdtry",
+    "usd/try",
+    "usd"
+   ],
+   "provider_name": "USD/TRY",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "CCY",
+    "instrumentType": "CURRENCY",
+    "fullExchangeName": "CCY"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:28:07+00:00"
+  },
+  {
+   "symbol": "EURTRY=X",
+   "name": "Euro / Türk Lirası",
+   "market": "FX",
+   "type": "Döviz çifti",
+   "currency": "TRY",
+   "unit": "TRY / EUR",
+   "aliases": [
+    "euro",
+    "eurtry",
+    "eur/try"
+   ],
+   "provider_name": "EUR/TRY",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "CCY",
+    "instrumentType": "CURRENCY",
+    "fullExchangeName": "CCY"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:28:09+00:00"
+  },
+  {
+   "symbol": "GBPTRY=X",
+   "name": "İngiliz Sterlini / Türk Lirası",
+   "market": "FX",
+   "type": "Döviz çifti",
+   "currency": "TRY",
+   "unit": "TRY / GBP",
+   "aliases": [
+    "sterlin",
+    "gbptry",
+    "gbp/try"
+   ],
+   "provider_name": "GBP/TRY",
+   "provider_meta": {
+    "currency": "TRY",
+    "exchangeName": "CCY",
+    "instrumentType": "CURRENCY",
+    "fullExchangeName": "CCY"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:28:11+00:00"
+  },
+  {
+   "symbol": "EURUSD=X",
+   "name": "Euro / ABD Doları",
+   "market": "FX",
+   "type": "Döviz çifti",
+   "currency": "USD",
+   "unit": "USD / EUR",
+   "aliases": [
+    "eurusd",
+    "eur/usd",
+    "parite"
+   ],
+   "provider_name": "EUR/USD",
+   "provider_meta": {
+    "currency": "USD",
+    "exchangeName": "CCY",
+    "instrumentType": "CURRENCY",
+    "fullExchangeName": "CCY"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:28:14+00:00"
+  },
+  {
+   "symbol": "USDJPY=X",
+   "name": "ABD Doları / Japon Yeni",
+   "market": "FX",
+   "type": "Döviz çifti",
+   "currency": "JPY",
+   "unit": "JPY / USD",
+   "aliases": [
+    "usdjpy",
+    "usd/jpy",
+    "yen"
+   ],
+   "provider_name": "USD/JPY",
+   "provider_meta": {
+    "currency": "JPY",
+    "exchangeName": "CCY",
+    "instrumentType": "CURRENCY",
+    "fullExchangeName": "CCY"
+   },
+   "verified": true,
+   "verified_at": "2026-11-21T11:28:16+00:00"
+  }
+ ],
+ "last_verification": {
+  "doğrulandı": 102,
+  "uyuşmazlık": 0,
+  "erişilemedi": 3,
+  "atlandı": 1
+ }
+}

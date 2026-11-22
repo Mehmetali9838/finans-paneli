@@ -1,0 +1,243 @@
+/* Carbon Gray 100. Kurallar: gölge yok, degrade yok, kart içinde kart yok; ayrım çizgi ve boşlukla.
+   Hiçbir öğe yatay kaymaz: tablolar sarar, dar ekranda satırlar alt alta döner. */
+:root {
+  --fp-bg: #161616;
+  --fp-layer: #262626;
+  --fp-rule: #393939;
+  --fp-ink: #f4f4f4;
+  --fp-ink-2: #c6c6c6;
+  --fp-ink-3: #a8a8a8;
+  --fp-up: #42be65;
+  --fp-down: #fa4d56;
+  --fp-warn: #f1c21b;
+}
+
+/* --- Streamlit kabuğu --- */
+header[data-testid="stHeader"], [data-testid="stDecoration"] { display: none; }
+[data-testid="stMainBlockContainer"] {
+  max-width: 1320px;
+  padding: 10px 24px 32px;
+}
+[data-testid="stMain"] [data-testid="stVerticalBlock"] { gap: .6rem; }
+[data-testid="stForm"] { border: 0; padding: 0; }
+[data-testid="InputInstructions"] { display: none; }
+[data-testid="stHeadingWithActionElements"] a { display: none; }
+[data-testid="stMain"] h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  padding: 14px 0 10px;
+}
+[data-testid="stMain"] button p { white-space: normal; overflow-wrap: anywhere; }
+[data-testid="stAlertContainer"] { padding: 8px 12px; border-radius: 0; }
+[data-testid="stCaptionContainer"] p { color: var(--fp-ink-3); }
+
+/* Üst çubuk */
+.st-key-topbar { border-bottom: 1px solid var(--fp-rule); padding-bottom: 10px; }
+.fp-brand {
+  color: var(--fp-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 36px;
+  white-space: nowrap;
+}
+[data-testid="stPopoverBody"] {
+  width: min(780px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: min(620px, 80vh);
+  overflow-x: hidden;
+}
+
+/* Sekmeler: kaymaz, gerekirse alt satıra geçer */
+[data-testid="stTabs"] [role="tablist"] {
+  flex-wrap: wrap;
+  overflow: visible;
+  column-gap: 24px;
+}
+[data-testid="stTabs"] [role="tab"] p { font-size: 14px; white-space: nowrap; }
+[data-testid="stTabs"] [role="tab"] { color: var(--fp-ink-2); }
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] { color: var(--fp-ink); }
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] p { font-weight: 600; }
+
+/* --- Varlık başlığı --- */
+.fp-quote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+.fp-quote-id { min-width: 0; flex: 1 1 280px; }
+.fp-quote h1 {
+  margin: 0;
+  padding: 0;
+  color: var(--fp-ink);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  overflow-wrap: anywhere;
+}
+.fp-meta {
+  color: var(--fp-ink-3);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+.fp-meta b { color: var(--fp-ink-2); font-weight: 600; }
+.fp-price { text-align: right; font-variant-numeric: tabular-nums; }
+.fp-price strong {
+  color: var(--fp-ink);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 30px;
+}
+.fp-price .fp-unit { color: var(--fp-ink-2); font-size: 13px; margin-left: 4px; }
+.fp-price .fp-change { font-size: 15px; margin-left: 10px; }
+.fp-up { color: var(--fp-up); }
+.fp-down { color: var(--fp-down); }
+.fp-warn { color: var(--fp-warn); }
+
+/* --- Olgu şeridi --- */
+dl.fp-facts {
+  display: grid;
+  padding: 0;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--fp-rule);
+  border-bottom: 1px solid var(--fp-rule);
+}
+.fp-facts > div { min-width: 0; padding: 6px 12px 6px 0; }
+.fp-facts dt { color: var(--fp-ink-3); font-size: 12px; font-weight: 400; line-height: 16px; }
+dl.fp-facts dt, dl.fp-facts dd { margin: 0; padding: 0; }
+.fp-facts dd {
+  color: var(--fp-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* --- Tablolar --- */
+table.fp-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: var(--fp-ink);
+  font-size: 13.5px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+table.fp-table th, table.fp-table td {
+  padding: 7px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--fp-rule);
+  text-align: right;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+table.fp-table thead th {
+  background: var(--fp-layer);
+  color: var(--fp-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: bottom;
+}
+table.fp-table tbody tr:hover { background: #1f1f1f; }
+table.fp-table th:first-child, table.fp-table td:first-child,
+table.fp-table.fp-text th, table.fp-table.fp-text td { text-align: left; }
+table.fp-table td:first-child { color: var(--fp-ink-2); }
+table.fp-table caption {
+  padding: 0 0 6px;
+  color: var(--fp-ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  caption-side: top;
+}
+table.fp-table small { display: block; color: var(--fp-ink-3); font-size: 11px; font-weight: 400; }
+
+/* --- Metin --- */
+.fp-note {
+  margin: 0;
+  color: var(--fp-ink-3);
+  font-size: 12.5px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+.fp-finding {
+  margin: 0;
+  padding: 4px 0;
+  color: var(--fp-ink);
+  font-size: 14px;
+  line-height: 21px;
+}
+.fp-list {
+  margin: 0;
+  padding-left: 18px;
+  columns: 2 340px;
+  column-gap: 40px;
+  color: var(--fp-ink-2);
+  font-size: 13px;
+  line-height: 19px;
+}
+.fp-list li { margin: 0 0 6px; break-inside: avoid; }
+.fp-demo {
+  padding: 8px 12px;
+  background: #520408;
+  color: #fff;
+  font-weight: 600;
+}
+.fp-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 3px 0;
+  font-variant-numeric: tabular-nums;
+}
+.fp-row-main { min-width: 0; flex: 1 1 240px; color: var(--fp-ink); }
+.fp-row-side { color: var(--fp-ink-2); }
+.st-key-candidates, .st-key-markets { max-width: 100%; }
+
+/* --- Piyasa listesi --- */
+.fp-market {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px 84px 92px;
+  align-items: center;
+  column-gap: 16px;
+  color: var(--fp-ink);
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.fp-market-name { min-width: 0; overflow-wrap: anywhere; }
+.fp-market-price, .fp-market-change, .fp-market-date { text-align: right; }
+.fp-market-date { color: var(--fp-ink-3); font-size: 12px; }
+.st-key-markets [data-testid="stHorizontalBlock"] { border-bottom: 1px solid var(--fp-rule); padding-bottom: 4px; }
+.st-key-markets[data-testid="stVerticalBlock"] { gap: 4px; }
+.st-key-markets button { color: #78a9ff; }
+
+/* --- Dar ekran: tablo satırları etiket/değer olarak alt alta --- */
+@media (max-width: 700px) {
+  [data-testid="stMainBlockContainer"] { padding-left: 16px; padding-right: 16px; }
+  .fp-price { text-align: left; }
+  .fp-market { grid-template-columns: minmax(0, 1fr) auto; }
+  .fp-market-name { grid-row: 1 / span 3; }
+  table.fp-table, table.fp-table tbody, table.fp-table tr, table.fp-table td, table.fp-table caption {
+    display: block;
+    width: 100%;
+  }
+  table.fp-table thead { display: none; }
+  table.fp-table tr { padding: 6px 0; border-bottom: 1px solid var(--fp-rule); }
+  table.fp-table td, table.fp-table.fp-text td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 2px 0;
+    border: 0;
+    text-align: right;
+  }
+  table.fp-table td::before { content: attr(data-label); color: var(--fp-ink-3); text-align: left; }
+  table.fp-table td:first-child { display: block; color: var(--fp-ink); font-weight: 600; text-align: left; }
+  table.fp-table td:first-child::before { content: none; }
+}

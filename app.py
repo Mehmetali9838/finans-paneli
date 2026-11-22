@@ -1,0 +1,468 @@
+"""Finansal Veri Analizi ve Tahmin Paneli — Streamlit arayüzü.
+
+Çalıştırma:  uv run streamlit run app.py
+Gerçek ağ kontrolü: uv run python scripts/check_network.py
+
+Akış: (1) Ara → (2) gerekiyorsa seç → (3) fiyat verisi (seçimde bir kez; "Yenile"/"Tekrar dene" ile
+yeniden) → (4) TDA hesapla → (5) Modelleri değerlendir. Streamlit'in her yeniden çalışmasında ağ
+isteği veya ağır hesap TEKRARLANMAZ.
+
+Düzen kuralları (tests/test_layout.py denetler): kenar çubuğu yok, st.dataframe yok, kaydırıcı yok,
+emoji yok, grafiklerde sürükleme/yakınlaştırma yok. Görünümler finans_paneli/ui altındadır.
+
+Üst çubuktaki ayarların tamamı her çalıştırmada, herhangi bir st.stop/st.rerun'dan ÖNCE çizilir;
+aksi halde Streamlit çizilmeyen bileşenlerin değerini siler.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from datetime import date, timedelta
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+from finans_paneli import analysis
+from finans_paneli.catalog import SOURCE_USER, Asset
+from finans_paneli.catalog_store import load_catalog, with_verification
+from finans_paneli.cleaning import (PRICE_ADJUSTED, PRICE_RAW, clean_fetched, new_close_available,
+                                    slice_dates)
+from finans_paneli.data import DataService, describe_age
+from finans_paneli.errors import FinansError
+from finans_paneli.evaluation import EvalConfig, InsufficientDataError, walk_forward
+from finans_paneli.features import base_features
+from finans_paneli.models import ML_KINDS
+from finans_paneli.search_service import (ONLINE_COOLDOWN, ONLINE_NOT_REQUESTED, ONLINE_RATE_LIMITED,
+                                          ONLINE_SKIPPED_EXACT, ONLINE_UNAVAILABLE, SymbolSearchService)
+from finans_paneli.tda import MAX_WINDOW, PROFILES, TDAParams, rolling_tda_features
+from finans_paneli.ui import components as ui
+from finans_paneli.ui import fmt, views
+
+st.set_page_config(page_title="Finans Paneli", layout="wide", initial_sidebar_state="collapsed")
+ui.inject_css()
+
+ss = st.session_state
+STD = json.loads((Path(__file__).parent / "config" / "degerlendirme_standart.json").read_text(encoding="utf-8"))
+DEMO_ASSET = Asset("DEMO", "Sentetik örnek seri", "DEMO", "—", "—", "—", provider="demo",
+                   calendar="Sentetik hafta içi takvim", source="Demo modu")
+HOME_SYMBOLS = ("XU100.IS", "FROTO.IS", "THYAO.IS", "GARAN.IS", "AAPL", "USDTRY=X", "GC=F", "GRAM_ALTIN")
+
+
+# ----------------------------------------------------------------- servisler (süreç başına bir kez)
+@st.cache_resource
+def get_service() -> DataService:
+    return DataService()
+
+
+@st.cache_resource
+def get_cache_reader() -> DataService:
+    """Açılış listesi için ayrı örnek: yalnızca önbellek okur, ağ isteği yapmaz."""
+    return DataService()
+
+
+@st.cache_resource
+def get_search() -> SymbolSearchService:
+    return SymbolSearchService(get_service().yahoo)
+
+
+@st.cache_data(show_spinner=False, max_entries=4, ttl=3600)
+def cached_tda(returns: pd.Series, window: int, delay: int, dim: int, max_windows: int) -> pd.DataFrame:
+    return rolling_tda_features(returns, TDAParams(window, delay, dim), max_windows=max_windows)
+
+
+def bounded_put(store: str, key, value, maxn: int) -> None:
+    d = ss.setdefault(store, {})
+    d.pop(key, None)
+    d[key] = value
+    while len(d) > maxn:
+        d.pop(next(iter(d)))
+
+
+def rss_mb() -> float | None:
+    try:
+        import psutil
+
+        return psutil.Process(os.getpid()).memory_info().rss / 2**20
+    except Exception:
+        return None
+
+
+# ----------------------------------------------------------------- eylemler
+def do_fetch(asset: Asset, *, refresh=False, force=False, cache_only=False) -> None:
+    """Fiyat verisini BİR kez çeker ve oturuma yazar (yeniden çalıştırmalarda tekrarlanmaz)."""
+    ss.pop("fetch_error", None)
+    try:
+        with st.spinner(f"{asset.symbol} fiyat verisi alınıyor"):
+            res = get_service().fetch(asset, refresh=refresh, force=force, cache_only=cache_only)
+        verified, issues = with_verification(asset, res.meta)
+        ss.fetch = {"key": (asset.provider, asset.symbol), "res": res, "issues": issues}
+        if asset.source == SOURCE_USER or verified.provider_name:
+            ss.asset = verified
+    except FinansError as err:
+        ss.pop("fetch", None)
+        ss.fetch_error = {"key": (asset.provider, asset.symbol), "err": err}
+
+
+def select_asset(asset: Asset) -> None:
+    ss.asset = asset
+    ss.show_results = False
+    ss.pop("fetch", None)
+    do_fetch(asset)
+
+
+# ----------------------------------------------------------------- üst çubuk
+today = date.today()
+model_std = STD["model"]
+
+with st.container(key="topbar"):
+    c_brand, c_search, c_horizon, c_settings = st.columns([1.35, 4.2, 2, 1.25], vertical_alignment="center")
+    with c_brand:
+        ui.brand()
+    with c_search:
+        with st.form("search", border=False):
+            f_text, f_button = st.columns([4, 1.2], vertical_alignment="center")
+            query = f_text.text_input("Varlık adı veya sembol", value=ss.get("last_query", ""),
+                                      placeholder="Hisse, endeks, döviz veya altın ara",
+                                      label_visibility="collapsed", key="query")
+            submitted = f_button.form_submit_button("Ara", type="primary", width="stretch")
+    with c_horizon:
+        horizon = st.selectbox("Tahmin ufku", STD["ufuklar"], index=1, key="horizon", required=True,
+                               format_func=lambda h: f"Ufuk: {h} işlem günü", label_visibility="collapsed")
+    with c_settings, st.popover("Ayarlar", width="stretch"):
+        s_data, s_tda, s_model = st.columns(3, gap="medium")
+        with s_data:
+            st.markdown("**Veri**")
+            start = st.date_input("Başlangıç", value=pd.Timestamp(STD["baslangic"]).date(), max_value=today,
+                                  min_value=date(1970, 1, 1), format="DD.MM.YYYY", key="start")
+            end = st.date_input("Bitiş", value=today, max_value=today, min_value=date(1970, 1, 1),
+                                format="DD.MM.YYYY", key="end")
+            bases = [PRICE_ADJUSTED, PRICE_RAW]
+            basis = st.selectbox("Fiyat türü", bases, index=bases.index(STD["fiyat_turu"]), key="basis",
+                                 format_func=lambda b: "Düzeltilmiş" if b == PRICE_ADJUSTED else "Ham kapanış")
+            online = st.toggle("Çevrim içi arama", value=True, key="online",
+                               help="Yerelde kesin eşleşme yoksa Yahoo'da arar; en fazla 8 sn bekler.")
+            demo_mode = st.toggle("DEMO modu (sentetik veri)", value=False, key="demo",
+                                  help="Yalnızca arayüzü denemek için. Gerçek piyasa verisi değildir.")
+        with s_tda:
+            st.markdown("**TDA**")
+            profile = st.selectbox("Hesap profili", list(PROFILES), key="profile",
+                                   index=list(PROFILES).index(STD["tda"]["profil"]),
+                                   format_func=lambda k: PROFILES[k]["label"].replace(" (varsayılan)", ""))
+            windows = list(range(20, min(120, MAX_WINDOW) + 1, 5))
+            tda_window = st.selectbox("Pencere (gözlem)", windows, key="window",
+                                      index=windows.index(STD["tda"]["window"]))
+            tda_delay = st.selectbox("Gecikme τ", list(range(1, 6)), key="delay",
+                                     index=STD["tda"]["delay"] - 1)
+            tda_dim = st.selectbox("Gömme boyutu d", list(range(2, 7)), key="dim",
+                                   index=STD["tda"]["dim"] - 2)
+        with s_model:
+            st.markdown("**Model**")
+            ml_kind = st.selectbox("Yöntem", list(ML_KINDS), key="ml_kind", format_func=ML_KINDS.get,
+                                   index=list(ML_KINDS).index(model_std["ml_kind"]))
+            trains = list(range(150, 751, 50))
+            min_train = st.selectbox("En az eğitim satırı", trains, key="min_train",
+                                     index=trains.index(model_std["min_train"]))
+            refits = list(range(5, 61, 5))
+            refit_every = st.selectbox("Yeniden eğitim aralığı", refits, key="refit",
+                                       index=refits.index(model_std["refit_every"]))
+            shares = [0.15, 0.20, 0.25, 0.30, 0.35, 0.40]
+            holdout = st.selectbox("Test payı", shares, key="holdout",
+                                   index=shares.index(model_std["holdout_frac"]),
+                                   format_func=lambda x: fmt.pct(x * 100, 0))
+        deviations = [name for name, value, standard in [
+            ("başlangıç", str(start), STD["baslangic"]), ("fiyat türü", basis, STD["fiyat_turu"]),
+            ("TDA profili", profile, STD["tda"]["profil"]), ("pencere", tda_window, STD["tda"]["window"]),
+            ("gecikme", tda_delay, STD["tda"]["delay"]), ("boyut", tda_dim, STD["tda"]["dim"]),
+            ("yöntem", ml_kind, model_std["ml_kind"]), ("en az eğitim", min_train, model_std["min_train"]),
+            ("yeniden eğitim", refit_every, model_std["refit_every"]),
+            ("test payı", holdout, model_std["holdout_frac"])] if value != standard]
+        memory = rss_mb()
+        ui.note((f"Standart düzenden farklı: {', '.join(deviations)}." if deviations
+                 else "Standart değerlendirme düzeni kullanılıyor.")
+                + (f" Süreç belleği: {memory:.0f} MB." if memory else ""))
+
+max_windows = PROFILES[profile]["max_windows"]
+tda_params = TDAParams(tda_window, tda_delay, tda_dim)
+tda_error = None
+try:
+    tda_params.validate()
+except ValueError as exc:
+    tda_error = str(exc)
+    st.error(tda_error)
+
+if submitted and not demo_mode:
+    if query.strip():
+        ss.last_query = query
+        with st.spinner("Aranıyor"):
+            ss.search_resp = get_search().search(query, online=online)
+        auto = ss.search_resp.auto_selected
+        ss.show_results = auto is None
+        if auto is not None and (ss.get("asset") is None or ss.asset.symbol != auto.symbol):
+            select_asset(auto)
+    else:
+        st.info("Bir varlık adı veya sembol yazın.")
+
+
+# ----------------------------------------------------------------- arama sonuçları
+def search_panel() -> None:
+    resp = ss.search_resp
+    status = resp.online_status
+    current = ss.get("asset")
+    title, close = st.columns([6, 1.2], vertical_alignment="bottom")
+    with title:
+        st.subheader("Arama sonuçları")
+    if current is not None and close.button("Kapat", key="close_results", width="stretch"):
+        ss.show_results = False
+        st.rerun()
+
+    if status in (ONLINE_UNAVAILABLE, ONLINE_COOLDOWN, ONLINE_RATE_LIMITED):
+        msg = "Çevrim içi arama şu an kullanılamıyor" + (" (istek sınırı)" if status == ONLINE_RATE_LIMITED else "")
+        if resp.retry_in_s:
+            msg += f"; {resp.retry_in_s:.0f} sn boyunca otomatik tekrarlanmayacak"
+        if resp.has_real_matches:
+            st.info(msg + ". Yerel katalog sonuçları gösteriliyor.")
+        else:
+            st.warning(msg + ". Yerel katalogda da eşleşme yok; önerileri veya doğrudan sembolü kullanın.")
+    elif resp.not_found:
+        st.error("Eşleşme bulunamadı (yerel katalog ve Yahoo araması).")
+    elif not resp.has_real_matches and status == ONLINE_NOT_REQUESTED:
+        st.warning("Yerel katalogda eşleşme yok. Ayarlardan çevrim içi aramayı açın veya sembolü doğrudan seçin.")
+
+    with st.container(key="candidates"):
+        groups = [("pick", resp.candidates), ("suggest", resp.local.suggestions)]
+        for prefix, matches in groups:
+            if prefix == "suggest" and matches:
+                ui.note("Bunu mu demek istediniz?")
+            for m in matches:
+                a = m.asset
+                info, action = st.columns([6, 1.2], vertical_alignment="center")
+                with info:
+                    parts = [a.symbol, a.exchange, a.country, a.currency, a.instrument_type, m.kind,
+                             a.source, fmt.localize_dates(a.verification_text)]
+                    ui.row(a.name, " · ".join(parts))
+                if action.button("Seç", key=f"{prefix}_{a.symbol}", width="stretch"):
+                    select_asset(a)
+                    st.rerun()
+
+    if status in (ONLINE_UNAVAILABLE, ONLINE_COOLDOWN, ONLINE_RATE_LIMITED):
+        if st.button("Aramayı tekrar dene", key="retry_search"):
+            ss.search_resp = get_search().search(resp.query, online=True, force_online=True, retry=True)
+            st.rerun()
+        if resp.error is not None:
+            ui.technical(resp.error.detail or str(resp.error), "Teknik ayrıntı (arama)")
+    elif status == ONLINE_SKIPPED_EXACT:
+        if st.button("Yahoo'da da ara", key="force_online"):
+            ss.search_resp = get_search().search(resp.query, online=True, force_online=True)
+            st.rerun()
+
+
+# ----------------------------------------------------------------- açılış
+def home() -> None:
+    by_symbol = {a.symbol: a for a in catalog.assets}
+    st.subheader("Piyasalar")
+    ui.note("Yerel önbellekteki son kapanışlar; canlı fiyat değildir. Diğer varlıklar için arama kutusunu kullanın.")
+    with st.container(key="markets"):
+        for symbol in HOME_SYMBOLS:
+            a = by_symbol.get(symbol)
+            if a is None:
+                continue
+            try:
+                closes = clean_fetched(get_cache_reader().fetch(a, cache_only=True), basis)[0]["price"]
+                last = float(closes.iloc[-1])
+                change = (last / float(closes.iloc[-2]) - 1) * 100
+                shown = fmt.num(last, fmt.price_decimals(last, a.instrument_type))
+                unit, when = a.currency, fmt.day(closes.index[-1])
+            except (FinansError, IndexError):
+                shown, unit, change, when = fmt.DASH, "", None, "Henüz veri alınmadı"
+            info, action = st.columns([9, 1], vertical_alignment="center")
+            with info:
+                ui.market_row(a.name, f"{a.symbol} · {a.exchange} · {a.instrument_type}", shown, unit, change, when)
+            if action.button("İncele", key=f"open_{symbol}", width="stretch", type="tertiary"):
+                select_asset(a)
+                st.rerun()
+    ui.note(f"{catalog.membership_note} Panel yatırım tavsiyesi değildir.")
+
+
+catalog = load_catalog()
+for message in catalog.warnings:
+    st.warning(message)
+
+if demo_mode:
+    ui.demo_banner()
+    asset = DEMO_ASSET
+    if "demo_fetch" not in ss:   # oturumda sabit: çekilme zamanı sonuç anahtarının parçasıdır
+        ss.demo_fetch = get_service().fetch(DEMO_ASSET)
+    res = ss.demo_fetch
+    issues: list[str] = []
+else:
+    asset = ss.get("asset")
+    results_open = ss.get("search_resp") is not None and ss.get("show_results", False)
+    if results_open:
+        search_panel()
+    if asset is None:
+        if not results_open:
+            home()
+        st.stop()
+
+    key = (asset.provider, asset.symbol)
+    fetched, failed = ss.get("fetch"), ss.get("fetch_error")
+    if fetched is None or fetched["key"] != key:
+        st.subheader(f"{asset.name} ({asset.symbol})")
+        if failed is not None and failed["key"] == key:
+            err = failed["err"]
+            st.error(f"{asset.symbol}: {err.user_message}")
+            b1, b2, b3 = st.columns(3)
+            if b1.button("Tekrar dene", type="primary", width="stretch", key="retry_fetch"):
+                do_fetch(asset, force=True)
+                st.rerun()
+            if get_service().has_cache(asset) and b2.button("Önbellekteki veriyi kullan", width="stretch",
+                                                           key="use_cache"):
+                do_fetch(asset, cache_only=True)
+                st.rerun()
+            if b3.button("Başka varlık seç", width="stretch", key="change_after_error"):
+                for k in ("asset", "fetch", "fetch_error"):
+                    ss.pop(k, None)
+                ss.show_results = ss.get("search_resp") is not None
+                st.rerun()
+            if asset.source == SOURCE_USER:
+                ui.note("Bu sembol doğrulanmamıştı; hatalı olabilir. Başka bir adayı deneyin.")
+            ui.note("Gerçek veri alınamadığı için analiz yapılmıyor; sentetik veriye geçilmedi.")
+            ui.technical(err.detail)
+        elif st.button("Fiyat verisini getir", type="primary", key="fetch_now"):
+            do_fetch(asset)
+            st.rerun()
+        st.stop()
+    res, issues = fetched["res"], fetched["issues"]
+
+if start >= end:
+    st.error("Başlangıç tarihi bitişten önce olmalı.")
+    st.stop()
+
+# ----------------------------------------------------------------- veri hazırlığı
+full, quality = clean_fetched(res, basis)
+# Oturumda tutulan veri de, çekildikten sonra yeni kapanış oluştuysa eskidir
+res.is_stale = res.is_stale or new_close_available(res.meta.get("session_end"), res.fetched_at)
+df = slice_dates(full, start, end)
+if len(df) < 30:
+    st.error(f"Seçilen tarih aralığında yalnızca {len(df)} gözlem var; analiz için yetersiz.")
+    st.stop()
+price = df["price"]
+view = views.View(
+    asset=asset, res=res, quality=quality, df=df, price=price, returns=analysis.log_returns(price),
+    ppy=analysis.periods_per_year(full.index), currency=res.meta.get("currency") or asset.currency,
+    horizon=horizon, tda_params=tda_params, profile=profile, max_windows=max_windows,
+    cfg=EvalConfig(horizon=horizon, min_train=min_train, refit_every=refit_every, holdout_frac=holdout,
+                   ml_kind=ml_kind),
+    deviations=deviations, obs_age_days=(pd.Timestamp(today) - price.index[-1]).days)
+
+# ----------------------------------------------------------------- varlık başlığı
+h_quote, h_refresh, h_back = st.columns([7.6, 1.2, 1.2], vertical_alignment="center")
+with h_quote:
+    kind = asset.instrument_type
+    if kind == "bilinmiyor":
+        kind = f"sağlayıcı: {res.meta.get('instrumentType') or 'bilinmiyor'}"
+    details = [res.meta.get("fullExchangeName") or asset.exchange, asset.country, kind,
+               res.provider_label.split(" (")[0]]
+    if asset.source == SOURCE_USER:
+        details.append(asset.verification_text)
+    state, warn = view.data_state
+    ui.quote(name=asset.name, symbol=asset.symbol, details=details,
+             last=fmt.num(price.iloc[-1], view.decimals), currency=view.currency,
+             change=float(price.iloc[-1] / price.iloc[-2] - 1) * 100, date=fmt.day(view.last_obs),
+             state=state, warn=warn, note=asset.note.split(". ")[0].rstrip(".") if asset.note else "")
+if not demo_mode:
+    if h_refresh.button("Yenile", key="refresh", width="stretch",
+                        help="Önbelleği atlayıp sağlayıcıdan yeniden çeker."):
+        do_fetch(asset, refresh=True)
+        st.rerun()
+    if h_back.button("Değiştir", key="change", width="stretch", help="Diğer eşleşmeler veya piyasa listesi"):
+        resp = ss.get("search_resp")
+        if resp is not None and len(resp.candidates) + len(resp.local.suggestions) > 0 and any(
+                m.asset.symbol == asset.symbol for m in [*resp.candidates, *resp.local.suggestions]):
+            ss.show_results = True
+        else:
+            for k in ("asset", "fetch", "fetch_error", "search_resp"):
+                ss.pop(k, None)
+        st.rerun()
+
+if issues:
+    st.warning("Sağlayıcı bilgisi katalogla uyuşmuyor: " + "; ".join(issues) + ". Doğru varlığı seçtiğinizden emin olun.")
+if res.refresh_error:
+    st.warning(f"Yenileme başarısız. {describe_age(res.age_hours).capitalize()} çekilen önbellek verisi gösteriliyor"
+               + (" (eski)." if res.is_stale else "."))
+    ui.technical(f"{res.refresh_error}\n{res.refresh_error_detail}", "Teknik ayrıntı (yenileme)")
+elif res.is_stale:
+    st.warning(f"Veri eski ({describe_age(res.age_hours)} çekildi). “Yenile” ile güncelleyin.")
+if deviations:
+    ui.note(f"Ayarlar standart düzenden farklı: {', '.join(deviations)}. Test sonuçlarına bakarak ayar "
+            "değiştirmek test dönemini örneklem içi yapar.")
+
+# ----------------------------------------------------------------- oturumdaki sonuçlar
+data_sig = (res.provider, res.symbol, str(res.fetched_at), str(start), str(end), basis)
+tda_key = (*data_sig, repr(tda_params), max_windows)
+run_key = (*tda_key, repr(view.cfg))
+
+
+def get_tda(compute: bool) -> pd.DataFrame | None:
+    store = ss.setdefault("tda_store", {})
+    if tda_key in store:
+        return store[tda_key]
+    if not compute:
+        return None
+    feats = cached_tda(view.returns.reindex(price.index), tda_params.window, tda_params.delay,
+                       tda_params.dim, max_windows)
+    bounded_put("tda_store", tda_key, feats, 2)
+    return feats
+
+
+def run_models() -> None:
+    errors = ss.setdefault("eval_error", {})
+    errors.pop(run_key, None)
+    progress = st.progress(0.0, text="TDA özellikleri hesaplanıyor")
+    try:
+        feats = get_tda(True)
+        result = walk_forward(
+            price, base_features(price), feats, view.cfg,
+            progress=lambda f, _: progress.progress(min(f, 1.0), text=f"Geçmiş test: {fmt.pct(min(f, 1.0) * 100, 0)}"))
+        bounded_put("eval_results", run_key, result, 3)
+    except InsufficientDataError as exc:
+        errors[run_key] = str(exc)
+    except Exception as exc:
+        errors[run_key] = f"Değerlendirme başarısız: {type(exc).__name__}: {exc}"
+    progress.empty()
+
+
+# ----------------------------------------------------------------- sekmeler
+tab_forecast, tab_price, tab_stats, tab_tda, tab_data = st.tabs(
+    ["Tahmin", "Fiyat", "İstatistik", "TDA", "Veri ve kalite"], key="tabs")
+
+with tab_forecast:
+    if tda_error:
+        st.error("TDA ayarları geçersiz; tahmin için önce Ayarlar'dan düzeltin.")
+    else:
+        result = ss.get("eval_results", {}).get(run_key)
+        if result is None:
+            if st.button("Modelleri değerlendir ve tahmin üret", type="primary", key="run_models"):
+                run_models()
+                st.rerun()
+            error = ss.get("eval_error", {}).get(run_key)
+            if error:
+                st.error(f"Tahmin üretilmedi: {error}")
+            views.before_run(view)
+        else:
+            if end < today - timedelta(days=5):
+                st.info(f"Bitiş tarihi bugünden önce; tahmin {fmt.day(view.last_obs)} itibarıyladır.")
+            views.forecast(view, result)
+            views.test_results(view, result)
+            views.tda_effect(result)
+            views.limitations(view, result)
+with tab_price:
+    views.price(view)
+with tab_stats:
+    views.statistics(view)
+with tab_tda:
+    views.topology(view, get_tda, tda_error)
+with tab_data:
+    views.data(view, catalog)

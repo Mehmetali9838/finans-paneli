@@ -1,0 +1,2 @@
+# cmd.exe LF satır sonlu .bat dosyalarını hatalı çalıştırabilir
+*.bat text eol=crlf

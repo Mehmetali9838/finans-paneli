@@ -1,0 +1,26 @@
+# Palet: IBM Carbon Design System, Gray 100 teması.
+# Yazı tipi bilerek sistemden gelir; dış yazı tipi sunucusuna istek gönderilmez.
+[theme]
+base = "dark"
+primaryColor = "#0f62fe"
+backgroundColor = "#161616"
+secondaryBackgroundColor = "#262626"
+textColor = "#f4f4f4"
+linkColor = "#78a9ff"
+borderColor = "#393939"
+font = "'Segoe UI', system-ui, sans-serif"
+headingFont = "'Segoe UI Semibold', 'Segoe UI', system-ui, sans-serif"
+baseFontSize = 14
+baseRadius = "2px"
+buttonRadius = "2px"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+headless = true
+address = "localhost"
+port = 8501
+
+[browser]
+gatherUsageStats = false

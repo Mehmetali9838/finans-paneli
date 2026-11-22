@@ -1,0 +1,4019 @@
+{
+ "duzen": {
+  "ad": "standart-2026-11-21",
+  "aciklama": "Sabit değerlendirme düzeni (2026-11-21). Kör bir ön kayıt DEĞİLDİR: düzen yazılmadan önce FROTO.IS ve THYAO.IS için örtüşen test dönemlerinin sonuçları görülmüştü; bu varlıklarda test dönemi bağımsız sayılamaz. XU100.IS, AAPL, USDTRY=X ve GC=F için düzenden önce model sonucu üretilmemişti; onların test dönemleri de bu düzenin ilk raporuyla görülmüş oldu. Düzen, yazıldıktan sonra test dönemi sonuçlarına bakılarak DEĞİŞTİRİLMEZ. Değişiklik gerekirse yeni bir ad/sürümle ayrı dosya oluşturulur ve eski sonuçlar korunur.",
+  "baslangic": "2016-01-01",
+  "fiyat_turu": "adj_close",
+  "ufuklar": [
+   1,
+   5,
+   20
+  ],
+  "tda": {
+   "window": 40,
+   "delay": 1,
+   "dim": 3,
+   "profil": "standart"
+  },
+  "model": {
+   "ml_kind": "ridge",
+   "min_train": 500,
+   "refit_every": 20,
+   "holdout_frac": 0.25,
+   "interval_level": 0.9
+  },
+  "varliklar": [
+   "FROTO.IS",
+   "XU100.IS",
+   "AAPL",
+   "USDTRY=X",
+   "GC=F"
+  ]
+ },
+ "kayitlar": [
+  {
+   "uretim_zamani_utc": "2026-11-21T11:47:47+00:00",
+   "yapilandirma": {
+    "horizon": 1,
+    "min_train": 500,
+    "refit_every": 20,
+    "holdout_frac": 0.25,
+    "interval_level": 0.9,
+    "ml_kind": "ridge",
+    "tda": {
+     "window": 40,
+     "delay": 1,
+     "dim": 3,
+     "profil": "standart",
+     "max_windows": 2500
+    }
+   },
+   "veri": {
+    "sembol": "FROTO.IS",
+    "ad": "Ford Otosan",
+    "tur": "Hisse",
+    "kaynak": "Yahoo Finance (yfinance, resmî olmayan ücretsiz API)",
+    "cekilme_zamani": "2026-11-21T11:22:22.747370+00:00",
+    "onbellek_durumu": "yerel önbellekten (25 dk önce çekildi)",
+    "eski_mi": false,
+    "para_birimi": "TRY",
+    "gozlem": 2767,
+    "ilk": "2016-01-01",
+    "son": "2026-11-20",
+    "tamamlanmamis_son_gun_cikarildi": null,
+    "fiyat_turu": "adj_close"
+   },
+   "hedef": "y_t = ln(P_(t+1) / P_t), h = 1 gözlem (varlığın kendi işlem takvimi)",
+   "son_gozlem": "2026-11-20T00:00:00",
+   "son_fiyat": 70.19999694824219,
+   "gelistirme": {
+    "n": 1498,
+    "aralik": [
+     "2018-12-11T00:00:00",
+     "2024-11-20T00:00:00"
+    ]
+   },
+   "test": {
+    "n": 500,
+    "aralik": [
+     "2024-11-22T00:00:00",
+     "2026-11-19T00:00:00"
+    ]
+   },
+   "olcutler_ortak_tarihler": [
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 1498,
+     "Başlangıç": "2018-12-11",
+     "Bitiş": "2024-11-20",
+     "MAE (%)": 1.9963895568480272,
+     "RMSE (%)": 2.7334747107302504,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Klasik: AR(p)",
+     "n": 1498,
+     "Başlangıç": "2018-12-11",
+     "Bitiş": "2024-11-20",
+     "MAE (%)": 2.0057899627460998,
+     "RMSE (%)": 2.7409223352448624,
+     "Yön doğruluğu (%)": 50.7482993197279,
+     "Yön n": 1470,
+     "Not": "",
+     "ŷ>0 oranı (%)": 86.9826435246996
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'sız)",
+     "n": 1498,
+     "Başlangıç": "2018-12-11",
+     "Bitiş": "2024-11-20",
+     "MAE (%)": 1.9991670073158563,
+     "RMSE (%)": 2.730453257642029,
+     "Yön doğruluğu (%)": 52.244897959183675,
+     "Yön n": 1470,
+     "Not": "",
+     "ŷ>0 oranı (%)": 98.39786381842457
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'lı)",
+     "n": 1498,
+     "Başlangıç": "2018-12-11",
+     "Bitiş": "2024-11-20",
+     "MAE (%)": 1.9996282220507602,
+     "RMSE (%)": 2.729357949235886,
+     "Yön doğruluğu (%)": 52.244897959183675,
+     "Yön n": 1470,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.26568758344459
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 500,
+     "Başlangıç": "2024-11-22",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.570969706295052,
+     "RMSE (%)": 2.066104333759192,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Klasik: AR(p)",
+     "n": 500,
+     "Başlangıç": "2024-11-22",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.5887647494829915,
+     "RMSE (%)": 2.0762185514045157,
+     "Yön doğruluğu (%)": 46.16935483870967,
+     "Yön n": 496,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'sız)",
+     "n": 500,
+     "Başlangıç": "2024-11-22",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.594601263624009,
+     "RMSE (%)": 2.079691210272196,
+     "Yön doğruluğu (%)": 46.16935483870967,
+     "Yön n": 496,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'lı)",
+     "n": 500,
+     "Başlangıç": "2024-11-22",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.5955124972167987,
+     "RMSE (%)": 2.0807451242637436,
+     "Yön doğruluğu (%)": 46.16935483870967,
+     "Yön n": 496,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    }
+   ],
+   "aralik_kapsami": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 94.0,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 8.392492187939707
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 94.19999999999999,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 8.464617033951857
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 94.19999999999999,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 8.429422645203239
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 94.0,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 8.430388155851922
+    }
+   ],
+   "tda_karsilastirma": {
+    "Geliştirme": {
+     "n": 1498,
+     "MAE TDA'sız (%)": 1.9991670073158563,
+     "MAE TDA'lı (%)": 1.9996282220507602,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.0004612147349039031,
+     "Yön TDA'sız (%)": 52.244897959183675,
+     "Yön TDA'lı (%)": 52.244897959183675,
+     "DM (HLN, >0 TDA lehine)": 0.7023054801550004,
+     "DM p (yaklaşık)": 0.4825978587799215,
+     "DM n": 1498,
+     "DM NW gecikme": 0,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 48.264352469959945
+    },
+    "Test": {
+     "n": 500,
+     "MAE TDA'sız (%)": 1.594601263624009,
+     "MAE TDA'lı (%)": 1.5955124972167987,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.000911233592789662,
+     "Yön TDA'sız (%)": 46.16935483870967,
+     "Yön TDA'lı (%)": 46.16935483870967,
+     "DM (HLN, >0 TDA lehine)": -2.412816612938873,
+     "DM p (yaklaşık)": 0.0161893130036779,
+     "DM n": 500,
+     "DM NW gecikme": 0,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 46.6
+    }
+   },
+   "dm_varsayim_notlari": [
+    "Karşılaştırılan ML modelleri İÇ İÇEDİR (TDA'lı model TDA'sızın tüm özelliklerini içerir) ve pencere genişleyendir; bu durumda DM istatistiğinin standart (normal/t) dağılımı teorik olarak garanti değildir (Clark–McCracken). p-değeri yaklaşık bir göstergedir, kesin kanıt değildir.",
+    "h>1'de ileri hedefler örtüşür; hatalar bağımlıdır. Newey–West (Bartlett, h−1 gecikme) varyansı ve Harvey–Leybourne–Newbold küçük örnek düzeltmesi uygulanır; yine de seri korelasyonun h−1'den uzun sürmesi veya oynaklık rejim değişimleri p-değerini etkileyebilir.",
+    "Anlamlı fark bulunmaması modellerin EŞDEĞER olduğunu göstermez; yalnızca bu test döneminde farkın gürültüden ayırt edilemediğini gösterir."
+   ],
+   "son_tahmin": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Son fiyat": 70.19999694824219,
+     "Tahmin log getiri (%)": 0.0,
+     "Tahmin basit getiri (%)": 0.0,
+     "Karşılık gelen fiyat": 70.19999694824219,
+     "Ampirik aralık alt (90% nominal)": 67.71416328944251,
+     "Ampirik aralık üst (90% nominal)": 73.46530115971777
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Son fiyat": 70.19999694824219,
+     "Tahmin log getiri (%)": 0.13794774891021364,
+     "Tahmin basit getiri (%)": 0.13804294058392674,
+     "Karşılık gelen fiyat": 70.29690308831937,
+     "Ampirik aralık alt (90% nominal)": 67.70144606959714,
+     "Ampirik aralık üst (90% nominal)": 73.41721798719408
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Son fiyat": 70.19999694824219,
+     "Tahmin log getiri (%)": 0.14657003819833653,
+     "Tahmin basit getiri (%)": 0.14667750457690865,
+     "Karşılık gelen fiyat": 70.30296455197893,
+     "Ampirik aralık alt (90% nominal)": 67.67986355110338,
+     "Ampirik aralık üst (90% nominal)": 73.41132977838512
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Son fiyat": 70.19999694824219,
+     "Tahmin log getiri (%)": 0.15054246234895455,
+     "Tahmin basit getiri (%)": 0.15065583439768382,
+     "Karşılık gelen fiyat": 70.3057573393917,
+     "Ampirik aralık alt (90% nominal)": 67.67649630017385,
+     "Ampirik aralık üst (90% nominal)": 73.44360526456188
+    }
+   ],
+   "ar_mertebeleri": {
+    "0": 56,
+    "2": 17,
+    "1": 13,
+    "4": 10,
+    "3": 4
+   },
+   "mesajlar": []
+  },
+  {
+   "uretim_zamani_utc": "2026-11-21T11:48:19+00:00",
+   "yapilandirma": {
+    "horizon": 5,
+    "min_train": 500,
+    "refit_every": 20,
+    "holdout_frac": 0.25,
+    "interval_level": 0.9,
+    "ml_kind": "ridge",
+    "tda": {
+     "window": 40,
+     "delay": 1,
+     "dim": 3,
+     "profil": "standart",
+     "max_windows": 2500
+    }
+   },
+   "veri": {
+    "sembol": "FROTO.IS",
+    "ad": "Ford Otosan",
+    "tur": "Hisse",
+    "kaynak": "Yahoo Finance (yfinance, resmî olmayan ücretsiz API)",
+    "cekilme_zamani": "2026-11-21T11:22:22.747370+00:00",
+    "onbellek_durumu": "yerel önbellekten (25 dk önce çekildi)",
+    "eski_mi": false,
+    "para_birimi": "TRY",
+    "gozlem": 2767,
+    "ilk": "2016-01-01",
+    "son": "2026-11-20",
+    "tamamlanmamis_son_gun_cikarildi": null,
+    "fiyat_turu": "adj_close"
+   },
+   "hedef": "y_t = ln(P_(t+5) / P_t), h = 5 gözlem (varlığın kendi işlem takvimi)",
+   "son_gozlem": "2026-11-20T00:00:00",
+   "son_fiyat": 70.19999694824219,
+   "gelistirme": {
+    "n": 1488,
+    "aralik": [
+     "2018-12-17T00:00:00",
+     "2024-11-12T00:00:00"
+    ]
+   },
+   "test": {
+    "n": 498,
+    "aralik": [
+     "2024-11-20T00:00:00",
+     "2026-11-13T00:00:00"
+    ]
+   },
+   "olcutler_ortak_tarihler": [
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 1488,
+     "Başlangıç": "2018-12-17",
+     "Bitiş": "2024-11-12",
+     "MAE (%)": 4.496496937113234,
+     "RMSE (%)": 6.127282731898132,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Klasik: AR(p)",
+     "n": 1488,
+     "Başlangıç": "2018-12-17",
+     "Bitiş": "2024-11-12",
+     "MAE (%)": 4.449139987014638,
+     "RMSE (%)": 6.047915208016329,
+     "Yön doğruluğu (%)": 56.65091154625254,
+     "Yön n": 1481,
+     "Not": "",
+     "ŷ>0 oranı (%)": 98.65591397849462
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'sız)",
+     "n": 1488,
+     "Başlangıç": "2018-12-17",
+     "Bitiş": "2024-11-12",
+     "MAE (%)": 4.467362774205251,
+     "RMSE (%)": 6.054542066217661,
+     "Yön doğruluğu (%)": 55.232950708980425,
+     "Yön n": 1481,
+     "Not": "",
+     "ŷ>0 oranı (%)": 94.6236559139785
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'lı)",
+     "n": 1488,
+     "Başlangıç": "2018-12-17",
+     "Bitiş": "2024-11-12",
+     "MAE (%)": 4.458275543253299,
+     "RMSE (%)": 6.045804451410727,
+     "Yön doğruluğu (%)": 56.718433490884536,
+     "Yön n": 1481,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.52956989247312
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 498,
+     "Başlangıç": "2024-11-20",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 3.747386586710496,
+     "RMSE (%)": 4.7214321718680345,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Klasik: AR(p)",
+     "n": 498,
+     "Başlangıç": "2024-11-20",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 3.8910322598059417,
+     "RMSE (%)": 4.826987994212302,
+     "Yön doğruluğu (%)": 44.57831325301205,
+     "Yön n": 498,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'sız)",
+     "n": 498,
+     "Başlangıç": "2024-11-20",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 3.923826399640804,
+     "RMSE (%)": 4.856663323709155,
+     "Yön doğruluğu (%)": 44.57831325301205,
+     "Yön n": 498,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'lı)",
+     "n": 498,
+     "Başlangıç": "2024-11-20",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 3.926877288079203,
+     "RMSE (%)": 4.864065896498297,
+     "Yön doğruluğu (%)": 44.57831325301205,
+     "Yön n": 498,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    }
+   ],
+   "aralik_kapsami": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 91.56626506024097,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 17.582741109771444
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 92.16867469879519,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 17.730239267509035
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 91.96787148594377,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 17.662670535955243
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 92.16867469879519,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 17.750646192436783
+    }
+   ],
+   "tda_karsilastirma": {
+    "Geliştirme": {
+     "n": 1488,
+     "MAE TDA'sız (%)": 4.467362774205251,
+     "MAE TDA'lı (%)": 4.458275543253299,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": 0.009087230951951852,
+     "Yön TDA'sız (%)": 55.232950708980425,
+     "Yön TDA'lı (%)": 56.718433490884536,
+     "DM (HLN, >0 TDA lehine)": 0.7073124533479788,
+     "DM p (yaklaşık)": 0.4794831597328566,
+     "DM n": 1488,
+     "DM NW gecikme": 4,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 47.513440860215056
+    },
+    "Test": {
+     "n": 498,
+     "MAE TDA'sız (%)": 3.923826399640804,
+     "MAE TDA'lı (%)": 3.926877288079203,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.0030508884383988466,
+     "Yön TDA'sız (%)": 44.57831325301205,
+     "Yön TDA'lı (%)": 44.57831325301205,
+     "DM (HLN, >0 TDA lehine)": -1.912299865853505,
+     "DM p (yaklaşık)": 0.05641230702931628,
+     "DM n": 498,
+     "DM NW gecikme": 4,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 45.58232931726908
+    }
+   },
+   "dm_varsayim_notlari": [
+    "Karşılaştırılan ML modelleri İÇ İÇEDİR (TDA'lı model TDA'sızın tüm özelliklerini içerir) ve pencere genişleyendir; bu durumda DM istatistiğinin standart (normal/t) dağılımı teorik olarak garanti değildir (Clark–McCracken). p-değeri yaklaşık bir göstergedir, kesin kanıt değildir.",
+    "h>1'de ileri hedefler örtüşür; hatalar bağımlıdır. Newey–West (Bartlett, h−1 gecikme) varyansı ve Harvey–Leybourne–Newbold küçük örnek düzeltmesi uygulanır; yine de seri korelasyonun h−1'den uzun sürmesi veya oynaklık rejim değişimleri p-değerini etkileyebilir.",
+    "Anlamlı fark bulunmaması modellerin EŞDEĞER olduğunu göstermez; yalnızca bu test döneminde farkın gürültüden ayırt edilemediğini gösterir."
+   ],
+   "son_tahmin": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Son fiyat": 70.19999694824219,
+     "Tahmin log getiri (%)": 0.0,
+     "Tahmin basit getiri (%)": 0.0,
+     "Karşılık gelen fiyat": 70.19999694824219,
+     "Ampirik aralık alt (90% nominal)": 65.24271505207298,
+     "Ampirik aralık üst (90% nominal)": 77.61387746405478
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Son fiyat": 70.19999694824219,
+     "Tahmin log getiri (%)": 0.6897387445510681,
+     "Tahmin basit getiri (%)": 0.6921229206062751,
+     "Karşılık gelen fiyat": 70.68586721738588,
+     "Ampirik aralık alt (90% nominal)": 65.14350529310914,
+     "Ampirik aralık üst (90% nominal)": 77.51183717642178
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Son fiyat": 70.19999694824219,
+     "Tahmin log getiri (%)": 0.8484777206436882,
+     "Tahmin basit getiri (%)": 0.8520874950101565,
+     "Karşılık gelen fiyat": 70.79816234373567,
+     "Ampirik aralık alt (90% nominal)": 65.16195941547412,
+     "Ampirik aralık üst (90% nominal)": 77.62194800555655
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Son fiyat": 70.19999694824219,
+     "Tahmin log getiri (%)": 0.8915221958643478,
+     "Tahmin basit getiri (%)": 0.8955080912349311,
+     "Karşılık gelen fiyat": 70.82864360096038,
+     "Ampirik aralık alt (90% nominal)": 65.16504452391567,
+     "Ampirik aralık üst (90% nominal)": 77.660094017565
+    }
+   ],
+   "ar_mertebeleri": {
+    "0": 55,
+    "2": 18,
+    "1": 14,
+    "4": 9,
+    "3": 4
+   },
+   "mesajlar": []
+  },
+  {
+   "uretim_zamani_utc": "2026-11-21T11:48:52+00:00",
+   "yapilandirma": {
+    "horizon": 20,
+    "min_train": 500,
+    "refit_every": 20,
+    "holdout_frac": 0.25,
+    "interval_level": 0.9,
+    "ml_kind": "ridge",
+    "tda": {
+     "window": 40,
+     "delay": 1,
+     "dim": 3,
+     "profil": "standart",
+     "max_windows": 2500
+    }
+   },
+   "veri": {
+    "sembol": "FROTO.IS",
+    "ad": "Ford Otosan",
+    "tur": "Hisse",
+    "kaynak": "Yahoo Finance (yfinance, resmî olmayan ücretsiz API)",
+    "cekilme_zamani": "2026-11-21T11:22:22.747370+00:00",
+    "onbellek_durumu": "yerel önbellekten (25 dk önce çekildi)",
+    "eski_mi": false,
+    "para_birimi": "TRY",
+    "gozlem": 2767,
+    "ilk": "2016-01-01",
+    "son": "2026-11-20",
+    "tamamlanmamis_son_gun_cikarildi": null,
+    "fiyat_turu": "adj_close"
+   },
+   "hedef": "y_t = ln(P_(t+20) / P_t), h = 20 gözlem (varlığın kendi işlem takvimi)",
+   "son_gozlem": "2026-11-20T00:00:00",
+   "son_fiyat": 70.19999694824219,
+   "gelistirme": {
+    "n": 1451,
+    "aralik": [
+     "2019-01-07T00:00:00",
+     "2024-10-10T00:00:00"
+    ]
+   },
+   "test": {
+    "n": 490,
+    "aralik": [
+     "2024-11-11T00:00:00",
+     "2026-10-22T00:00:00"
+    ]
+   },
+   "olcutler_ortak_tarihler": [
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 1451,
+     "Başlangıç": "2019-01-07",
+     "Bitiş": "2024-10-10",
+     "MAE (%)": 9.297287592179938,
+     "RMSE (%)": 12.344976524935971,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Klasik: AR(p)",
+     "n": 1451,
+     "Başlangıç": "2019-01-07",
+     "Bitiş": "2024-10-10",
+     "MAE (%)": 8.833582594909895,
+     "RMSE (%)": 11.687414881256863,
+     "Yön doğruluğu (%)": 65.83850931677019,
+     "Yön n": 1449,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'sız)",
+     "n": 1451,
+     "Başlangıç": "2019-01-07",
+     "Bitiş": "2024-10-10",
+     "MAE (%)": 9.176016370045815,
+     "RMSE (%)": 11.885878467962046,
+     "Yön doğruluğu (%)": 60.24844720496895,
+     "Yön n": 1449,
+     "Not": "",
+     "ŷ>0 oranı (%)": 91.0406616126809
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'lı)",
+     "n": 1451,
+     "Başlangıç": "2019-01-07",
+     "Bitiş": "2024-10-10",
+     "MAE (%)": 8.931509869090966,
+     "RMSE (%)": 11.73279032327213,
+     "Yön doğruluğu (%)": 64.18219461697723,
+     "Yön n": 1449,
+     "Not": "",
+     "ŷ>0 oranı (%)": 96.55410062026189
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 490,
+     "Başlangıç": "2024-11-11",
+     "Bitiş": "2026-10-22",
+     "MAE (%)": 7.29030332267728,
+     "RMSE (%)": 9.092201771507941,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Klasik: AR(p)",
+     "n": 490,
+     "Başlangıç": "2024-11-11",
+     "Bitiş": "2026-10-22",
+     "MAE (%)": 8.461376325336808,
+     "RMSE (%)": 10.007021658207117,
+     "Yön doğruluğu (%)": 37.83231083844581,
+     "Yön n": 489,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'sız)",
+     "n": 490,
+     "Başlangıç": "2024-11-11",
+     "Bitiş": "2026-10-22",
+     "MAE (%)": 8.618410568993967,
+     "RMSE (%)": 10.151295145913187,
+     "Yön doğruluğu (%)": 37.83231083844581,
+     "Yön n": 489,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'lı)",
+     "n": 490,
+     "Başlangıç": "2024-11-11",
+     "Bitiş": "2026-10-22",
+     "MAE (%)": 8.652538009933506,
+     "RMSE (%)": 10.191316008776917,
+     "Yön doğruluğu (%)": 37.83231083844581,
+     "Yön n": 489,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    }
+   ],
+   "aralik_kapsami": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 90.40816326530611,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 36.02568314209411
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 91.22448979591836,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 36.85811518004719
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 91.42857142857143,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 37.172690952573255
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 91.02040816326532,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 36.78866002557285
+    }
+   ],
+   "tda_karsilastirma": {
+    "Geliştirme": {
+     "n": 1451,
+     "MAE TDA'sız (%)": 9.176016370045815,
+     "MAE TDA'lı (%)": 8.931509869090966,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": 0.2445065009548486,
+     "Yön TDA'sız (%)": 60.24844720496895,
+     "Yön TDA'lı (%)": 64.18219461697723,
+     "DM (HLN, >0 TDA lehine)": 1.0705885829623916,
+     "DM p (yaklaşık)": 0.2845326287240622,
+     "DM n": 1451,
+     "DM NW gecikme": 19,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 50.79255685733977
+    },
+    "Test": {
+     "n": 490,
+     "MAE TDA'sız (%)": 8.618410568993967,
+     "MAE TDA'lı (%)": 8.652538009933506,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.0341274409395389,
+     "Yön TDA'sız (%)": 37.83231083844581,
+     "Yön TDA'lı (%)": 37.83231083844581,
+     "DM (HLN, >0 TDA lehine)": -1.039977758365801,
+     "DM p (yaklaşık)": 0.29886415798128263,
+     "DM n": 490,
+     "DM NW gecikme": 19,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 42.44897959183673
+    }
+   },
+   "dm_varsayim_notlari": [
+    "Karşılaştırılan ML modelleri İÇ İÇEDİR (TDA'lı model TDA'sızın tüm özelliklerini içerir) ve pencere genişleyendir; bu durumda DM istatistiğinin standart (normal/t) dağılımı teorik olarak garanti değildir (Clark–McCracken). p-değeri yaklaşık bir göstergedir, kesin kanıt değildir.",
+    "h>1'de ileri hedefler örtüşür; hatalar bağımlıdır. Newey–West (Bartlett, h−1 gecikme) varyansı ve Harvey–Leybourne–Newbold küçük örnek düzeltmesi uygulanır; yine de seri korelasyonun h−1'den uzun sürmesi veya oynaklık rejim değişimleri p-değerini etkileyebilir.",
+    "Anlamlı fark bulunmaması modellerin EŞDEĞER olduğunu göstermez; yalnızca bu test döneminde farkın gürültüden ayırt edilemediğini gösterir."
+   ],
+   "son_tahmin": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Son fiyat": 70.19999694824219,
+     "Tahmin log getiri (%)": 0.0,
+     "Tahmin basit getiri (%)": 0.0,
+     "Karşılık gelen fiyat": 70.19999694824219,
+     "Ampirik aralık alt (90% nominal)": 61.746560163289814,
+     "Ampirik aralık üst (90% nominal)": 88.18366876240147
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Son fiyat": 70.19999694824219,
+     "Tahmin log getiri (%)": 2.7589549782042737,
+     "Tahmin basit getiri (%)": 2.797366580334959,
+     "Karşılık gelen fiyat": 72.16374820226848,
+     "Ampirik aralık alt (90% nominal)": 61.48067245497013,
+     "Ampirik aralık üst (90% nominal)": 87.93362847124594
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Son fiyat": 70.19999694824219,
+     "Tahmin log getiri (%)": 3.2014556003113244,
+     "Tahmin basit getiri (%)": 3.2532534742524044,
+     "Karşılık gelen fiyat": 72.48378078788596,
+     "Ampirik aralık alt (90% nominal)": 61.452651063674224,
+     "Ampirik aralık üst (90% nominal)": 88.33779705716088
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Son fiyat": 70.19999694824219,
+     "Tahmin log getiri (%)": 3.2472765262717895,
+     "Tahmin basit getiri (%)": 3.300575912040249,
+     "Karşılık gelen fiyat": 72.51700113776886,
+     "Ampirik aralık alt (90% nominal)": 61.52511990711759,
+     "Ampirik aralık üst (90% nominal)": 88.30685511123845
+    }
+   ],
+   "ar_mertebeleri": {
+    "0": 55,
+    "2": 16,
+    "1": 14,
+    "4": 9,
+    "3": 4
+   },
+   "mesajlar": []
+  },
+  {
+   "uretim_zamani_utc": "2026-11-21T11:49:33+00:00",
+   "yapilandirma": {
+    "horizon": 1,
+    "min_train": 500,
+    "refit_every": 20,
+    "holdout_frac": 0.25,
+    "interval_level": 0.9,
+    "ml_kind": "ridge",
+    "tda": {
+     "window": 40,
+     "delay": 1,
+     "dim": 3,
+     "profil": "standart",
+     "max_windows": 2500
+    }
+   },
+   "veri": {
+    "sembol": "XU100.IS",
+    "ad": "BIST 100 Endeksi",
+    "tur": "Endeks",
+    "kaynak": "Yahoo Finance (yfinance, resmî olmayan ücretsiz API)",
+    "cekilme_zamani": "2026-11-21T11:22:38.889530+00:00",
+    "onbellek_durumu": "yerel önbellekten (26 dk önce çekildi)",
+    "eski_mi": false,
+    "para_birimi": "TRY",
+    "gozlem": 2721,
+    "ilk": "2016-01-04",
+    "son": "2026-11-20",
+    "tamamlanmamis_son_gun_cikarildi": null,
+    "fiyat_turu": "adj_close"
+   },
+   "hedef": "y_t = ln(P_(t+1) / P_t), h = 1 gözlem (varlığın kendi işlem takvimi)",
+   "son_gozlem": "2026-11-20T00:00:00",
+   "son_fiyat": 11131.2998046875,
+   "gelistirme": {
+    "n": 1498,
+    "aralik": [
+     "2018-11-15T00:00:00",
+     "2024-11-18T00:00:00"
+    ]
+   },
+   "test": {
+    "n": 500,
+    "aralik": [
+     "2024-11-20T00:00:00",
+     "2026-11-19T00:00:00"
+    ]
+   },
+   "olcutler_ortak_tarihler": [
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 1498,
+     "Başlangıç": "2018-11-15",
+     "Bitiş": "2024-11-18",
+     "MAE (%)": 1.2368221250363192,
+     "RMSE (%)": 1.7480942072577534,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Klasik: AR(p)",
+     "n": 1498,
+     "Başlangıç": "2018-11-15",
+     "Bitiş": "2024-11-18",
+     "MAE (%)": 1.2327486682715831,
+     "RMSE (%)": 1.7496382556310819,
+     "Yön doğruluğu (%)": 53.7433155080214,
+     "Yön n": 1496,
+     "Not": "",
+     "ŷ>0 oranı (%)": 77.97062750333778
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'sız)",
+     "n": 1498,
+     "Başlangıç": "2018-11-15",
+     "Bitiş": "2024-11-18",
+     "MAE (%)": 1.2272645223308805,
+     "RMSE (%)": 1.7433268485875095,
+     "Yön doğruluğu (%)": 55.88235294117647,
+     "Yön n": 1496,
+     "Not": "",
+     "ŷ>0 oranı (%)": 95.86114819759679
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'lı)",
+     "n": 1498,
+     "Başlangıç": "2018-11-15",
+     "Bitiş": "2024-11-18",
+     "MAE (%)": 1.228327218602105,
+     "RMSE (%)": 1.7436953982388985,
+     "Yön doğruluğu (%)": 56.082887700534755,
+     "Yön n": 1496,
+     "Not": "",
+     "ŷ>0 oranı (%)": 94.99332443257677
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 500,
+     "Başlangıç": "2024-11-20",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.130005075424736,
+     "RMSE (%)": 1.5654776826551267,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Klasik: AR(p)",
+     "n": 500,
+     "Başlangıç": "2024-11-20",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.130559671346359,
+     "RMSE (%)": 1.5637675292967161,
+     "Yön doğruluğu (%)": 51.6,
+     "Yön n": 500,
+     "Not": "",
+     "ŷ>0 oranı (%)": 94.6
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'sız)",
+     "n": 500,
+     "Başlangıç": "2024-11-20",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.13165791255997,
+     "RMSE (%)": 1.5657032153865478,
+     "Yön doğruluğu (%)": 51.2,
+     "Yön n": 500,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.8
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'lı)",
+     "n": 500,
+     "Başlangıç": "2024-11-20",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.1322286481113888,
+     "RMSE (%)": 1.5655584616701288,
+     "Yön doğruluğu (%)": 51.2,
+     "Yön n": 500,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.8
+    }
+   ],
+   "aralik_kapsami": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 92.2,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 5.283572485693026
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 93.2,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 5.332572033452896
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 92.80000000000001,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 5.29426392114605
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 92.80000000000001,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 5.291904608046829
+    }
+   ],
+   "tda_karsilastirma": {
+    "Geliştirme": {
+     "n": 1498,
+     "MAE TDA'sız (%)": 1.2272645223308805,
+     "MAE TDA'lı (%)": 1.228327218602105,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.0010626962712245724,
+     "Yön TDA'sız (%)": 55.88235294117647,
+     "Yön TDA'lı (%)": 56.082887700534755,
+     "DM (HLN, >0 TDA lehine)": -0.4785243768183889,
+     "DM p (yaklaşık)": 0.6323469065812899,
+     "DM n": 1498,
+     "DM NW gecikme": 0,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 48.197596795727634
+    },
+    "Test": {
+     "n": 500,
+     "MAE TDA'sız (%)": 1.13165791255997,
+     "MAE TDA'lı (%)": 1.1322286481113888,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.0005707355514188439,
+     "Yön TDA'sız (%)": 51.2,
+     "Yön TDA'lı (%)": 51.2,
+     "DM (HLN, >0 TDA lehine)": 0.22339833164876738,
+     "DM p (yaklaşık)": 0.8233169266210569,
+     "DM n": 500,
+     "DM NW gecikme": 0,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 50.6
+    }
+   },
+   "dm_varsayim_notlari": [
+    "Karşılaştırılan ML modelleri İÇ İÇEDİR (TDA'lı model TDA'sızın tüm özelliklerini içerir) ve pencere genişleyendir; bu durumda DM istatistiğinin standart (normal/t) dağılımı teorik olarak garanti değildir (Clark–McCracken). p-değeri yaklaşık bir göstergedir, kesin kanıt değildir.",
+    "h>1'de ileri hedefler örtüşür; hatalar bağımlıdır. Newey–West (Bartlett, h−1 gecikme) varyansı ve Harvey–Leybourne–Newbold küçük örnek düzeltmesi uygulanır; yine de seri korelasyonun h−1'den uzun sürmesi veya oynaklık rejim değişimleri p-değerini etkileyebilir.",
+    "Anlamlı fark bulunmaması modellerin EŞDEĞER olduğunu göstermez; yalnızca bu test döneminde farkın gürültüden ayırt edilemediğini gösterir."
+   ],
+   "son_tahmin": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Son fiyat": 11131.2998046875,
+     "Tahmin log getiri (%)": 0.0,
+     "Tahmin basit getiri (%)": 0.0,
+     "Karşılık gelen fiyat": 11131.2998046875,
+     "Ampirik aralık alt (90% nominal)": 10866.27914058173,
+     "Ampirik aralık üst (90% nominal)": 11440.0463671824
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Son fiyat": 11131.2998046875,
+     "Tahmin log getiri (%)": -0.066605907299714,
+     "Tahmin basit getiri (%)": -0.06658373048924471,
+     "Karşılık gelen fiyat": 11123.888170025597,
+     "Ampirik aralık alt (90% nominal)": 10852.832283710235,
+     "Ampirik aralık üst (90% nominal)": 11422.709660995068
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Son fiyat": 11131.2998046875,
+     "Tahmin log getiri (%)": 0.036539813421408315,
+     "Tahmin basit getiri (%)": 0.036546490024425005,
+     "Karşılık gelen fiyat": 11135.36790406021,
+     "Ampirik aralık alt (90% nominal)": 10861.279169018568,
+     "Ampirik aralık üst (90% nominal)": 11435.175255226812
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Son fiyat": 11131.2998046875,
+     "Tahmin log getiri (%)": 0.048797456425113656,
+     "Tahmin basit getiri (%)": 0.04880936432072325,
+     "Karşılık gelen fiyat": 11136.732921362802,
+     "Ampirik aralık alt (90% nominal)": 10862.834290616793,
+     "Ampirik aralık üst (90% nominal)": 11437.719893762765
+    }
+   ],
+   "ar_mertebeleri": {
+    "3": 26,
+    "0": 22,
+    "4": 21,
+    "5": 19,
+    "2": 12
+   },
+   "mesajlar": []
+  },
+  {
+   "uretim_zamani_utc": "2026-11-21T11:50:12+00:00",
+   "yapilandirma": {
+    "horizon": 5,
+    "min_train": 500,
+    "refit_every": 20,
+    "holdout_frac": 0.25,
+    "interval_level": 0.9,
+    "ml_kind": "ridge",
+    "tda": {
+     "window": 40,
+     "delay": 1,
+     "dim": 3,
+     "profil": "standart",
+     "max_windows": 2500
+    }
+   },
+   "veri": {
+    "sembol": "XU100.IS",
+    "ad": "BIST 100 Endeksi",
+    "tur": "Endeks",
+    "kaynak": "Yahoo Finance (yfinance, resmî olmayan ücretsiz API)",
+    "cekilme_zamani": "2026-11-21T11:22:38.889530+00:00",
+    "onbellek_durumu": "yerel önbellekten (26 dk önce çekildi)",
+    "eski_mi": false,
+    "para_birimi": "TRY",
+    "gozlem": 2721,
+    "ilk": "2016-01-04",
+    "son": "2026-11-20",
+    "tamamlanmamis_son_gun_cikarildi": null,
+    "fiyat_turu": "adj_close"
+   },
+   "hedef": "y_t = ln(P_(t+5) / P_t), h = 5 gözlem (varlığın kendi işlem takvimi)",
+   "son_gozlem": "2026-11-20T00:00:00",
+   "son_fiyat": 11131.2998046875,
+   "gelistirme": {
+    "n": 1488,
+    "aralik": [
+     "2018-11-21T00:00:00",
+     "2024-11-08T00:00:00"
+    ]
+   },
+   "test": {
+    "n": 498,
+    "aralik": [
+     "2024-11-18T00:00:00",
+     "2026-11-13T00:00:00"
+    ]
+   },
+   "olcutler_ortak_tarihler": [
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 1488,
+     "Başlangıç": "2018-11-21",
+     "Bitiş": "2024-11-08",
+     "MAE (%)": 3.1932621409334687,
+     "RMSE (%)": 4.160440002458316,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Klasik: AR(p)",
+     "n": 1488,
+     "Başlangıç": "2018-11-21",
+     "Bitiş": "2024-11-08",
+     "MAE (%)": 3.111656944151958,
+     "RMSE (%)": 4.1175011378625666,
+     "Yön doğruluğu (%)": 58.97780766644251,
+     "Yön n": 1487,
+     "Not": "",
+     "ŷ>0 oranı (%)": 88.91129032258065
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'sız)",
+     "n": 1488,
+     "Başlangıç": "2018-11-21",
+     "Bitiş": "2024-11-08",
+     "MAE (%)": 3.111699465199454,
+     "RMSE (%)": 4.107614859771926,
+     "Yön doğruluğu (%)": 62.205783456624076,
+     "Yön n": 1487,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.52956989247312
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'lı)",
+     "n": 1488,
+     "Başlangıç": "2018-11-21",
+     "Bitiş": "2024-11-08",
+     "MAE (%)": 3.1188236926208304,
+     "RMSE (%)": 4.111941628831897,
+     "Yön doğruluğu (%)": 61.062542030934765,
+     "Yön n": 1487,
+     "Not": "",
+     "ŷ>0 oranı (%)": 97.98387096774194
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 498,
+     "Başlangıç": "2024-11-18",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 2.8825158308315615,
+     "RMSE (%)": 3.6979890345432276,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Klasik: AR(p)",
+     "n": 498,
+     "Başlangıç": "2024-11-18",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 2.8654091808391566,
+     "RMSE (%)": 3.705040843386064,
+     "Yön doğruluğu (%)": 53.118712273641854,
+     "Yön n": 497,
+     "Not": "",
+     "ŷ>0 oranı (%)": 98.79518072289156
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'sız)",
+     "n": 498,
+     "Başlangıç": "2024-11-18",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 2.882950168528595,
+     "RMSE (%)": 3.7356457833360874,
+     "Yön doğruluğu (%)": 53.923541247484906,
+     "Yön n": 497,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'lı)",
+     "n": 498,
+     "Başlangıç": "2024-11-18",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 2.8705376492913937,
+     "RMSE (%)": 3.7219808121416635,
+     "Yön doğruluğu (%)": 54.12474849094567,
+     "Yön n": 497,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.79919678714859
+    }
+   ],
+   "aralik_kapsami": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 92.3694779116466,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 12.874631513470472
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 92.9718875502008,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 12.936169663819175
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 92.570281124498,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 13.055311742574787
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 92.16867469879519,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 12.98006961710367
+    }
+   ],
+   "tda_karsilastirma": {
+    "Geliştirme": {
+     "n": 1488,
+     "MAE TDA'sız (%)": 3.111699465199454,
+     "MAE TDA'lı (%)": 3.1188236926208304,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.007124227421376528,
+     "Yön TDA'sız (%)": 62.205783456624076,
+     "Yön TDA'lı (%)": 61.062542030934765,
+     "DM (HLN, >0 TDA lehine)": -1.0239471153950848,
+     "DM p (yaklaşık)": 0.3060267988042352,
+     "DM n": 1488,
+     "DM NW gecikme": 4,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 47.715053763440864
+    },
+    "Test": {
+     "n": 498,
+     "MAE TDA'sız (%)": 2.882950168528595,
+     "MAE TDA'lı (%)": 2.8705376492913937,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": 0.012412519237201547,
+     "Yön TDA'sız (%)": 53.923541247484906,
+     "Yön TDA'lı (%)": 54.12474849094567,
+     "DM (HLN, >0 TDA lehine)": 1.923391069824177,
+     "DM p (yaklaşık)": 0.055001882060409346,
+     "DM n": 498,
+     "DM NW gecikme": 4,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 51.00401606425703
+    }
+   },
+   "dm_varsayim_notlari": [
+    "Karşılaştırılan ML modelleri İÇ İÇEDİR (TDA'lı model TDA'sızın tüm özelliklerini içerir) ve pencere genişleyendir; bu durumda DM istatistiğinin standart (normal/t) dağılımı teorik olarak garanti değildir (Clark–McCracken). p-değeri yaklaşık bir göstergedir, kesin kanıt değildir.",
+    "h>1'de ileri hedefler örtüşür; hatalar bağımlıdır. Newey–West (Bartlett, h−1 gecikme) varyansı ve Harvey–Leybourne–Newbold küçük örnek düzeltmesi uygulanır; yine de seri korelasyonun h−1'den uzun sürmesi veya oynaklık rejim değişimleri p-değerini etkileyebilir.",
+    "Anlamlı fark bulunmaması modellerin EŞDEĞER olduğunu göstermez; yalnızca bu test döneminde farkın gürültüden ayırt edilemediğini gösterir."
+   ],
+   "son_tahmin": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Son fiyat": 11131.2998046875,
+     "Tahmin log getiri (%)": 0.0,
+     "Tahmin basit getiri (%)": 0.0,
+     "Karşılık gelen fiyat": 11131.2998046875,
+     "Ampirik aralık alt (90% nominal)": 10495.791665391009,
+     "Ampirik aralık üst (90% nominal)": 11923.313900840109
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Son fiyat": 11131.2998046875,
+     "Tahmin log getiri (%)": -0.04743228510325887,
+     "Tahmin basit getiri (%)": -0.04742103777326534,
+     "Karşılık gelen fiyat": 11126.021226802464,
+     "Ampirik aralık alt (90% nominal)": 10443.74694447183,
+     "Ampirik aralık üst (90% nominal)": 11858.12099591549
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Son fiyat": 11131.2998046875,
+     "Tahmin log getiri (%)": 0.36947496255333734,
+     "Tahmin basit getiri (%)": 0.3701583626980476,
+     "Karşılık gelen fiyat": 11172.503241791543,
+     "Ampirik aralık alt (90% nominal)": 10475.290651201512,
+     "Ampirik aralık üst (90% nominal)": 11909.825733588756
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Son fiyat": 11131.2998046875,
+     "Tahmin log getiri (%)": 0.42871582527069607,
+     "Tahmin basit getiri (%)": 0.42963612625355196,
+     "Karşılık gelen fiyat": 11179.12388997003,
+     "Ampirik aralık alt (90% nominal)": 10476.974236382513,
+     "Ampirik aralık üst (90% nominal)": 11915.986303718215
+    }
+   ],
+   "ar_mertebeleri": {
+    "3": 26,
+    "0": 22,
+    "4": 22,
+    "5": 19,
+    "2": 11
+   },
+   "mesajlar": []
+  },
+  {
+   "uretim_zamani_utc": "2026-11-21T11:50:44+00:00",
+   "yapilandirma": {
+    "horizon": 20,
+    "min_train": 500,
+    "refit_every": 20,
+    "holdout_frac": 0.25,
+    "interval_level": 0.9,
+    "ml_kind": "ridge",
+    "tda": {
+     "window": 40,
+     "delay": 1,
+     "dim": 3,
+     "profil": "standart",
+     "max_windows": 2500
+    }
+   },
+   "veri": {
+    "sembol": "XU100.IS",
+    "ad": "BIST 100 Endeksi",
+    "tur": "Endeks",
+    "kaynak": "Yahoo Finance (yfinance, resmî olmayan ücretsiz API)",
+    "cekilme_zamani": "2026-11-21T11:22:38.889530+00:00",
+    "onbellek_durumu": "yerel önbellekten (26 dk önce çekildi)",
+    "eski_mi": false,
+    "para_birimi": "TRY",
+    "gozlem": 2721,
+    "ilk": "2016-01-04",
+    "son": "2026-11-20",
+    "tamamlanmamis_son_gun_cikarildi": null,
+    "fiyat_turu": "adj_close"
+   },
+   "hedef": "y_t = ln(P_(t+20) / P_t), h = 20 gözlem (varlığın kendi işlem takvimi)",
+   "son_gozlem": "2026-11-20T00:00:00",
+   "son_fiyat": 11131.2998046875,
+   "gelistirme": {
+    "n": 1451,
+    "aralik": [
+     "2018-12-12T00:00:00",
+     "2024-10-08T00:00:00"
+    ]
+   },
+   "test": {
+    "n": 490,
+    "aralik": [
+     "2024-11-07T00:00:00",
+     "2026-10-22T00:00:00"
+    ]
+   },
+   "olcutler_ortak_tarihler": [
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 1451,
+     "Başlangıç": "2018-12-12",
+     "Bitiş": "2024-10-08",
+     "MAE (%)": 7.2619557168475595,
+     "RMSE (%)": 9.268187659656054,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Klasik: AR(p)",
+     "n": 1451,
+     "Başlangıç": "2018-12-12",
+     "Bitiş": "2024-10-08",
+     "MAE (%)": 7.036991732857532,
+     "RMSE (%)": 8.893498541241339,
+     "Yön doğruluğu (%)": 63.47346657477602,
+     "Yön n": 1451,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.4486560992419
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'sız)",
+     "n": 1451,
+     "Başlangıç": "2018-12-12",
+     "Bitiş": "2024-10-08",
+     "MAE (%)": 7.032493923475997,
+     "RMSE (%)": 8.867765193713616,
+     "Yön doğruluğu (%)": 63.74913852515507,
+     "Yön n": 1451,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'lı)",
+     "n": 1451,
+     "Başlangıç": "2018-12-12",
+     "Bitiş": "2024-10-08",
+     "MAE (%)": 7.069193067825874,
+     "RMSE (%)": 8.911282849975265,
+     "Yön doğruluğu (%)": 61.88835286009648,
+     "Yön n": 1451,
+     "Not": "",
+     "ŷ>0 oranı (%)": 98.13921433494141
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 490,
+     "Başlangıç": "2024-11-07",
+     "Bitiş": "2026-10-22",
+     "MAE (%)": 5.5954470124002045,
+     "RMSE (%)": 7.026091883995038,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Klasik: AR(p)",
+     "n": 490,
+     "Başlangıç": "2024-11-07",
+     "Bitiş": "2026-10-22",
+     "MAE (%)": 5.626600655843981,
+     "RMSE (%)": 7.1506273742721085,
+     "Yön doğruluğu (%)": 57.55102040816327,
+     "Yön n": 490,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'sız)",
+     "n": 490,
+     "Başlangıç": "2024-11-07",
+     "Bitiş": "2026-10-22",
+     "MAE (%)": 5.73709480660405,
+     "RMSE (%)": 7.317141707014335,
+     "Yön doğruluğu (%)": 57.55102040816327,
+     "Yön n": 490,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'lı)",
+     "n": 490,
+     "Başlangıç": "2024-11-07",
+     "Bitiş": "2026-10-22",
+     "MAE (%)": 5.6785476352082,
+     "RMSE (%)": 7.2476303926663155,
+     "Yön doğruluğu (%)": 57.55102040816327,
+     "Yön n": 490,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    }
+   ],
+   "aralik_kapsami": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 92.85714285714286,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 28.491136884850228
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 92.85714285714286,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 28.903021314267065
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 91.83673469387756,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 28.85345539778099
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 92.44897959183673,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 29.033478683052415
+    }
+   ],
+   "tda_karsilastirma": {
+    "Geliştirme": {
+     "n": 1451,
+     "MAE TDA'sız (%)": 7.032493923475997,
+     "MAE TDA'lı (%)": 7.069193067825874,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.03669914434987742,
+     "Yön TDA'sız (%)": 63.74913852515507,
+     "Yön TDA'lı (%)": 61.88835286009648,
+     "DM (HLN, >0 TDA lehine)": -1.7885508137005914,
+     "DM p (yaklaşık)": 0.07389589240679338,
+     "DM n": 1451,
+     "DM NW gecikme": 19,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 45.96829772570641
+    },
+    "Test": {
+     "n": 490,
+     "MAE TDA'sız (%)": 5.73709480660405,
+     "MAE TDA'lı (%)": 5.6785476352082,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": 0.058547171395850306,
+     "Yön TDA'sız (%)": 57.55102040816327,
+     "Yön TDA'lı (%)": 57.55102040816327,
+     "DM (HLN, >0 TDA lehine)": 2.4554750432271923,
+     "DM p (yaklaşık)": 0.01441682727289313,
+     "DM n": 490,
+     "DM NW gecikme": 19,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 59.38775510204082
+    }
+   },
+   "dm_varsayim_notlari": [
+    "Karşılaştırılan ML modelleri İÇ İÇEDİR (TDA'lı model TDA'sızın tüm özelliklerini içerir) ve pencere genişleyendir; bu durumda DM istatistiğinin standart (normal/t) dağılımı teorik olarak garanti değildir (Clark–McCracken). p-değeri yaklaşık bir göstergedir, kesin kanıt değildir.",
+    "h>1'de ileri hedefler örtüşür; hatalar bağımlıdır. Newey–West (Bartlett, h−1 gecikme) varyansı ve Harvey–Leybourne–Newbold küçük örnek düzeltmesi uygulanır; yine de seri korelasyonun h−1'den uzun sürmesi veya oynaklık rejim değişimleri p-değerini etkileyebilir.",
+    "Anlamlı fark bulunmaması modellerin EŞDEĞER olduğunu göstermez; yalnızca bu test döneminde farkın gürültüden ayırt edilemediğini gösterir."
+   ],
+   "son_tahmin": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Son fiyat": 11131.2998046875,
+     "Tahmin log getiri (%)": 0.0,
+     "Tahmin basit getiri (%)": 0.0,
+     "Karşılık gelen fiyat": 11131.2998046875,
+     "Ampirik aralık alt (90% nominal)": 10016.854992609025,
+     "Ampirik aralık üst (90% nominal)": 13204.268108797221
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Son fiyat": 11131.2998046875,
+     "Tahmin log getiri (%)": 1.4402638156054122,
+     "Tahmin basit getiri (%)": 1.450685588463596,
+     "Karşılık gelen fiyat": 11292.779966762779,
+     "Ampirik aralık alt (90% nominal)": 9927.859865551334,
+     "Ampirik aralık üst (90% nominal)": 13155.061968491364
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Son fiyat": 11131.2998046875,
+     "Tahmin log getiri (%)": 1.637670505203654,
+     "Tahmin basit getiri (%)": 1.6511538322192987,
+     "Karşılık gelen fiyat": 11315.094687988418,
+     "Ampirik aralık alt (90% nominal)": 9919.762082155854,
+     "Ampirik aralık üst (90% nominal)": 13126.755319518834
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Son fiyat": 11131.2998046875,
+     "Tahmin log getiri (%)": 1.8671359948611386,
+     "Tahmin basit getiri (%)": 1.8846759739995056,
+     "Karşılık gelen fiyat": 11341.0887377003,
+     "Ampirik aralık alt (90% nominal)": 9938.537101689832,
+     "Ampirik aralık üst (90% nominal)": 13165.02460504958
+    }
+   ],
+   "ar_mertebeleri": {
+    "3": 26,
+    "0": 24,
+    "4": 19,
+    "5": 18,
+    "2": 11
+   },
+   "mesajlar": []
+  },
+  {
+   "uretim_zamani_utc": "2026-11-21T11:51:21+00:00",
+   "yapilandirma": {
+    "horizon": 1,
+    "min_train": 500,
+    "refit_every": 20,
+    "holdout_frac": 0.25,
+    "interval_level": 0.9,
+    "ml_kind": "ridge",
+    "tda": {
+     "window": 40,
+     "delay": 1,
+     "dim": 3,
+     "profil": "standart",
+     "max_windows": 2500
+    }
+   },
+   "veri": {
+    "sembol": "AAPL",
+    "ad": "Apple Inc.",
+    "tur": "Hisse",
+    "kaynak": "Yahoo Finance (yfinance, resmî olmayan ücretsiz API)",
+    "cekilme_zamani": "2026-11-21T11:22:41.525209+00:00",
+    "onbellek_durumu": "yerel önbellekten (28 dk önce çekildi)",
+    "eski_mi": false,
+    "para_birimi": "USD",
+    "gozlem": 2738,
+    "ilk": "2016-01-04",
+    "son": "2026-11-20",
+    "tamamlanmamis_son_gun_cikarildi": null,
+    "fiyat_turu": "adj_close"
+   },
+   "hedef": "y_t = ln(P_(t+1) / P_t), h = 1 gözlem (varlığın kendi işlem takvimi)",
+   "son_gozlem": "2026-11-20T00:00:00",
+   "son_fiyat": 342.55999755859375,
+   "gelistirme": {
+    "n": 1498,
+    "aralik": [
+     "2018-12-07T00:00:00",
+     "2024-11-19T00:00:00"
+    ]
+   },
+   "test": {
+    "n": 500,
+    "aralik": [
+     "2024-11-21T00:00:00",
+     "2026-11-19T00:00:00"
+    ]
+   },
+   "olcutler_ortak_tarihler": [
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 1498,
+     "Başlangıç": "2018-12-07",
+     "Bitiş": "2024-11-19",
+     "MAE (%)": 1.381022820161788,
+     "RMSE (%)": 1.966285259429633,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Klasik: AR(p)",
+     "n": 1498,
+     "Başlangıç": "2018-12-07",
+     "Bitiş": "2024-11-19",
+     "MAE (%)": 1.3813176675490535,
+     "RMSE (%)": 1.966922707928545,
+     "Yön doğruluğu (%)": 52.878179384203484,
+     "Yön n": 1494,
+     "Not": "",
+     "ŷ>0 oranı (%)": 81.37516688918558
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'sız)",
+     "n": 1498,
+     "Başlangıç": "2018-12-07",
+     "Bitiş": "2024-11-19",
+     "MAE (%)": 1.3770539008225635,
+     "RMSE (%)": 1.9638072428291657,
+     "Yön doğruluğu (%)": 54.21686746987952,
+     "Yön n": 1494,
+     "Not": "",
+     "ŷ>0 oranı (%)": 97.46328437917224
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'lı)",
+     "n": 1498,
+     "Başlangıç": "2018-12-07",
+     "Bitiş": "2024-11-19",
+     "MAE (%)": 1.3777142314506208,
+     "RMSE (%)": 1.9637641362854743,
+     "Yön doğruluğu (%)": 53.6144578313253,
+     "Yön n": 1494,
+     "Not": "",
+     "ŷ>0 oranı (%)": 94.72630173564754
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 500,
+     "Başlangıç": "2024-11-21",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.217951523432752,
+     "RMSE (%)": 1.8203745728007865,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Klasik: AR(p)",
+     "n": 500,
+     "Başlangıç": "2024-11-21",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.2189417641714915,
+     "RMSE (%)": 1.8264938516791653,
+     "Yön doğruluğu (%)": 49.6,
+     "Yön n": 500,
+     "Not": "",
+     "ŷ>0 oranı (%)": 86.8
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'sız)",
+     "n": 500,
+     "Başlangıç": "2024-11-21",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.2161857533078224,
+     "RMSE (%)": 1.8206056509632351,
+     "Yön doğruluğu (%)": 53.2,
+     "Yön n": 500,
+     "Not": "",
+     "ŷ>0 oranı (%)": 98.8
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'lı)",
+     "n": 500,
+     "Başlangıç": "2024-11-21",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.2157079046815185,
+     "RMSE (%)": 1.8198563342137843,
+     "Yön doğruluğu (%)": 53.2,
+     "Yön n": 500,
+     "Not": "",
+     "ŷ>0 oranı (%)": 98.8
+    }
+   ],
+   "aralik_kapsami": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 91.2,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 5.982701650233179
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 91.0,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 5.957574684701241
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 91.2,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 6.0065953420477
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 91.2,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 5.997061697178457
+    }
+   ],
+   "tda_karsilastirma": {
+    "Geliştirme": {
+     "n": 1498,
+     "MAE TDA'sız (%)": 1.3770539008225635,
+     "MAE TDA'lı (%)": 1.3777142314506208,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.0006603306280572596,
+     "Yön TDA'sız (%)": 54.21686746987952,
+     "Yön TDA'lı (%)": 53.6144578313253,
+     "DM (HLN, >0 TDA lehine)": 0.0387799700289507,
+     "DM p (yaklaşık)": 0.9690709851946945,
+     "DM n": 1498,
+     "DM NW gecikme": 0,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 51.66889185580774
+    },
+    "Test": {
+     "n": 500,
+     "MAE TDA'sız (%)": 1.2161857533078224,
+     "MAE TDA'lı (%)": 1.2157079046815185,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": 0.0004778486263039561,
+     "Yön TDA'sız (%)": 53.2,
+     "Yön TDA'lı (%)": 53.2,
+     "DM (HLN, >0 TDA lehine)": 0.6360854734952552,
+     "DM p (yaklaşık)": 0.5250123456723584,
+     "DM n": 500,
+     "DM NW gecikme": 0,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 49.8
+    }
+   },
+   "dm_varsayim_notlari": [
+    "Karşılaştırılan ML modelleri İÇ İÇEDİR (TDA'lı model TDA'sızın tüm özelliklerini içerir) ve pencere genişleyendir; bu durumda DM istatistiğinin standart (normal/t) dağılımı teorik olarak garanti değildir (Clark–McCracken). p-değeri yaklaşık bir göstergedir, kesin kanıt değildir.",
+    "h>1'de ileri hedefler örtüşür; hatalar bağımlıdır. Newey–West (Bartlett, h−1 gecikme) varyansı ve Harvey–Leybourne–Newbold küçük örnek düzeltmesi uygulanır; yine de seri korelasyonun h−1'den uzun sürmesi veya oynaklık rejim değişimleri p-değerini etkileyebilir.",
+    "Anlamlı fark bulunmaması modellerin EŞDEĞER olduğunu göstermez; yalnızca bu test döneminde farkın gürültüden ayırt edilemediğini gösterir."
+   ],
+   "son_tahmin": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Son fiyat": 342.55999755859375,
+     "Tahmin log getiri (%)": 0.0,
+     "Tahmin basit getiri (%)": 0.0,
+     "Karşılık gelen fiyat": 342.55999755859375,
+     "Ampirik aralık alt (90% nominal)": 332.4382113000692,
+     "Ampirik aralık üst (90% nominal)": 352.6347231051896
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Son fiyat": 342.55999755859375,
+     "Tahmin log getiri (%)": 0.2112625853404825,
+     "Tahmin basit getiri (%)": 0.21148590197410666,
+     "Karşılık gelen fiyat": 343.28446365923304,
+     "Ampirik aralık alt (90% nominal)": 332.75500040175183,
+     "Ampirik aralık üst (90% nominal)": 352.92318927669015
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Son fiyat": 342.55999755859375,
+     "Tahmin log getiri (%)": 0.15125837565037772,
+     "Tahmin basit getiri (%)": 0.15137282883079806,
+     "Karşılık gelen fiyat": 343.0785403173409,
+     "Ampirik aralık alt (90% nominal)": 332.4770335172531,
+     "Ampirik aralık üst (90% nominal)": 352.8101346050269
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Son fiyat": 342.55999755859375,
+     "Tahmin log getiri (%)": 0.14724632347352326,
+     "Tahmin basit getiri (%)": 0.1473547841006395,
+     "Karşılık gelen fiyat": 343.06477610341136,
+     "Ampirik aralık alt (90% nominal)": 332.50266137825156,
+     "Ampirik aralık üst (90% nominal)": 352.7943596720252
+    }
+   ],
+   "ar_mertebeleri": {
+    "1": 85,
+    "0": 15
+   },
+   "mesajlar": []
+  },
+  {
+   "uretim_zamani_utc": "2026-11-21T11:51:54+00:00",
+   "yapilandirma": {
+    "horizon": 5,
+    "min_train": 500,
+    "refit_every": 20,
+    "holdout_frac": 0.25,
+    "interval_level": 0.9,
+    "ml_kind": "ridge",
+    "tda": {
+     "window": 40,
+     "delay": 1,
+     "dim": 3,
+     "profil": "standart",
+     "max_windows": 2500
+    }
+   },
+   "veri": {
+    "sembol": "AAPL",
+    "ad": "Apple Inc.",
+    "tur": "Hisse",
+    "kaynak": "Yahoo Finance (yfinance, resmî olmayan ücretsiz API)",
+    "cekilme_zamani": "2026-11-21T11:22:41.525209+00:00",
+    "onbellek_durumu": "yerel önbellekten (28 dk önce çekildi)",
+    "eski_mi": false,
+    "para_birimi": "USD",
+    "gozlem": 2738,
+    "ilk": "2016-01-04",
+    "son": "2026-11-20",
+    "tamamlanmamis_son_gun_cikarildi": null,
+    "fiyat_turu": "adj_close"
+   },
+   "hedef": "y_t = ln(P_(t+5) / P_t), h = 5 gözlem (varlığın kendi işlem takvimi)",
+   "son_gozlem": "2026-11-20T00:00:00",
+   "son_fiyat": 342.55999755859375,
+   "gelistirme": {
+    "n": 1488,
+    "aralik": [
+     "2018-12-13T00:00:00",
+     "2024-11-11T00:00:00"
+    ]
+   },
+   "test": {
+    "n": 498,
+    "aralik": [
+     "2024-11-19T00:00:00",
+     "2026-11-13T00:00:00"
+    ]
+   },
+   "olcutler_ortak_tarihler": [
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 1488,
+     "Başlangıç": "2018-12-13",
+     "Bitiş": "2024-11-11",
+     "MAE (%)": 3.0843247302527743,
+     "RMSE (%)": 4.032738069518231,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Klasik: AR(p)",
+     "n": 1488,
+     "Başlangıç": "2018-12-13",
+     "Bitiş": "2024-11-11",
+     "MAE (%)": 3.0374742369018652,
+     "RMSE (%)": 3.999691238440469,
+     "Yön doğruluğu (%)": 59.07258064516129,
+     "Yön n": 1488,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.52956989247312
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'sız)",
+     "n": 1488,
+     "Başlangıç": "2018-12-13",
+     "Bitiş": "2024-11-11",
+     "MAE (%)": 3.052400096245027,
+     "RMSE (%)": 4.039221604292101,
+     "Yön doğruluğu (%)": 58.602150537634415,
+     "Yön n": 1488,
+     "Not": "",
+     "ŷ>0 oranı (%)": 98.11827956989248
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'lı)",
+     "n": 1488,
+     "Başlangıç": "2018-12-13",
+     "Bitiş": "2024-11-11",
+     "MAE (%)": 3.039362669072393,
+     "RMSE (%)": 4.0145015979265155,
+     "Yön doğruluğu (%)": 58.534946236559136,
+     "Yön n": 1488,
+     "Not": "",
+     "ŷ>0 oranı (%)": 98.58870967741935
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 498,
+     "Başlangıç": "2024-11-19",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 3.1393444177530294,
+     "RMSE (%)": 4.210969115404744,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Klasik: AR(p)",
+     "n": 498,
+     "Başlangıç": "2024-11-19",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 3.0982711078843663,
+     "RMSE (%)": 4.1883367059978776,
+     "Yön doğruluğu (%)": 56.62650602409639,
+     "Yön n": 498,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.79919678714859
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'sız)",
+     "n": 498,
+     "Başlangıç": "2024-11-19",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 3.1055811038866565,
+     "RMSE (%)": 4.202736606460935,
+     "Yön doğruluğu (%)": 56.62650602409639,
+     "Yön n": 498,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.3975903614458
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'lı)",
+     "n": 498,
+     "Başlangıç": "2024-11-19",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 3.104892779954894,
+     "RMSE (%)": 4.20197444944954,
+     "Yön doğruluğu (%)": 56.62650602409639,
+     "Yön n": 498,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.79919678714859
+    }
+   ],
+   "aralik_kapsami": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 89.7590361445783,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 12.479580370618981
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 89.5582329317269,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 12.6125859532179
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 89.5582329317269,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 12.696899878131218
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 89.7590361445783,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 12.593579458309845
+    }
+   ],
+   "tda_karsilastirma": {
+    "Geliştirme": {
+     "n": 1488,
+     "MAE TDA'sız (%)": 3.052400096245027,
+     "MAE TDA'lı (%)": 3.039362669072393,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": 0.013037427172633897,
+     "Yön TDA'sız (%)": 58.602150537634415,
+     "Yön TDA'lı (%)": 58.534946236559136,
+     "DM (HLN, >0 TDA lehine)": 1.2371458718471662,
+     "DM p (yaklaşık)": 0.21622826410487694,
+     "DM n": 1488,
+     "DM NW gecikme": 4,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 50.134408602150536
+    },
+    "Test": {
+     "n": 498,
+     "MAE TDA'sız (%)": 3.1055811038866565,
+     "MAE TDA'lı (%)": 3.104892779954894,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": 0.0006883239317625467,
+     "Yön TDA'sız (%)": 56.62650602409639,
+     "Yön TDA'lı (%)": 56.62650602409639,
+     "DM (HLN, >0 TDA lehine)": 0.08844739552296199,
+     "DM p (yaklaşık)": 0.9295567200914335,
+     "DM n": 498,
+     "DM NW gecikme": 4,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 48.99598393574297
+    }
+   },
+   "dm_varsayim_notlari": [
+    "Karşılaştırılan ML modelleri İÇ İÇEDİR (TDA'lı model TDA'sızın tüm özelliklerini içerir) ve pencere genişleyendir; bu durumda DM istatistiğinin standart (normal/t) dağılımı teorik olarak garanti değildir (Clark–McCracken). p-değeri yaklaşık bir göstergedir, kesin kanıt değildir.",
+    "h>1'de ileri hedefler örtüşür; hatalar bağımlıdır. Newey–West (Bartlett, h−1 gecikme) varyansı ve Harvey–Leybourne–Newbold küçük örnek düzeltmesi uygulanır; yine de seri korelasyonun h−1'den uzun sürmesi veya oynaklık rejim değişimleri p-değerini etkileyebilir.",
+    "Anlamlı fark bulunmaması modellerin EŞDEĞER olduğunu göstermez; yalnızca bu test döneminde farkın gürültüden ayırt edilemediğini gösterir."
+   ],
+   "son_tahmin": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Son fiyat": 342.55999755859375,
+     "Tahmin log getiri (%)": 0.0,
+     "Tahmin basit getiri (%)": 0.0,
+     "Karşılık gelen fiyat": 342.55999755859375,
+     "Ampirik aralık alt (90% nominal)": 322.98727103929684,
+     "Ampirik aralık üst (90% nominal)": 365.9688343803234
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Son fiyat": 342.55999755859375,
+     "Tahmin log getiri (%)": 0.6068090836398313,
+     "Tahmin basit getiri (%)": 0.6086538995756507,
+     "Karşılık gelen fiyat": 344.6450023421204,
+     "Ampirik aralık alt (90% nominal)": 322.733646085341,
+     "Ampirik aralık üst (90% nominal)": 366.21129325059155
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Son fiyat": 342.55999755859375,
+     "Tahmin log getiri (%)": 0.5789248076054117,
+     "Tahmin basit getiri (%)": 0.5806038157709192,
+     "Karşılık gelen fiyat": 344.54891397572374,
+     "Ampirik aralık alt (90% nominal)": 322.50811516434845,
+     "Ampirik aralık üst (90% nominal)": 366.33026665462546
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Son fiyat": 342.55999755859375,
+     "Tahmin log getiri (%)": 0.5937756351161414,
+     "Tahmin basit getiri (%)": 0.5955419769456682,
+     "Karşılık gelen fiyat": 344.60008614027925,
+     "Ampirik aralık alt (90% nominal)": 322.9337759165948,
+     "Ampirik aralık üst (90% nominal)": 366.20375671652175
+    }
+   ],
+   "ar_mertebeleri": {
+    "1": 84,
+    "0": 16
+   },
+   "mesajlar": []
+  },
+  {
+   "uretim_zamani_utc": "2026-11-21T11:52:24+00:00",
+   "yapilandirma": {
+    "horizon": 20,
+    "min_train": 500,
+    "refit_every": 20,
+    "holdout_frac": 0.25,
+    "interval_level": 0.9,
+    "ml_kind": "ridge",
+    "tda": {
+     "window": 40,
+     "delay": 1,
+     "dim": 3,
+     "profil": "standart",
+     "max_windows": 2500
+    }
+   },
+   "veri": {
+    "sembol": "AAPL",
+    "ad": "Apple Inc.",
+    "tur": "Hisse",
+    "kaynak": "Yahoo Finance (yfinance, resmî olmayan ücretsiz API)",
+    "cekilme_zamani": "2026-11-21T11:22:41.525209+00:00",
+    "onbellek_durumu": "yerel önbellekten (28 dk önce çekildi)",
+    "eski_mi": false,
+    "para_birimi": "USD",
+    "gozlem": 2738,
+    "ilk": "2016-01-04",
+    "son": "2026-11-20",
+    "tamamlanmamis_son_gun_cikarildi": null,
+    "fiyat_turu": "adj_close"
+   },
+   "hedef": "y_t = ln(P_(t+20) / P_t), h = 20 gözlem (varlığın kendi işlem takvimi)",
+   "son_gozlem": "2026-11-20T00:00:00",
+   "son_fiyat": 342.55999755859375,
+   "gelistirme": {
+    "n": 1451,
+    "aralik": [
+     "2019-01-07T00:00:00",
+     "2024-10-10T00:00:00"
+    ]
+   },
+   "test": {
+    "n": 490,
+    "aralik": [
+     "2024-11-08T00:00:00",
+     "2026-10-23T00:00:00"
+    ]
+   },
+   "olcutler_ortak_tarihler": [
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 1451,
+     "Başlangıç": "2019-01-07",
+     "Bitiş": "2024-10-10",
+     "MAE (%)": 6.8752902732446355,
+     "RMSE (%)": 8.440354466393023,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Klasik: AR(p)",
+     "n": 1451,
+     "Başlangıç": "2019-01-07",
+     "Bitiş": "2024-10-10",
+     "MAE (%)": 6.481102758305163,
+     "RMSE (%)": 8.156039037371059,
+     "Yön doğruluğu (%)": 66.71261199172984,
+     "Yön n": 1451,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'sız)",
+     "n": 1451,
+     "Başlangıç": "2019-01-07",
+     "Bitiş": "2024-10-10",
+     "MAE (%)": 6.526678067198846,
+     "RMSE (%)": 8.23741858704737,
+     "Yön doğruluğu (%)": 65.8855961405927,
+     "Yön n": 1451,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.17298414886285
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'lı)",
+     "n": 1451,
+     "Başlangıç": "2019-01-07",
+     "Bitiş": "2024-10-10",
+     "MAE (%)": 6.534357717195036,
+     "RMSE (%)": 8.218555870384572,
+     "Yön doğruluğu (%)": 66.4369400413508,
+     "Yön n": 1451,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.72432804962095
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 490,
+     "Başlangıç": "2024-11-08",
+     "Bitiş": "2026-10-23",
+     "MAE (%)": 5.9795235922182695,
+     "RMSE (%)": 7.149483395404101,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Klasik: AR(p)",
+     "n": 490,
+     "Başlangıç": "2024-11-08",
+     "Bitiş": "2026-10-23",
+     "MAE (%)": 5.628831756602802,
+     "RMSE (%)": 6.9802643824320665,
+     "Yön doğruluğu (%)": 63.6734693877551,
+     "Yön n": 490,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'sız)",
+     "n": 490,
+     "Başlangıç": "2024-11-08",
+     "Bitiş": "2026-10-23",
+     "MAE (%)": 5.658995426461945,
+     "RMSE (%)": 7.020197455053079,
+     "Yön doğruluğu (%)": 63.6734693877551,
+     "Yön n": 490,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'lı)",
+     "n": 490,
+     "Başlangıç": "2024-11-08",
+     "Bitiş": "2026-10-23",
+     "MAE (%)": 5.610096360074399,
+     "RMSE (%)": 7.015601395417683,
+     "Yön doğruluğu (%)": 63.6734693877551,
+     "Yön n": 490,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    }
+   ],
+   "aralik_kapsami": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 95.10204081632652,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 25.553114868840233
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 95.10204081632652,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 25.610045614537935
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 95.10204081632652,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 26.088755319498436
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 95.3061224489796,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 26.00499404356046
+    }
+   ],
+   "tda_karsilastirma": {
+    "Geliştirme": {
+     "n": 1451,
+     "MAE TDA'sız (%)": 6.526678067198846,
+     "MAE TDA'lı (%)": 6.534357717195036,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.007679649996189752,
+     "Yön TDA'sız (%)": 65.8855961405927,
+     "Yön TDA'lı (%)": 66.4369400413508,
+     "DM (HLN, >0 TDA lehine)": 0.35561765941379364,
+     "DM p (yaklaşık)": 0.7221786429198433,
+     "DM n": 1451,
+     "DM NW gecikme": 19,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 51.688490696071675
+    },
+    "Test": {
+     "n": 490,
+     "MAE TDA'sız (%)": 5.658995426461945,
+     "MAE TDA'lı (%)": 5.610096360074399,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": 0.04889906638754571,
+     "Yön TDA'sız (%)": 63.6734693877551,
+     "Yön TDA'lı (%)": 63.6734693877551,
+     "DM (HLN, >0 TDA lehine)": 0.08713002868969642,
+     "DM p (yaklaşık)": 0.9306038234265307,
+     "DM n": 490,
+     "DM NW gecikme": 19,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 57.3469387755102
+    }
+   },
+   "dm_varsayim_notlari": [
+    "Karşılaştırılan ML modelleri İÇ İÇEDİR (TDA'lı model TDA'sızın tüm özelliklerini içerir) ve pencere genişleyendir; bu durumda DM istatistiğinin standart (normal/t) dağılımı teorik olarak garanti değildir (Clark–McCracken). p-değeri yaklaşık bir göstergedir, kesin kanıt değildir.",
+    "h>1'de ileri hedefler örtüşür; hatalar bağımlıdır. Newey–West (Bartlett, h−1 gecikme) varyansı ve Harvey–Leybourne–Newbold küçük örnek düzeltmesi uygulanır; yine de seri korelasyonun h−1'den uzun sürmesi veya oynaklık rejim değişimleri p-değerini etkileyebilir.",
+    "Anlamlı fark bulunmaması modellerin EŞDEĞER olduğunu göstermez; yalnızca bu test döneminde farkın gürültüden ayırt edilemediğini gösterir."
+   ],
+   "son_tahmin": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Son fiyat": 342.55999755859375,
+     "Tahmin log getiri (%)": 0.0,
+     "Tahmin basit getiri (%)": 0.0,
+     "Karşılık gelen fiyat": 342.55999755859375,
+     "Ampirik aralık alt (90% nominal)": 306.16153379767593,
+     "Ampirik aralık üst (90% nominal)": 391.25013928920674
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Son fiyat": 342.55999755859375,
+     "Tahmin log getiri (%)": 2.111734557211821,
+     "Tahmin basit getiri (%)": 2.1341894554818053,
+     "Karşılık gelen fiyat": 349.87087690518797,
+     "Ampirik aralık alt (90% nominal)": 305.2653635941768,
+     "Ampirik aralık üst (90% nominal)": 392.08766289044866
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Son fiyat": 342.55999755859375,
+     "Tahmin log getiri (%)": 2.0749725953208524,
+     "Tahmin basit getiri (%)": 2.096649824251773,
+     "Karşılık gelen fiyat": 349.7422811453629,
+     "Ampirik aralık alt (90% nominal)": 304.832088634722,
+     "Ampirik aralık üst (90% nominal)": 391.77806113600946
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Son fiyat": 342.55999755859375,
+     "Tahmin log getiri (%)": 2.2953345666385316,
+     "Tahmin basit getiri (%)": 2.3218800842322196,
+     "Karşılık gelen fiyat": 350.5138299184531,
+     "Ampirik aralık alt (90% nominal)": 305.97748638641656,
+     "Ampirik aralık üst (90% nominal)": 393.41357125329205
+    }
+   ],
+   "ar_mertebeleri": {
+    "1": 83,
+    "0": 15
+   },
+   "mesajlar": []
+  },
+  {
+   "uretim_zamani_utc": "2026-11-21T11:52:57+00:00",
+   "yapilandirma": {
+    "horizon": 1,
+    "min_train": 500,
+    "refit_every": 20,
+    "holdout_frac": 0.25,
+    "interval_level": 0.9,
+    "ml_kind": "ridge",
+    "tda": {
+     "window": 40,
+     "delay": 1,
+     "dim": 3,
+     "profil": "standart",
+     "max_windows": 2500
+    }
+   },
+   "veri": {
+    "sembol": "USDTRY=X",
+    "ad": "ABD Doları / Türk Lirası",
+    "tur": "Döviz çifti",
+    "kaynak": "Yahoo Finance (yfinance, resmî olmayan ücretsiz API)",
+    "cekilme_zamani": "2026-11-21T11:22:44.168921+00:00",
+    "onbellek_durumu": "yerel önbellekten (30 dk önce çekildi)",
+    "eski_mi": false,
+    "para_birimi": "TRY",
+    "gozlem": 2833,
+    "ilk": "2016-01-01",
+    "son": "2026-11-20",
+    "tamamlanmamis_son_gun_cikarildi": null,
+    "fiyat_turu": "adj_close"
+   },
+   "hedef": "y_t = ln(P_(t+1) / P_t), h = 1 gözlem (varlığın kendi işlem takvimi)",
+   "son_gozlem": "2026-11-20T00:00:00",
+   "son_fiyat": 50.56232833862305,
+   "gelistirme": {
+    "n": 1498,
+    "aralik": [
+     "2019-03-15T00:00:00",
+     "2024-12-11T00:00:00"
+    ]
+   },
+   "test": {
+    "n": 500,
+    "aralik": [
+     "2024-12-13T00:00:00",
+     "2026-11-19T00:00:00"
+    ]
+   },
+   "olcutler_ortak_tarihler": [
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 1498,
+     "Başlangıç": "2019-03-15",
+     "Bitiş": "2024-12-11",
+     "MAE (%)": 0.5240797827989935,
+     "RMSE (%)": 1.1472647342828277,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Klasik: AR(p)",
+     "n": 1498,
+     "Başlangıç": "2019-03-15",
+     "Bitiş": "2024-12-11",
+     "MAE (%)": 0.5260927800390027,
+     "RMSE (%)": 1.1660922467183528,
+     "Yön doğruluğu (%)": 59.74632843791722,
+     "Yön n": 1498,
+     "Not": "",
+     "ŷ>0 oranı (%)": 84.51268357810414
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'sız)",
+     "n": 1498,
+     "Başlangıç": "2019-03-15",
+     "Bitiş": "2024-12-11",
+     "MAE (%)": 0.5192685307606572,
+     "RMSE (%)": 1.1468034599084713,
+     "Yön doğruluğu (%)": 62.149532710280376,
+     "Yön n": 1498,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.46595460614152
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'lı)",
+     "n": 1498,
+     "Başlangıç": "2019-03-15",
+     "Bitiş": "2024-12-11",
+     "MAE (%)": 0.5192936117473972,
+     "RMSE (%)": 1.1475508400234036,
+     "Yön doğruluğu (%)": 62.149532710280376,
+     "Yön n": 1498,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.06542056074767
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 500,
+     "Başlangıç": "2024-12-13",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 0.10918633200609454,
+     "RMSE (%)": 0.21438327371575602,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Klasik: AR(p)",
+     "n": 500,
+     "Başlangıç": "2024-12-13",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 0.11033045763589765,
+     "RMSE (%)": 0.20851467207123114,
+     "Yön doğruluğu (%)": 76.8,
+     "Yön n": 500,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.6
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'sız)",
+     "n": 500,
+     "Başlangıç": "2024-12-13",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 0.11216841131074803,
+     "RMSE (%)": 0.20578677031537085,
+     "Yön doğruluğu (%)": 77.2,
+     "Yön n": 500,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'lı)",
+     "n": 500,
+     "Başlangıç": "2024-12-13",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 0.11004487675771531,
+     "RMSE (%)": 0.20627327241782945,
+     "Yön doğruluğu (%)": 77.2,
+     "Yön n": 500,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    }
+   ],
+   "aralik_kapsami": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 99.6,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 2.327002442447692
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 99.6,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 2.2669206285284313
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 99.6,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 2.345238700425573
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 99.6,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 2.3439768772883394
+    }
+   ],
+   "tda_karsilastirma": {
+    "Geliştirme": {
+     "n": 1498,
+     "MAE TDA'sız (%)": 0.5192685307606572,
+     "MAE TDA'lı (%)": 0.5192936117473972,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -2.5080986740033673e-05,
+     "Yön TDA'sız (%)": 62.149532710280376,
+     "Yön TDA'lı (%)": 62.149532710280376,
+     "DM (HLN, >0 TDA lehine)": -1.8779593461041624,
+     "DM p (yaklaşık)": 0.06058098202291453,
+     "DM n": 1498,
+     "DM NW gecikme": 0,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 47.53004005340454
+    },
+    "Test": {
+     "n": 500,
+     "MAE TDA'sız (%)": 0.11216841131074803,
+     "MAE TDA'lı (%)": 0.11004487675771531,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": 0.002123534553032727,
+     "Yön TDA'sız (%)": 77.2,
+     "Yön TDA'lı (%)": 77.2,
+     "DM (HLN, >0 TDA lehine)": -0.7553553505398141,
+     "DM p (yaklaşık)": 0.45039217711856794,
+     "DM n": 500,
+     "DM NW gecikme": 0,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 65.2
+    }
+   },
+   "dm_varsayim_notlari": [
+    "Karşılaştırılan ML modelleri İÇ İÇEDİR (TDA'lı model TDA'sızın tüm özelliklerini içerir) ve pencere genişleyendir; bu durumda DM istatistiğinin standart (normal/t) dağılımı teorik olarak garanti değildir (Clark–McCracken). p-değeri yaklaşık bir göstergedir, kesin kanıt değildir.",
+    "h>1'de ileri hedefler örtüşür; hatalar bağımlıdır. Newey–West (Bartlett, h−1 gecikme) varyansı ve Harvey–Leybourne–Newbold küçük örnek düzeltmesi uygulanır; yine de seri korelasyonun h−1'den uzun sürmesi veya oynaklık rejim değişimleri p-değerini etkileyebilir.",
+    "Anlamlı fark bulunmaması modellerin EŞDEĞER olduğunu göstermez; yalnızca bu test döneminde farkın gürültüden ayırt edilemediğini gösterir."
+   ],
+   "son_tahmin": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Son fiyat": 50.56232833862305,
+     "Tahmin log getiri (%)": 0.0,
+     "Tahmin basit getiri (%)": 0.0,
+     "Karşılık gelen fiyat": 50.56232833862305,
+     "Ampirik aralık alt (90% nominal)": 50.17277807510012,
+     "Ampirik aralık üst (90% nominal)": 51.14849723496902
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Son fiyat": 50.56232833862305,
+     "Tahmin log getiri (%)": 0.11620699519097226,
+     "Tahmin basit getiri (%)": 0.11627454168168239,
+     "Karşılık gelen fiyat": 50.62111945416237,
+     "Ampirik aralık alt (90% nominal)": 50.199469777024056,
+     "Ampirik aralık üst (90% nominal)": 51.15782879954529
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Son fiyat": 50.56232833862305,
+     "Tahmin log getiri (%)": 0.11206591910980256,
+     "Tahmin basit getiri (%)": 0.11212873642434396,
+     "Karşılık gelen fiyat": 50.61902323849587,
+     "Ampirik aralık alt (90% nominal)": 50.190593150661,
+     "Ampirik aralık üst (90% nominal)": 51.16272032178269
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Son fiyat": 50.56232833862305,
+     "Tahmin log getiri (%)": 0.09981352586016683,
+     "Tahmin basit getiri (%)": 0.09986335613763053,
+     "Karşılık gelen fiyat": 50.61282157664333,
+     "Ampirik aralık alt (90% nominal)": 50.184062428378326,
+     "Ampirik aralık üst (90% nominal)": 51.16116241241575
+    }
+   ],
+   "ar_mertebeleri": {
+    "3": 55,
+    "2": 44,
+    "5": 1
+   },
+   "mesajlar": []
+  },
+  {
+   "uretim_zamani_utc": "2026-11-21T11:53:29+00:00",
+   "yapilandirma": {
+    "horizon": 5,
+    "min_train": 500,
+    "refit_every": 20,
+    "holdout_frac": 0.25,
+    "interval_level": 0.9,
+    "ml_kind": "ridge",
+    "tda": {
+     "window": 40,
+     "delay": 1,
+     "dim": 3,
+     "profil": "standart",
+     "max_windows": 2500
+    }
+   },
+   "veri": {
+    "sembol": "USDTRY=X",
+    "ad": "ABD Doları / Türk Lirası",
+    "tur": "Döviz çifti",
+    "kaynak": "Yahoo Finance (yfinance, resmî olmayan ücretsiz API)",
+    "cekilme_zamani": "2026-11-21T11:22:44.168921+00:00",
+    "onbellek_durumu": "yerel önbellekten (30 dk önce çekildi)",
+    "eski_mi": false,
+    "para_birimi": "TRY",
+    "gozlem": 2833,
+    "ilk": "2016-01-01",
+    "son": "2026-11-20",
+    "tamamlanmamis_son_gun_cikarildi": null,
+    "fiyat_turu": "adj_close"
+   },
+   "hedef": "y_t = ln(P_(t+5) / P_t), h = 5 gözlem (varlığın kendi işlem takvimi)",
+   "son_gozlem": "2026-11-20T00:00:00",
+   "son_fiyat": 50.56232833862305,
+   "gelistirme": {
+    "n": 1488,
+    "aralik": [
+     "2019-03-21T00:00:00",
+     "2024-12-03T00:00:00"
+    ]
+   },
+   "test": {
+    "n": 498,
+    "aralik": [
+     "2024-12-11T00:00:00",
+     "2026-11-13T00:00:00"
+    ]
+   },
+   "olcutler_ortak_tarihler": [
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 1488,
+     "Başlangıç": "2019-03-21",
+     "Bitiş": "2024-12-03",
+     "MAE (%)": 1.4096548603733954,
+     "RMSE (%)": 2.8665088689707323,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Klasik: AR(p)",
+     "n": 1488,
+     "Başlangıç": "2019-03-21",
+     "Bitiş": "2024-12-03",
+     "MAE (%)": 1.3605243990313882,
+     "RMSE (%)": 2.8159468650961177,
+     "Yön doğruluğu (%)": 69.75806451612904,
+     "Yön n": 1488,
+     "Not": "",
+     "ŷ>0 oranı (%)": 96.37096774193549
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'sız)",
+     "n": 1488,
+     "Başlangıç": "2019-03-21",
+     "Bitiş": "2024-12-03",
+     "MAE (%)": 1.370283947973183,
+     "RMSE (%)": 2.8899629739144466,
+     "Yön doğruluğu (%)": 69.15322580645162,
+     "Yön n": 1488,
+     "Not": "",
+     "ŷ>0 oranı (%)": 94.15322580645162
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'lı)",
+     "n": 1488,
+     "Başlangıç": "2019-03-21",
+     "Bitiş": "2024-12-03",
+     "MAE (%)": 1.3687370796292035,
+     "RMSE (%)": 2.843077731707987,
+     "Yön doğruluğu (%)": 69.15322580645162,
+     "Yön n": 1488,
+     "Not": "",
+     "ŷ>0 oranı (%)": 95.63172043010752
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 498,
+     "Başlangıç": "2024-12-11",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 0.3779771741481305,
+     "RMSE (%)": 0.5180690692656899,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Klasik: AR(p)",
+     "n": 498,
+     "Başlangıç": "2024-12-11",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 0.23848280072649178,
+     "RMSE (%)": 0.39319877783400603,
+     "Yön doğruluğu (%)": 95.18072289156626,
+     "Yön n": 498,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'sız)",
+     "n": 498,
+     "Başlangıç": "2024-12-11",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 0.24243468262822265,
+     "RMSE (%)": 0.3936727966008617,
+     "Yön doğruluğu (%)": 95.18072289156626,
+     "Yön n": 498,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'lı)",
+     "n": 498,
+     "Başlangıç": "2024-12-11",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 0.25883175742188624,
+     "RMSE (%)": 0.4246098711867831,
+     "Yön doğruluğu (%)": 95.18072289156626,
+     "Yön n": 498,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    }
+   ],
+   "aralik_kapsami": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 100.0,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 6.237669031727243
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 100.0,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 6.113188230792713
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 100.0,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 6.345656357635463
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 100.0,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 6.415285618356606
+    }
+   ],
+   "tda_karsilastirma": {
+    "Geliştirme": {
+     "n": 1488,
+     "MAE TDA'sız (%)": 1.370283947973183,
+     "MAE TDA'lı (%)": 1.3687370796292035,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": 0.001546868343979435,
+     "Yön TDA'sız (%)": 69.15322580645162,
+     "Yön TDA'lı (%)": 69.15322580645162,
+     "DM (HLN, >0 TDA lehine)": 1.1045229008526332,
+     "DM p (yaklaşık)": 0.26954506521111965,
+     "DM n": 1488,
+     "DM NW gecikme": 4,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 51.61290322580645
+    },
+    "Test": {
+     "n": 498,
+     "MAE TDA'sız (%)": 0.24243468262822265,
+     "MAE TDA'lı (%)": 0.25883175742188624,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.01639707479366359,
+     "Yön TDA'sız (%)": 95.18072289156626,
+     "Yön TDA'lı (%)": 95.18072289156626,
+     "DM (HLN, >0 TDA lehine)": -2.250367920791602,
+     "DM p (yaklaşık)": 0.024862079539612014,
+     "DM n": 498,
+     "DM NW gecikme": 4,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 60.24096385542169
+    }
+   },
+   "dm_varsayim_notlari": [
+    "Karşılaştırılan ML modelleri İÇ İÇEDİR (TDA'lı model TDA'sızın tüm özelliklerini içerir) ve pencere genişleyendir; bu durumda DM istatistiğinin standart (normal/t) dağılımı teorik olarak garanti değildir (Clark–McCracken). p-değeri yaklaşık bir göstergedir, kesin kanıt değildir.",
+    "h>1'de ileri hedefler örtüşür; hatalar bağımlıdır. Newey–West (Bartlett, h−1 gecikme) varyansı ve Harvey–Leybourne–Newbold küçük örnek düzeltmesi uygulanır; yine de seri korelasyonun h−1'den uzun sürmesi veya oynaklık rejim değişimleri p-değerini etkileyebilir.",
+    "Anlamlı fark bulunmaması modellerin EŞDEĞER olduğunu göstermez; yalnızca bu test döneminde farkın gürültüden ayırt edilemediğini gösterir."
+   ],
+   "son_tahmin": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Son fiyat": 50.56232833862305,
+     "Tahmin log getiri (%)": 0.0,
+     "Tahmin basit getiri (%)": 0.0,
+     "Karşılık gelen fiyat": 50.56232833862305,
+     "Ampirik aralık alt (90% nominal)": 49.72107615135588,
+     "Ampirik aralık üst (90% nominal)": 52.402739942652445
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Son fiyat": 50.56232833862305,
+     "Tahmin log getiri (%)": 0.5094763222837652,
+     "Tahmin basit getiri (%)": 0.5107763597552939,
+     "Karşılık gelen fiyat": 50.820588758718586,
+     "Ampirik aralık alt (90% nominal)": 49.791931899091395,
+     "Ampirik aralık üst (90% nominal)": 52.45383149333207
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Son fiyat": 50.56232833862305,
+     "Tahmin log getiri (%)": 0.4919840307889634,
+     "Tahmin basit getiri (%)": 0.4931962593967887,
+     "Karşılık gelen fiyat": 50.811699850653056,
+     "Ampirik aralık alt (90% nominal)": 49.73376254814517,
+     "Ampirik aralık üst (90% nominal)": 52.39436551932209
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Son fiyat": 50.56232833862305,
+     "Tahmin log getiri (%)": 0.44284355624345484,
+     "Tahmin basit getiri (%)": 0.4438255573611105,
+     "Karşılık gelen fiyat": 50.786736874186694,
+     "Ampirik aralık alt (90% nominal)": 49.71158086136558,
+     "Ampirik aralık üst (90% nominal)": 52.44722101664241
+    }
+   ],
+   "ar_mertebeleri": {
+    "3": 55,
+    "2": 44,
+    "5": 1
+   },
+   "mesajlar": []
+  },
+  {
+   "uretim_zamani_utc": "2026-11-21T11:53:59+00:00",
+   "yapilandirma": {
+    "horizon": 20,
+    "min_train": 500,
+    "refit_every": 20,
+    "holdout_frac": 0.25,
+    "interval_level": 0.9,
+    "ml_kind": "ridge",
+    "tda": {
+     "window": 40,
+     "delay": 1,
+     "dim": 3,
+     "profil": "standart",
+     "max_windows": 2500
+    }
+   },
+   "veri": {
+    "sembol": "USDTRY=X",
+    "ad": "ABD Doları / Türk Lirası",
+    "tur": "Döviz çifti",
+    "kaynak": "Yahoo Finance (yfinance, resmî olmayan ücretsiz API)",
+    "cekilme_zamani": "2026-11-21T11:22:44.168921+00:00",
+    "onbellek_durumu": "yerel önbellekten (30 dk önce çekildi)",
+    "eski_mi": false,
+    "para_birimi": "TRY",
+    "gozlem": 2833,
+    "ilk": "2016-01-01",
+    "son": "2026-11-20",
+    "tamamlanmamis_son_gun_cikarildi": null,
+    "fiyat_turu": "adj_close"
+   },
+   "hedef": "y_t = ln(P_(t+20) / P_t), h = 20 gözlem (varlığın kendi işlem takvimi)",
+   "son_gozlem": "2026-11-20T00:00:00",
+   "son_fiyat": 50.56232833862305,
+   "gelistirme": {
+    "n": 1451,
+    "aralik": [
+     "2019-04-11T00:00:00",
+     "2024-11-01T00:00:00"
+    ]
+   },
+   "test": {
+    "n": 490,
+    "aralik": [
+     "2024-12-02T00:00:00",
+     "2026-10-23T00:00:00"
+    ]
+   },
+   "olcutler_ortak_tarihler": [
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 1451,
+     "Başlangıç": "2019-04-11",
+     "Bitiş": "2024-11-01",
+     "MAE (%)": 3.5593245131320415,
+     "RMSE (%)": 5.940292587693488,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Klasik: AR(p)",
+     "n": 1451,
+     "Başlangıç": "2019-04-11",
+     "Bitiş": "2024-11-01",
+     "MAE (%)": 3.2685006196354323,
+     "RMSE (%)": 5.516496678577923,
+     "Yön doğruluğu (%)": 77.60165403170227,
+     "Yön n": 1451,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.79324603721571
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'sız)",
+     "n": 1451,
+     "Başlangıç": "2019-04-11",
+     "Bitiş": "2024-11-01",
+     "MAE (%)": 3.4035370209502522,
+     "RMSE (%)": 5.759789331649788,
+     "Yön doğruluğu (%)": 77.87732598208133,
+     "Yön n": 1451,
+     "Not": "",
+     "ŷ>0 oranı (%)": 97.03652653342523
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'lı)",
+     "n": 1451,
+     "Başlangıç": "2019-04-11",
+     "Bitiş": "2024-11-01",
+     "MAE (%)": 3.319527134018422,
+     "RMSE (%)": 5.520762711146747,
+     "Yön doğruluğu (%)": 77.94624396967609,
+     "Yön n": 1451,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.03514817367332
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 490,
+     "Başlangıç": "2024-12-02",
+     "Bitiş": "2026-10-23",
+     "MAE (%)": 1.4740813968169628,
+     "RMSE (%)": 1.5912000800666646,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Klasik: AR(p)",
+     "n": 490,
+     "Başlangıç": "2024-12-02",
+     "Bitiş": "2026-10-23",
+     "MAE (%)": 0.746771781898681,
+     "RMSE (%)": 0.8398060530166757,
+     "Yön doğruluğu (%)": 100.0,
+     "Yön n": 490,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'sız)",
+     "n": 490,
+     "Başlangıç": "2024-12-02",
+     "Bitiş": "2026-10-23",
+     "MAE (%)": 0.8893331256751988,
+     "RMSE (%)": 0.9623861302553464,
+     "Yön doğruluğu (%)": 100.0,
+     "Yön n": 490,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'lı)",
+     "n": 490,
+     "Başlangıç": "2024-12-02",
+     "Bitiş": "2026-10-23",
+     "MAE (%)": 0.9453447925677618,
+     "RMSE (%)": 1.0192734248648174,
+     "Yön doğruluğu (%)": 100.0,
+     "Yön n": 490,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    }
+   ],
+   "aralik_kapsami": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 100.0,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 13.763234472660535
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 100.0,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 13.434110361675557
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 100.0,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 13.830149107058098
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 100.0,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 13.48373760528731
+    }
+   ],
+   "tda_karsilastirma": {
+    "Geliştirme": {
+     "n": 1451,
+     "MAE TDA'sız (%)": 3.4035370209502522,
+     "MAE TDA'lı (%)": 3.319527134018422,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": 0.0840098869318302,
+     "Yön TDA'sız (%)": 77.87732598208133,
+     "Yön TDA'lı (%)": 77.94624396967609,
+     "DM (HLN, >0 TDA lehine)": 0.7728820914154018,
+     "DM p (yaklaşık)": 0.43971812958357914,
+     "DM n": 1451,
+     "DM NW gecikme": 19,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 48.587181254307374
+    },
+    "Test": {
+     "n": 490,
+     "MAE TDA'sız (%)": 0.8893331256751988,
+     "MAE TDA'lı (%)": 0.9453447925677618,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.056011666892562983,
+     "Yön TDA'sız (%)": 100.0,
+     "Yön TDA'lı (%)": 100.0,
+     "DM (HLN, >0 TDA lehine)": -1.7654931213644347,
+     "DM p (yaklaşık)": 0.0781049630760366,
+     "DM n": 490,
+     "DM NW gecikme": 19,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 45.91836734693878
+    }
+   },
+   "dm_varsayim_notlari": [
+    "Karşılaştırılan ML modelleri İÇ İÇEDİR (TDA'lı model TDA'sızın tüm özelliklerini içerir) ve pencere genişleyendir; bu durumda DM istatistiğinin standart (normal/t) dağılımı teorik olarak garanti değildir (Clark–McCracken). p-değeri yaklaşık bir göstergedir, kesin kanıt değildir.",
+    "h>1'de ileri hedefler örtüşür; hatalar bağımlıdır. Newey–West (Bartlett, h−1 gecikme) varyansı ve Harvey–Leybourne–Newbold küçük örnek düzeltmesi uygulanır; yine de seri korelasyonun h−1'den uzun sürmesi veya oynaklık rejim değişimleri p-değerini etkileyebilir.",
+    "Anlamlı fark bulunmaması modellerin EŞDEĞER olduğunu göstermez; yalnızca bu test döneminde farkın gürültüden ayırt edilemediğini gösterir."
+   ],
+   "son_tahmin": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Son fiyat": 50.56232833862305,
+     "Tahmin log getiri (%)": 0.0,
+     "Tahmin basit getiri (%)": 0.0,
+     "Karşılık gelen fiyat": 50.56232833862305,
+     "Ampirik aralık alt (90% nominal)": 49.081207356399986,
+     "Ampirik aralık üst (90% nominal)": 55.116732165875625
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Son fiyat": 50.56232833862305,
+     "Tahmin log getiri (%)": 2.0086880503886495,
+     "Tahmin basit getiri (%)": 2.02899794837077,
+     "Karşılık gelen fiyat": 51.5882369432622,
+     "Ampirik aralık alt (90% nominal)": 49.31154035246373,
+     "Ampirik aralık üst (90% nominal)": 55.413485311679906
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Son fiyat": 50.56232833862305,
+     "Tahmin log getiri (%)": 2.1262039146049707,
+     "Tahmin basit getiri (%)": 2.148968685578745,
+     "Karşılık gelen fiyat": 51.64889694131956,
+     "Ampirik aralık alt (90% nominal)": 49.27801809043774,
+     "Ampirik aralık üst (90% nominal)": 55.53501845537285
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Son fiyat": 50.56232833862305,
+     "Tahmin log getiri (%)": 2.1151769123631743,
+     "Tahmin basit getiri (%)": 2.137705337528062,
+     "Karşılık gelen fiyat": 51.64320193029626,
+     "Ampirik aralık alt (90% nominal)": 49.31424373252826,
+     "Ampirik aralık üst (90% nominal)": 55.40596823166774
+    }
+   ],
+   "ar_mertebeleri": {
+    "3": 53,
+    "2": 44,
+    "5": 1
+   },
+   "mesajlar": []
+  },
+  {
+   "uretim_zamani_utc": "2026-11-21T11:54:32+00:00",
+   "yapilandirma": {
+    "horizon": 1,
+    "min_train": 500,
+    "refit_every": 20,
+    "holdout_frac": 0.25,
+    "interval_level": 0.9,
+    "ml_kind": "ridge",
+    "tda": {
+     "window": 40,
+     "delay": 1,
+     "dim": 3,
+     "profil": "standart",
+     "max_windows": 2500
+    }
+   },
+   "veri": {
+    "sembol": "GC=F",
+    "ad": "Altın vadeli işlem (COMEX, sürekli ön vade)",
+    "tur": "Altın - vadeli işlem",
+    "kaynak": "Yahoo Finance (yfinance, resmî olmayan ücretsiz API)",
+    "cekilme_zamani": "2026-11-21T11:22:46.588226+00:00",
+    "onbellek_durumu": "yerel önbellekten (31 dk önce çekildi)",
+    "eski_mi": false,
+    "para_birimi": "USD",
+    "gozlem": 2738,
+    "ilk": "2016-01-04",
+    "son": "2026-11-20",
+    "tamamlanmamis_son_gun_cikarildi": null,
+    "fiyat_turu": "adj_close"
+   },
+   "hedef": "y_t = ln(P_(t+1) / P_t), h = 1 gözlem (varlığın kendi işlem takvimi)",
+   "son_gozlem": "2026-11-20T00:00:00",
+   "son_fiyat": 3515.39990234375,
+   "gelistirme": {
+    "n": 1498,
+    "aralik": [
+     "2018-12-12T00:00:00",
+     "2024-11-21T00:00:00"
+    ]
+   },
+   "test": {
+    "n": 500,
+    "aralik": [
+     "2024-11-25T00:00:00",
+     "2026-11-19T00:00:00"
+    ]
+   },
+   "olcutler_ortak_tarihler": [
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 1498,
+     "Başlangıç": "2018-12-12",
+     "Bitiş": "2024-11-21",
+     "MAE (%)": 0.7052770758578212,
+     "RMSE (%)": 0.9888706150094722,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Klasik: AR(p)",
+     "n": 1498,
+     "Başlangıç": "2018-12-12",
+     "Bitiş": "2024-11-21",
+     "MAE (%)": 0.7029502269753307,
+     "RMSE (%)": 0.9880038679481031,
+     "Yön doğruluğu (%)": 54.66756212222968,
+     "Yön n": 1489,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'sız)",
+     "n": 1498,
+     "Başlangıç": "2018-12-12",
+     "Bitiş": "2024-11-21",
+     "MAE (%)": 0.7034791900971332,
+     "RMSE (%)": 0.9880946838329565,
+     "Yön doğruluğu (%)": 54.4660846205507,
+     "Yön n": 1489,
+     "Not": "",
+     "ŷ>0 oranı (%)": 95.260347129506
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'lı)",
+     "n": 1498,
+     "Başlangıç": "2018-12-12",
+     "Bitiş": "2024-11-21",
+     "MAE (%)": 0.7033988127182139,
+     "RMSE (%)": 0.9883486920511222,
+     "Yön doğruluğu (%)": 55.00335795836132,
+     "Yön n": 1489,
+     "Not": "",
+     "ŷ>0 oranı (%)": 94.19225634178905
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 500,
+     "Başlangıç": "2024-11-25",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.1292076689674369,
+     "RMSE (%)": 1.5793183972576608,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Klasik: AR(p)",
+     "n": 500,
+     "Başlangıç": "2024-11-25",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.1294556512851397,
+     "RMSE (%)": 1.5818959613867405,
+     "Yön doğruluğu (%)": 53.81526104417671,
+     "Yön n": 498,
+     "Not": "",
+     "ŷ>0 oranı (%)": 96.2
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'sız)",
+     "n": 500,
+     "Başlangıç": "2024-11-25",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.1288781707606528,
+     "RMSE (%)": 1.581320311230401,
+     "Yön doğruluğu (%)": 54.81927710843374,
+     "Yön n": 498,
+     "Not": "",
+     "ŷ>0 oranı (%)": 94.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'lı)",
+     "n": 500,
+     "Başlangıç": "2024-11-25",
+     "Bitiş": "2026-11-19",
+     "MAE (%)": 1.1293430331389778,
+     "RMSE (%)": 1.5818290893995863,
+     "Yön doğruluğu (%)": 54.81927710843374,
+     "Yön n": 498,
+     "Not": "",
+     "ŷ>0 oranı (%)": 95.19999999999999
+    }
+   ],
+   "aralik_kapsami": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 77.4,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 3.229399174265726
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 77.4,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 3.22648241540474
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 77.2,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 3.2259315186798836
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 77.2,
+     "Test n": 500,
+     "Ort. aralık genişliği (log getiri, %)": 3.2262735961929723
+    }
+   ],
+   "tda_karsilastirma": {
+    "Geliştirme": {
+     "n": 1498,
+     "MAE TDA'sız (%)": 0.7034791900971332,
+     "MAE TDA'lı (%)": 0.7033988127182139,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": 8.037737891930519e-05,
+     "Yön TDA'sız (%)": 54.4660846205507,
+     "Yön TDA'lı (%)": 55.00335795836132,
+     "DM (HLN, >0 TDA lehine)": -1.062740118123201,
+     "DM p (yaklaşık)": 0.28807122621106734,
+     "DM n": 1498,
+     "DM NW gecikme": 0,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 50.40053404539386
+    },
+    "Test": {
+     "n": 500,
+     "MAE TDA'sız (%)": 1.1288781707606528,
+     "MAE TDA'lı (%)": 1.1293430331389778,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.0004648623783249928,
+     "Yön TDA'sız (%)": 54.81927710843374,
+     "Yön TDA'lı (%)": 54.81927710843374,
+     "DM (HLN, >0 TDA lehine)": -1.167907638197667,
+     "DM p (yaklaşık)": 0.24340173820062047,
+     "DM n": 500,
+     "DM NW gecikme": 0,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 48.199999999999996
+    }
+   },
+   "dm_varsayim_notlari": [
+    "Karşılaştırılan ML modelleri İÇ İÇEDİR (TDA'lı model TDA'sızın tüm özelliklerini içerir) ve pencere genişleyendir; bu durumda DM istatistiğinin standart (normal/t) dağılımı teorik olarak garanti değildir (Clark–McCracken). p-değeri yaklaşık bir göstergedir, kesin kanıt değildir.",
+    "h>1'de ileri hedefler örtüşür; hatalar bağımlıdır. Newey–West (Bartlett, h−1 gecikme) varyansı ve Harvey–Leybourne–Newbold küçük örnek düzeltmesi uygulanır; yine de seri korelasyonun h−1'den uzun sürmesi veya oynaklık rejim değişimleri p-değerini etkileyebilir.",
+    "Anlamlı fark bulunmaması modellerin EŞDEĞER olduğunu göstermez; yalnızca bu test döneminde farkın gürültüden ayırt edilemediğini gösterir."
+   ],
+   "son_tahmin": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Son fiyat": 3515.39990234375,
+     "Tahmin log getiri (%)": 0.0,
+     "Tahmin basit getiri (%)": 0.0,
+     "Karşılık gelen fiyat": 3515.39990234375,
+     "Ampirik aralık alt (90% nominal)": 3451.9814123750707,
+     "Ampirik aralık üst (90% nominal)": 3577.8277107188455
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Son fiyat": 3515.39990234375,
+     "Tahmin log getiri (%)": 0.042643850664029946,
+     "Tahmin basit getiri (%)": 0.04265294444663059,
+     "Karşılık gelen fiyat": 3516.8993239111737,
+     "Ampirik aralık alt (90% nominal)": 3451.9264319300023,
+     "Ampirik aralık üst (90% nominal)": 3578.1530677835244
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Son fiyat": 3515.39990234375,
+     "Tahmin log getiri (%)": 0.128569060486996,
+     "Tahmin basit getiri (%)": 0.12865174593574835,
+     "Karşılık gelen fiyat": 3519.922525694739,
+     "Ampirik aralık alt (90% nominal)": 3454.62357857897,
+     "Ampirik aralık üst (90% nominal)": 3580.941837206971
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Son fiyat": 3515.39990234375,
+     "Tahmin log getiri (%)": 0.13641959157927336,
+     "Tahmin basit getiri (%)": 0.1365126854320442,
+     "Karşılık gelen fiyat": 3520.198869154115,
+     "Ampirik aralık alt (90% nominal)": 3454.6376728260952,
+     "Ampirik aralık üst (90% nominal)": 3581.2756745884635
+    }
+   ],
+   "ar_mertebeleri": {
+    "0": 94,
+    "1": 4,
+    "2": 2
+   },
+   "mesajlar": []
+  },
+  {
+   "uretim_zamani_utc": "2026-11-21T11:55:03+00:00",
+   "yapilandirma": {
+    "horizon": 5,
+    "min_train": 500,
+    "refit_every": 20,
+    "holdout_frac": 0.25,
+    "interval_level": 0.9,
+    "ml_kind": "ridge",
+    "tda": {
+     "window": 40,
+     "delay": 1,
+     "dim": 3,
+     "profil": "standart",
+     "max_windows": 2500
+    }
+   },
+   "veri": {
+    "sembol": "GC=F",
+    "ad": "Altın vadeli işlem (COMEX, sürekli ön vade)",
+    "tur": "Altın - vadeli işlem",
+    "kaynak": "Yahoo Finance (yfinance, resmî olmayan ücretsiz API)",
+    "cekilme_zamani": "2026-11-21T11:22:46.588226+00:00",
+    "onbellek_durumu": "yerel önbellekten (31 dk önce çekildi)",
+    "eski_mi": false,
+    "para_birimi": "USD",
+    "gozlem": 2738,
+    "ilk": "2016-01-04",
+    "son": "2026-11-20",
+    "tamamlanmamis_son_gun_cikarildi": null,
+    "fiyat_turu": "adj_close"
+   },
+   "hedef": "y_t = ln(P_(t+5) / P_t), h = 5 gözlem (varlığın kendi işlem takvimi)",
+   "son_gozlem": "2026-11-20T00:00:00",
+   "son_fiyat": 3515.39990234375,
+   "gelistirme": {
+    "n": 1488,
+    "aralik": [
+     "2018-12-18T00:00:00",
+     "2024-11-13T00:00:00"
+    ]
+   },
+   "test": {
+    "n": 498,
+    "aralik": [
+     "2024-11-21T00:00:00",
+     "2026-11-13T00:00:00"
+    ]
+   },
+   "olcutler_ortak_tarihler": [
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 1488,
+     "Başlangıç": "2018-12-18",
+     "Bitiş": "2024-11-13",
+     "MAE (%)": 1.6275166291275602,
+     "RMSE (%)": 2.1875072523206236,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Klasik: AR(p)",
+     "n": 1488,
+     "Başlangıç": "2018-12-18",
+     "Bitiş": "2024-11-13",
+     "MAE (%)": 1.610397507688647,
+     "RMSE (%)": 2.177973770656805,
+     "Yön doğruluğu (%)": 57.90181573638198,
+     "Yön n": 1487,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'sız)",
+     "n": 1488,
+     "Başlangıç": "2018-12-18",
+     "Bitiş": "2024-11-13",
+     "MAE (%)": 1.61176080217567,
+     "RMSE (%)": 2.179133588563819,
+     "Yön doğruluğu (%)": 56.89307330195024,
+     "Yön n": 1487,
+     "Not": "",
+     "ŷ>0 oranı (%)": 94.42204301075269
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'lı)",
+     "n": 1488,
+     "Başlangıç": "2018-12-18",
+     "Bitiş": "2024-11-13",
+     "MAE (%)": 1.611460167154545,
+     "RMSE (%)": 2.177893556471723,
+     "Yön doğruluğu (%)": 56.758574310692666,
+     "Yön n": 1487,
+     "Not": "",
+     "ŷ>0 oranı (%)": 93.75
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 498,
+     "Başlangıç": "2024-11-21",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 2.609483068306208,
+     "RMSE (%)": 3.362847194834215,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Klasik: AR(p)",
+     "n": 498,
+     "Başlangıç": "2024-11-21",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 2.5827759205753567,
+     "RMSE (%)": 3.3545295315785197,
+     "Yön doğruluğu (%)": 58.23293172690763,
+     "Yön n": 498,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'sız)",
+     "n": 498,
+     "Başlangıç": "2024-11-21",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 2.5785512192541544,
+     "RMSE (%)": 3.3498032195747256,
+     "Yön doğruluğu (%)": 58.032128514056225,
+     "Yön n": 498,
+     "Not": "",
+     "ŷ>0 oranı (%)": 93.37349397590361
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'lı)",
+     "n": 498,
+     "Başlangıç": "2024-11-21",
+     "Bitiş": "2026-11-13",
+     "MAE (%)": 2.581874042129534,
+     "RMSE (%)": 3.3542367899959418,
+     "Yön doğruluğu (%)": 58.23293172690763,
+     "Yön n": 498,
+     "Not": "",
+     "ŷ>0 oranı (%)": 93.17269076305222
+    }
+   ],
+   "aralik_kapsami": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 74.8995983935743,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 7.093403693653865
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 75.50200803212851,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 7.12240475649789
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 75.70281124497991,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 7.134857497601946
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 75.70281124497991,
+     "Test n": 498,
+     "Ort. aralık genişliği (log getiri, %)": 7.13111342779725
+    }
+   ],
+   "tda_karsilastirma": {
+    "Geliştirme": {
+     "n": 1488,
+     "MAE TDA'sız (%)": 1.61176080217567,
+     "MAE TDA'lı (%)": 1.611460167154545,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": 0.0003006350211249842,
+     "Yön TDA'sız (%)": 56.89307330195024,
+     "Yön TDA'lı (%)": 56.758574310692666,
+     "DM (HLN, >0 TDA lehine)": 0.588807525414743,
+     "DM p (yaklaşık)": 0.5560798260861063,
+     "DM n": 1488,
+     "DM NW gecikme": 4,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 49.05913978494624
+    },
+    "Test": {
+     "n": 498,
+     "MAE TDA'sız (%)": 2.5785512192541544,
+     "MAE TDA'lı (%)": 2.581874042129534,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.0033228228753796607,
+     "Yön TDA'sız (%)": 58.032128514056225,
+     "Yön TDA'lı (%)": 58.23293172690763,
+     "DM (HLN, >0 TDA lehine)": -1.8128134079903797,
+     "DM p (yaklaşık)": 0.07046378243940338,
+     "DM n": 498,
+     "DM NW gecikme": 4,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 47.59036144578313
+    }
+   },
+   "dm_varsayim_notlari": [
+    "Karşılaştırılan ML modelleri İÇ İÇEDİR (TDA'lı model TDA'sızın tüm özelliklerini içerir) ve pencere genişleyendir; bu durumda DM istatistiğinin standart (normal/t) dağılımı teorik olarak garanti değildir (Clark–McCracken). p-değeri yaklaşık bir göstergedir, kesin kanıt değildir.",
+    "h>1'de ileri hedefler örtüşür; hatalar bağımlıdır. Newey–West (Bartlett, h−1 gecikme) varyansı ve Harvey–Leybourne–Newbold küçük örnek düzeltmesi uygulanır; yine de seri korelasyonun h−1'den uzun sürmesi veya oynaklık rejim değişimleri p-değerini etkileyebilir.",
+    "Anlamlı fark bulunmaması modellerin EŞDEĞER olduğunu göstermez; yalnızca bu test döneminde farkın gürültüden ayırt edilemediğini gösterir."
+   ],
+   "son_tahmin": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Son fiyat": 3515.39990234375,
+     "Tahmin log getiri (%)": 0.0,
+     "Tahmin basit getiri (%)": 0.0,
+     "Karşılık gelen fiyat": 3515.39990234375,
+     "Ampirik aralık alt (90% nominal)": 3383.596897238593,
+     "Ampirik aralık üst (90% nominal)": 3666.971095065103
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Son fiyat": 3515.39990234375,
+     "Tahmin log getiri (%)": 0.2132192533201497,
+     "Tahmin basit getiri (%)": 0.21344672721406166,
+     "Karşılık gelen fiyat": 3522.903408383789,
+     "Ampirik aralık alt (90% nominal)": 3383.100888404416,
+     "Ampirik aralık üst (90% nominal)": 3668.278988133913
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Son fiyat": 3515.39990234375,
+     "Tahmin log getiri (%)": 0.7456310691620147,
+     "Tahmin basit getiri (%)": 0.7484178196050406,
+     "Karşılık gelen fiyat": 3541.709781643269,
+     "Ampirik aralık alt (90% nominal)": 3402.5774854621986,
+     "Ampirik aralık üst (90% nominal)": 3688.934501945077
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Son fiyat": 3515.39990234375,
+     "Tahmin log getiri (%)": 0.7952871177287639,
+     "Tahmin basit getiri (%)": 0.7984579258292879,
+     "Karşılık gelen fiyat": 3543.4688914886087,
+     "Ampirik aralık alt (90% nominal)": 3404.0502433886277,
+     "Ampirik aralık üst (90% nominal)": 3690.0712387809126
+    }
+   ],
+   "ar_mertebeleri": {
+    "0": 96,
+    "1": 2,
+    "2": 2
+   },
+   "mesajlar": []
+  },
+  {
+   "uretim_zamani_utc": "2026-11-21T11:55:33+00:00",
+   "yapilandirma": {
+    "horizon": 20,
+    "min_train": 500,
+    "refit_every": 20,
+    "holdout_frac": 0.25,
+    "interval_level": 0.9,
+    "ml_kind": "ridge",
+    "tda": {
+     "window": 40,
+     "delay": 1,
+     "dim": 3,
+     "profil": "standart",
+     "max_windows": 2500
+    }
+   },
+   "veri": {
+    "sembol": "GC=F",
+    "ad": "Altın vadeli işlem (COMEX, sürekli ön vade)",
+    "tur": "Altın - vadeli işlem",
+    "kaynak": "Yahoo Finance (yfinance, resmî olmayan ücretsiz API)",
+    "cekilme_zamani": "2026-11-21T11:22:46.588226+00:00",
+    "onbellek_durumu": "yerel önbellekten (31 dk önce çekildi)",
+    "eski_mi": false,
+    "para_birimi": "USD",
+    "gozlem": 2738,
+    "ilk": "2016-01-04",
+    "son": "2026-11-20",
+    "tamamlanmamis_son_gun_cikarildi": null,
+    "fiyat_turu": "adj_close"
+   },
+   "hedef": "y_t = ln(P_(t+20) / P_t), h = 20 gözlem (varlığın kendi işlem takvimi)",
+   "son_gozlem": "2026-11-20T00:00:00",
+   "son_fiyat": 3515.39990234375,
+   "gelistirme": {
+    "n": 1451,
+    "aralik": [
+     "2019-01-10T00:00:00",
+     "2024-10-14T00:00:00"
+    ]
+   },
+   "test": {
+    "n": 490,
+    "aralik": [
+     "2024-11-12T00:00:00",
+     "2026-10-23T00:00:00"
+    ]
+   },
+   "olcutler_ortak_tarihler": [
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 1451,
+     "Başlangıç": "2019-01-10",
+     "Bitiş": "2024-10-14",
+     "MAE (%)": 3.147247348614026,
+     "RMSE (%)": 4.01949061799138,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "Klasik: AR(p)",
+     "n": 1451,
+     "Başlangıç": "2019-01-10",
+     "Bitiş": "2024-10-14",
+     "MAE (%)": 3.1038370156104245,
+     "RMSE (%)": 3.92735164786817,
+     "Yön doğruluğu (%)": 58.41379310344828,
+     "Yön n": 1450,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'sız)",
+     "n": 1451,
+     "Başlangıç": "2019-01-10",
+     "Bitiş": "2024-10-14",
+     "MAE (%)": 3.1084031770129403,
+     "RMSE (%)": 3.9310193166024487,
+     "Yön doğruluğu (%)": 58.827586206896555,
+     "Yön n": 1450,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.4486560992419
+    },
+    {
+     "Dönem": "Geliştirme",
+     "Model": "ML (TDA'lı)",
+     "n": 1451,
+     "Başlangıç": "2019-01-10",
+     "Bitiş": "2024-10-14",
+     "MAE (%)": 3.1185440686023207,
+     "RMSE (%)": 3.944641111019124,
+     "Yön doğruluğu (%)": 57.931034482758626,
+     "Yön n": 1450,
+     "Not": "",
+     "ŷ>0 oranı (%)": 99.1040661612681
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Referans: rastgele yürüyüş",
+     "n": 490,
+     "Başlangıç": "2024-11-12",
+     "Bitiş": "2026-10-23",
+     "MAE (%)": 5.206968979868635,
+     "RMSE (%)": 6.435475644280751,
+     "Yön doğruluğu (%)": null,
+     "Yön n": 0,
+     "Not": "yön üretmez (ŷ=0)",
+     "ŷ>0 oranı (%)": null
+    },
+    {
+     "Dönem": "Test",
+     "Model": "Klasik: AR(p)",
+     "n": 490,
+     "Başlangıç": "2024-11-12",
+     "Bitiş": "2026-10-23",
+     "MAE (%)": 5.10012884087137,
+     "RMSE (%)": 6.2962722450314965,
+     "Yön doğruluğu (%)": 60.0,
+     "Yön n": 490,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'sız)",
+     "n": 490,
+     "Başlangıç": "2024-11-12",
+     "Bitiş": "2026-10-23",
+     "MAE (%)": 5.119511866803374,
+     "RMSE (%)": 6.3419519765679775,
+     "Yön doğruluğu (%)": 60.204081632653065,
+     "Yön n": 490,
+     "Not": "",
+     "ŷ>0 oranı (%)": 98.9795918367347
+    },
+    {
+     "Dönem": "Test",
+     "Model": "ML (TDA'lı)",
+     "n": 490,
+     "Başlangıç": "2024-11-12",
+     "Bitiş": "2026-10-23",
+     "MAE (%)": 5.131194114221406,
+     "RMSE (%)": 6.350700493397373,
+     "Yön doğruluğu (%)": 60.0,
+     "Yön n": 490,
+     "Not": "hep pozitif tahmin: yön doğruluğu 'hep yukarı' oranına eşit",
+     "ŷ>0 oranı (%)": 100.0
+    }
+   ],
+   "aralik_kapsami": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 66.12244897959184,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 12.718648911191776
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 67.9591836734694,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 12.841153994116816
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 66.73469387755102,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 12.879539631528736
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Nominal kapsam (%)": 90.0,
+     "Test kapsamı (%)": 67.14285714285714,
+     "Test n": 490,
+     "Ort. aralık genişliği (log getiri, %)": 12.869815397538332
+    }
+   ],
+   "tda_karsilastirma": {
+    "Geliştirme": {
+     "n": 1451,
+     "MAE TDA'sız (%)": 3.1084031770129403,
+     "MAE TDA'lı (%)": 3.1185440686023207,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.010140891589380363,
+     "Yön TDA'sız (%)": 58.827586206896555,
+     "Yön TDA'lı (%)": 57.931034482758626,
+     "DM (HLN, >0 TDA lehine)": -1.89583283206217,
+     "DM p (yaklaşık)": 0.05818082147300057,
+     "DM n": 1451,
+     "DM NW gecikme": 19,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 47.89800137835975
+    },
+    "Test": {
+     "n": 490,
+     "MAE TDA'sız (%)": 5.119511866803374,
+     "MAE TDA'lı (%)": 5.131194114221406,
+     "MAE farkı (TDA'sız − TDA'lı, puan)": -0.011682247418032254,
+     "Yön TDA'sız (%)": 60.204081632653065,
+     "Yön TDA'lı (%)": 60.0,
+     "DM (HLN, >0 TDA lehine)": -0.4750268402730569,
+     "DM p (yaklaşık)": 0.6349799334891085,
+     "DM n": 490,
+     "DM NW gecikme": 19,
+     "DM notu": "",
+     "TDA'lının daha küçük mutlak hata verdiği an (%)": 49.38775510204081
+    }
+   },
+   "dm_varsayim_notlari": [
+    "Karşılaştırılan ML modelleri İÇ İÇEDİR (TDA'lı model TDA'sızın tüm özelliklerini içerir) ve pencere genişleyendir; bu durumda DM istatistiğinin standart (normal/t) dağılımı teorik olarak garanti değildir (Clark–McCracken). p-değeri yaklaşık bir göstergedir, kesin kanıt değildir.",
+    "h>1'de ileri hedefler örtüşür; hatalar bağımlıdır. Newey–West (Bartlett, h−1 gecikme) varyansı ve Harvey–Leybourne–Newbold küçük örnek düzeltmesi uygulanır; yine de seri korelasyonun h−1'den uzun sürmesi veya oynaklık rejim değişimleri p-değerini etkileyebilir.",
+    "Anlamlı fark bulunmaması modellerin EŞDEĞER olduğunu göstermez; yalnızca bu test döneminde farkın gürültüden ayırt edilemediğini gösterir."
+   ],
+   "son_tahmin": [
+    {
+     "Model": "Referans: rastgele yürüyüş",
+     "Son fiyat": 3515.39990234375,
+     "Tahmin log getiri (%)": 0.0,
+     "Tahmin basit getiri (%)": 0.0,
+     "Karşılık gelen fiyat": 3515.39990234375,
+     "Ampirik aralık alt (90% nominal)": 3301.1268408077403,
+     "Ampirik aralık üst (90% nominal)": 3837.9800227139904
+    },
+    {
+     "Model": "Klasik: AR(p)",
+     "Son fiyat": 3515.39990234375,
+     "Tahmin log getiri (%)": 0.8528770132805988,
+     "Tahmin basit getiri (%)": 0.85652437106436,
+     "Karşılık gelen fiyat": 3545.5101592476967,
+     "Ampirik aralık alt (90% nominal)": 3304.394989977082,
+     "Ampirik aralık üst (90% nominal)": 3838.3704236882463
+    },
+    {
+     "Model": "ML (TDA'sız)",
+     "Son fiyat": 3515.39990234375,
+     "Tahmin log getiri (%)": 1.4856772181435731,
+     "Tahmin basit getiri (%)": 1.4967682597501142,
+     "Karşılık gelen fiyat": 3568.0172922853176,
+     "Ampirik aralık alt (90% nominal)": 3324.7504580423824,
+     "Ampirik aralık üst (90% nominal)": 3861.333185387568
+    },
+    {
+     "Model": "ML (TDA'lı)",
+     "Son fiyat": 3515.39990234375,
+     "Tahmin log getiri (%)": 1.679905023570144,
+     "Tahmin basit getiri (%)": 1.6940947747661417,
+     "Karşılık gelen fiyat": 3574.9541084014895,
+     "Ampirik aralık alt (90% nominal)": 3329.9479085207495,
+     "Ampirik aralık üst (90% nominal)": 3870.584232595098
+    }
+   ],
+   "ar_mertebeleri": {
+    "0": 95,
+    "1": 2,
+    "2": 1
+   },
+   "mesajlar": []
+  }
+ ]
+}

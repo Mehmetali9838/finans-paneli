@@ -1,0 +1,51 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Önbellek, geçici çıktılar, büyük veri
+data/cache/
+data/raw/
+*.parquet
+*.csv
+*.feather
+*.h5
+*.log
+tmp/
+outputs/
+
+# Graphify geçici/yerel dosyaları (graph.json ve rapor commit edilir)
+graphify-out/cache/
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+graphify-out/.graphify_detect.json
+
+# Editör
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Yerel katalog güncelleme yedek/geçici dosyaları
+data/catalog/*.bak
+data/catalog/*.tmp
+
+# Graphify: tarihli yedekler ve yeniden üretilebilir çıktılar
+graphify-out/20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
+graphify-out/graph.html
+graphify-out/.graphify_analysis.json
+graphify-out/.graphify_labels.pending.json
