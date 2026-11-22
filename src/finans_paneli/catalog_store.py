@@ -21,7 +21,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Callable
 
-from .catalog import ALTIN_ETF, ALTIN_TURETILMIS, ALTIN_VADELI, DOVIZ, ENDEKS, HISSE, Asset
+from .catalog import ALTIN_ETF, ALTIN_VADELI, DOVIZ, ENDEKS, FON, HISSE, SOURCE_USER, Asset
 
 SEED_PATH = Path(__file__).parent / "catalog_data" / "local_catalog.json"
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -29,6 +29,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 # Katalog türü → Yahoo instrumentType
 EXPECTED_INSTRUMENT = {HISSE: {"EQUITY"}, ENDEKS: {"INDEX"}, DOVIZ: {"CURRENCY"},
                        ALTIN_VADELI: {"FUTURE"}, ALTIN_ETF: {"ETF"}}
+# Yahoo instrumentType → katalog türü (kullanıcının girdiği semboller için)
+INSTRUMENT_LABEL = {"EQUITY": HISSE, "INDEX": ENDEKS, "CURRENCY": DOVIZ, "ETF": "ETF",
+                    "FUTURE": "Vadeli işlem", "MUTUALFUND": FON, "CRYPTOCURRENCY": "Kripto"}
 
 
 class CatalogError(Exception):
@@ -198,13 +201,26 @@ def verify_catalog(check_meta: Callable[[str], dict], *, pause: float = 1.5,
     return doc, report
 
 
-def with_verification(asset: Asset, meta: dict) -> tuple[Asset, list[str]]:
-    """Fiyat çekildikten sonra varlığı sağlayıcı meta verisiyle zenginleştirir.
-    Bilinmeyen alanlar uydurulmaz; yalnızca sağlayıcının bildirdiği değerler kullanılır."""
+def with_verification(asset: Asset, meta: dict, at: str = "") -> tuple[Asset, list[str]]:
+    """Fiyat çekildikten sonra varlığı sağlayıcı meta verisiyle zenginleştirir ve doğrular.
+
+    Doğrulama koşulu: sağlayıcı borsa + para birimi + enstrüman türü bildirdi ve beklentiyle çelişmedi.
+    ``source`` (sembolün nereden geldiği) değişmez; doğrulama ayrı bir durumdur.
+    Bilinmeyen alanlar uydurulmaz; yalnızca sağlayıcının bildirdiği değerler kullanılır.
+    """
     issues = check_against_meta(asset, meta)
     upd = {}
     if asset.currency in ("", "bilinmiyor", "veri çekilince belirlenir") and meta.get("currency"):
         upd["currency"] = meta["currency"]
-    if meta.get("longName") or meta.get("shortName"):
-        upd["provider_name"] = meta.get("longName") or meta.get("shortName")
+    provider_name = meta.get("longName") or meta.get("shortName") or ""
+    if provider_name:
+        upd["provider_name"] = provider_name
+    complete = all(meta.get(k) for k in ("currency", "exchangeName", "instrumentType"))
+    if complete and not issues and not asset.verified:
+        upd.update(verified=True, verified_at=at)
+        if asset.source == SOURCE_USER:
+            upd.update(name=provider_name or asset.symbol,
+                       exchange=meta.get("fullExchangeName") or meta["exchangeName"],
+                       country=asset.country.replace(" (doğrulanmamış)", ""),
+                       instrument_type=INSTRUMENT_LABEL.get(meta["instrumentType"], meta["instrumentType"]))
     return (replace(asset, **upd) if upd else asset), issues

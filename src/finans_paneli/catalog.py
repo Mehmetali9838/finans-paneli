@@ -73,10 +73,13 @@ class Asset:
 
     @property
     def verification_text(self) -> str:
+        if self.verified:
+            text = f"doğrulandı ({self.verified_at[:10]})" if self.verified_at else "doğrulandı"
+            return f"{text}, kullanıcı girdisi" if self.source == SOURCE_USER else text
         if self.source == SOURCE_USER:
             return "doğrulanmamış sembol"
-        if self.verified:
-            return f"doğrulandı ({self.verified_at[:10]})" if self.verified_at else "doğrulandı"
+        if self.source == SOURCE_ONLINE:
+            return "arama sonucu (fiyat çekilince doğrulanır)"
         return "katalog kaydı (sağlayıcıyla henüz doğrulanmadı)"
 
 

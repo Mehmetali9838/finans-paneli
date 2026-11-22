@@ -96,10 +96,9 @@ def do_fetch(asset: Asset, *, refresh=False, force=False, cache_only=False) -> N
     try:
         with st.spinner(f"{asset.symbol} fiyat verisi alınıyor"):
             res = get_service().fetch(asset, refresh=refresh, force=force, cache_only=cache_only)
-        verified, issues = with_verification(asset, res.meta)
+        verified, issues = with_verification(asset, res.meta, res.fetched_at.isoformat())
         ss.fetch = {"key": (asset.provider, asset.symbol), "res": res, "issues": issues}
-        if asset.source == SOURCE_USER or verified.provider_name:
-            ss.asset = verified
+        ss.asset = verified
     except FinansError as err:
         ss.pop("fetch", None)
         ss.fetch_error = {"key": (asset.provider, asset.symbol), "err": err}
@@ -236,7 +235,8 @@ def search_panel() -> None:
             if prefix == "suggest" and matches:
                 ui.note("Bunu mu demek istediniz?")
             for m in matches:
-                a = m.asset
+                # Bu oturumda doğrulanan varlık listede de doğrulanmış görünür
+                a = current if current is not None and current.symbol == m.asset.symbol else m.asset
                 info, action = st.columns([6, 1.2], vertical_alignment="center")
                 with info:
                     parts = [a.symbol, a.exchange, a.country, a.currency, a.instrument_type, m.kind,
