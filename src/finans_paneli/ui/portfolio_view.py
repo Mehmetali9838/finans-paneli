@@ -16,6 +16,11 @@ PORT_COLOR = "#f4f4f4"            # portföy çizgisi: kategorik yuvalardan ayr�
 
 
 def _plot(fig, key: str) -> None:
+    with st.container(key=f"reveal_{key}"):
+        _plot_raw(fig, key)
+
+
+def _plot_raw(fig, key: str) -> None:
     st.plotly_chart(fig, width="stretch", theme=None, config=charts.CONFIG, key=key)
 
 
@@ -36,6 +41,11 @@ def inputs(options: dict[str, str], default: list[str]) -> dict | None:
     """Seçim. Hesaplama yalnız düğmeyle yapılır (varlıklar indirilebilir); son hesaplanan istek döner.
     Ekrandaki seçim son hesaplanandan farklıysa bu söylenir."""
     # Sekme tembel çizildiği için durum ui.kept/ui.keep ile korunur (başka sekmeye geçince kaybolmaz)
+    ui.lesson("Bu sekme ne anlatıyor?",
+              "Birden çok varlığı birlikte tuttuğunuzda getirinin, riskin ve kötü gün kaybının nasıl değiştiğini "
+              "gösterir. Varlıkları ve ağırlıkları seçip düğmeye basın.",
+              "%50 altın + %50 BIST 100: iki varlık aynı gün nadiren sert düştüğü için portföyün oynaklığı "
+              "ikisinin ortalamasından düşük çıkar. Aradaki fark çeşitlendirme kazancıdır.", icon="◫")
     chosen = st.multiselect("Varlıklar (2–8)", list(options), format_func=options.get, max_selections=pf.MAX_ASSETS,
                             key="pf_assets",
                             **ui.kept("pf_assets", lambda x: all(s in options for s in x), default=default))
@@ -69,6 +79,7 @@ def inputs(options: dict[str, str], default: list[str]) -> dict | None:
 
 def results(r: pf.Result) -> None:
     from .glossary import render_terms
+    from . import explain as ex
     with st.expander("Bu sekmedeki terimler ne demek? (kısa açıklama)"):
         render_terms("Portföy")
     syms = [c for c in r.P.columns]
@@ -97,6 +108,7 @@ def results(r: pf.Result) -> None:
 
     # ------------------------------------------------------------- korelasyon
     st.subheader("Birlikte mi hareket ediyorlar?")
+    ui.explainers([("Korelasyon", ex.correlation())])
     off = lambda C: C.where(~np.eye(len(C), dtype=bool)).stack()          # noqa: E731
     calm, tense, recent = off(r.corr_normal).mean(), off(r.corr_stress).mean(), off(r.corr_recent).mean()
     since = fmt.day(r.P.index[0])
@@ -118,6 +130,7 @@ def results(r: pf.Result) -> None:
 
     # ------------------------------------------------------------- risk katkısı
     st.subheader("Risk nereden geliyor?")
+    ui.explainers([("Risk payı", ex.risk_share()), ("Çeşitlendirme oranı", ex.diversification(r.contrib.diversification))])
     ct = r.contrib.table
     top = ct["risk_payi"].idxmax()
     ui.finding(f"En büyük risk kaynağı {r.names[top]}: ağırlığı {fmt.pct(ct.loc[top, 'agirlik'], 0)}, riskteki payı "

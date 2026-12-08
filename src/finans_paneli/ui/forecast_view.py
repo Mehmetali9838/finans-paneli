@@ -227,7 +227,7 @@ def history(v, bt: pr.Backtest | None) -> None:
                   "tutardı? Hedef %90'lık aralığın gerçekten 10 durumun 9'unda tutmasıdır.",
                   f"{v.asset.name}: {fmt.day(bt.start)} – {fmt.day(bt.end)} arasındaki {fmt.num(bt.n, 0)} tahminden "
                   f"{fmt.num(hit, 0)} tanesinde fiyat %90 aralığın içinde kaldı ({fmt.pct(c90, 1)}).", icon="↺")
-        ui.section("Sonuç", info=ex.coverage(c90, bt.n, hit))
+        ui.explainers([("Tutma oranı", ex.coverage(c90, bt.n, hit))])
         ui.finding(text)
 
     if res:
@@ -309,7 +309,7 @@ def journal_section(v, fc: pr.Forecast | None, status: str, df: pd.DataFrame, ev
               "kaydeder ve vadesi dolunca gerçekleşenle puanlar. Gerçek başarının dürüst ölçüsü budur.",
               f"Bugün verilen {v.horizon} günlük tahmin kaydedilir; {v.horizon} işlem günü sonra fiyatın %90 "
               "aralığa girip girmediği işaretlenir. Kayıtlar zincirlenir, sonradan değiştirilemez.", icon="≡")
-    ui.section("Kayıtlar", info=ex.journal())
+    ui.explainers([("Canlı günlük", ex.journal())])
     if status:
         ui.note(status)
     ok, n_rows, bad = chain

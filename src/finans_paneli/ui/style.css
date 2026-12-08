@@ -439,3 +439,17 @@ table.fp-table tbody tr { transition: background .15s; }
   font-variant-numeric: tabular-nums; animation: fp-pop .45s var(--fp-ease) both; }
 .fp-scn-s { margin-top: 2px; color: var(--fp-ink-3); font-size: 12px; line-height: 17px; }
 .fp-facts dt details.fp-i > summary { width: 15px; height: 15px; font-size: 9.5px; }
+
+/* --- Başlık altı açıklama satırı --- */
+.fp-xp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: -4px 0 8px;
+  color: var(--fp-ink-2); font-size: 12.5px; line-height: 20px; }
+.fp-xp-lbl { color: var(--fp-ink-3); text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }
+.fp-xp-item { display: inline-flex; align-items: center; padding: 1px 4px 1px 9px; border: 1px solid var(--fp-rule);
+  border-radius: 999px; background: var(--fp-card); }
+
+/* Açık ⓘ baloncuğu sonraki öğelerin (animasyonlu, kendi katmanı olan) üstünde kalsın */
+[data-testid="stElementContainer"]:has(details.fp-i[open]),
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] details.fp-i[open]),
+[data-testid="stColumn"]:has(details.fp-i[open]),
+[data-testid="stHorizontalBlock"]:has(details.fp-i[open]) { position: relative; z-index: 60; }
+.fp-anim:has(details.fp-i[open]) { position: relative; z-index: 60; }

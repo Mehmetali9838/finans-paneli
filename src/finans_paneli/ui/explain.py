@@ -153,3 +153,178 @@ def journal() -> str:
         "gerçekleşen fiyatla puanlanır.",
         "Bugün 5 günlük bir tahmin yazılırsa, 5 işlem günü sonra fiyatın %90 aralığa girip girmediği işaretlenir.",
         "Geçmiş test modelin geçmişte nasıl çalışacağını gösterir; günlük ise gerçek zamanlı, en dürüst ölçüdür.")
+
+
+# ----------------------------------------------------------------- risk
+def expected_vol(annual: float, long_run: float, daily: float) -> str:
+    return info_html(
+        "Beklenen oynaklık (20 gün)",
+        "Önümüzdeki 20 işlem gününde fiyatın ne kadar dalgalanacağının tahmini, yıllık yüzdeye çevrilmiş. "
+        "Yön söylemez; hareketlerin büyüklüğünü söyler.",
+        f"Yıllık %{fmt.num(annual, 1)} ≈ tipik bir günde ±%{fmt.num(daily, 2)} hareket. 100.000 TL'lik bir "
+        f"pozisyon tipik bir günde ±{fmt.num(daily / 100 * 100_000, 0)} TL oynar. Uzun dönem ortalaması "
+        f"%{fmt.num(long_run, 1)}.",
+        "Oynaklık yüksekken hem sert düşüş hem sert yükseliş olasılığı artar.")
+
+
+def var(v1: float, e1: float, cur: str) -> str:
+    loss = abs(v1) / 100 * 100_000
+    return info_html(
+        "VaR (riske maruz değer)",
+        "Kötü günler için bir eşik: %1 VaR, 100 işlem gününün yaklaşık 99'unda günlük kaybın aşmayacağı sınırdır.",
+        f"%1 VaR = %{fmt.num(abs(v1), 2)}. 100.000 {cur}'lik pozisyonda yarın 100 günden 1'inde "
+        f"{fmt.num(loss, 0)} {cur}'den fazla kayıp beklenir; diğer 99 günde kayıp bundan azdır.",
+        "VaR eşiği aşınca ne kadar kaybedileceğini söylemez; onu ES gösterir.")
+
+
+def es(e1: float, cur: str) -> str:
+    return info_html(
+        "ES (beklenen kayıp)",
+        "VaR eşiğinin aşıldığı o nadir kötü günlerde ortalama ne kadar kaybedildiği.",
+        f"%1 ES = %{fmt.num(abs(e1), 2)}: 100 günden 1'ine denk gelen o kötü günlerde 100.000 {cur}'lik "
+        f"pozisyon ortalama {fmt.num(abs(e1) / 100 * 100_000, 0)} {cur} kaybeder.",
+        "Ortalama bir değerdir; tek bir kriz günü bunun da ötesine geçebilir.")
+
+
+def persistence(x: float, half: float) -> str:
+    hl = f"{fmt.num(half, 0)} gün" if np.isfinite(half) else "çok uzun"
+    return info_html(
+        "Şok kalıcılığı ve yarılanma süresi",
+        "Sert bir günden sonra oynaklığın ne kadar yavaş normale döndüğü. 1'e yakın = şoklar uzun sürer.",
+        f"Kalıcılık {fmt.num(x, 3)}: büyük bir şokun etkisi yaklaşık {hl} içinde yarıya iner.",
+        "Yarılanma süresi uzunsa, kötü bir haberden sonra çalkantı haftalarca sürebilir.")
+
+
+def var_test() -> str:
+    return info_html(
+        "VaR geriye dönük testi",
+        "Geçmişte her gün o günün verisiyle hesaplanan VaR'ın kaç kez aşıldığı sayılır. %1 VaR'da 1000 günde "
+        "yaklaşık 10 aşım beklenir.",
+        "750 günde 7–8 aşım beklenirken 7 aşım olduysa model iyi ayarlıdır. 20 aşım olsaydı risk olduğundan "
+        "düşük gösteriliyor demekti. Kupiec testi aşım sayısını, Christoffersen testi aşımların art arda "
+        "gelip gelmediğini sınar; p ≥ 0,05 ise “geçti”.",
+        "Geçmek garanti değildir; testler yalnızca geçmiş döneme dairdir.")
+
+
+def regime(p: float) -> str:
+    return info_html(
+        "Gergin dönem olasılığı",
+        "Model getirileri iki duruma ayırır: düşük oynaklıklı “sakin” ve yüksek oynaklıklı “gergin”. Bu sayı "
+        "son günün gergin durumda olma olasılığıdır.",
+        f"Şu an %{fmt.num(p * 100, 0)}: " + ("model piyasayı gergin görüyor; sert hareketler daha olası."
+                                             if p >= 0.5 else "model piyasayı sakin görüyor."),
+        "Düşüş tahmini değildir. Bağlı araştırmada bu gösterge krizleri önceden haber vermedi.")
+
+
+def drawdown(cur_dd: float, worst: float) -> str:
+    return info_html(
+        "Düşüş (zirveden uzaklık)",
+        "Fiyatın o güne kadarki en yüksek seviyesinden yüzde kaç aşağıda olduğu.",
+        f"Şu an %{fmt.num(abs(cur_dd), 1)} aşağıda. Tarihteki en büyük düşüş %{fmt.num(abs(worst), 1)}: "
+        f"zirvede 100.000 TL'lik pozisyon dipte {fmt.num(100_000 * (1 + worst / 100), 0)} TL'ye inmişti.",
+        "%50 düşüşten çıkmak için %100 yükseliş gerekir; düşüşler kayıptan daha uzun iz bırakır.")
+
+
+# ----------------------------------------------------------------- fiyat ve istatistik
+def period_return(r: float, p0: float, p1: float, d: int, cur: str) -> str:
+    return info_html(
+        "Dönem getirisi",
+        "Seçilen dönemin ilk kapanışından son kapanışına fiyat değişimi.",
+        f"{fmt.num(p0, d)} {cur} → {fmt.num(p1, d)} {cur}: {fmt.pct(r, 1, True)}. Dönem başında 100.000 {cur} "
+        f"yatırılsaydı bugün yaklaşık {fmt.num(100_000 * (1 + r / 100), 0)} {cur} olurdu.",
+        "Temettü ve bölünmeler “düzeltilmiş kapanış”ta hesaba katılır; vergi ve komisyon katılmaz.")
+
+
+def moving_average() -> str:
+    return info_html(
+        "Hareketli ortalama",
+        "Son N günün kapanışlarının ortalaması; günlük gürültüyü süzüp eğilimi gösterir.",
+        "50 günlük ortalama 300 TL iken fiyat 310 TL ise fiyat son iki buçuk ayın ortalamasının üstündedir.",
+        "Geçmişe bakar; tek başına al/sat sinyali değildir.")
+
+
+def skew(x: float) -> str:
+    return info_html(
+        "Çarpıklık",
+        "Getiri dağılımının simetrik olup olmadığı. Negatif = sert düşüş günleri sert yükseliş günlerinden "
+        "daha sık ya da daha büyük.",
+        f"Bu varlıkta {fmt.num(x)}: " + ("sol kuyruk (düşüşler) daha uzun." if x < -0.1 else
+                                          "sağ kuyruk (yükselişler) daha uzun." if x > 0.1 else
+                                          "dağılım kabaca simetrik."),
+        "Birkaç uç gün bu sayıyı çok değiştirebilir.")
+
+
+def kurtosis(x: float) -> str:
+    return info_html(
+        "Fazla basıklık",
+        "Uç günlerin normal dağılıma göre ne kadar sık olduğu. 0 = normal dağılım; büyük değer = “kalın kuyruk”.",
+        f"Bu varlıkta {fmt.num(x)}. " + ("Normal dağılım varsayılsaydı %5'lik sert günler gerçekte olduğundan "
+                                         "çok daha nadir sanılırdı." if x > 1 else "Uç günler normale yakın sıklıkta."),
+        "Bu yüzden panel risk hesaplarında normal dağılım varsaymaz.")
+
+
+def acf() -> str:
+    return info_html(
+        "Otokorelasyon",
+        "Bugünkü getirinin k gün önceki getiriyle ilişkisi. Kesikli bant içindeki çubuklar anlamlı değildir.",
+        "Getirilerde çubuklar bandın içindeyse dünün yükselişi bugünü tahmin etmez. Mutlak getirilerde çubuklar "
+        "bandın dışındaysa sert günleri sert günler izliyor demektir (oynaklık kümelenmesi).",
+        "Yön öngörülemez ama oynaklık öngörülebilir: panelin aralık tahminleri buna dayanır.")
+
+
+def stationarity() -> str:
+    return info_html(
+        "Durağanlık (ADF ve KPSS)",
+        "Serinin ortalaması ve oynaklığı zamanla sabit mi? Fiyatlar genelde durağan değildir, getiriler "
+        "genelde durağandır.",
+        "ADF p < 0,05 → “birim kök yok”, seri durağan. KPSS p < 0,05 → “durağan değil”. Log fiyatta ADF yüksek, "
+        "KPSS düşük; log getiride tersi çıkması beklenen tablodur.",
+        "Bu yüzden modeller fiyat yerine getiri üzerinde kurulur.")
+
+
+# ----------------------------------------------------------------- TDA
+def tda() -> str:
+    return info_html(
+        "Topolojik veri analizi (TDA)",
+        "Getirilerin kayan bir penceresini çok boyutlu bir nokta bulutuna çevirip bulutun “şeklini” ölçer: "
+        "kaç ayrı küme (H0) ve kaç döngü (H1) var, ne kadar kalıcı.",
+        "Sakin dönemde nokta bulutu sıkı bir yumak gibidir; çalkantıda dağılır ve büyük döngüler belirir, "
+        "H1 toplamı yükselir.",
+        "Bağlı araştırmada TDA özellikleri tahmine anlamlı katkı sağlamadı; bu sekme keşif amaçlıdır.")
+
+
+def persistence_diagram() -> str:
+    return info_html(
+        "Kalıcılık diyagramı",
+        "Her nokta bir yapı: x doğduğu, y kaybolduğu ölçek. Köşegenden uzak noktalar kalıcı, gerçek yapılardır; "
+        "köşegene yakın olanlar gürültüdür.",
+        "(0,2; 1,4) noktasındaki bir H1 döngüsü uzun yaşamıştır: pencerede belirgin bir dalgalanma örüntüsü var.",
+        "Şekil tek başına yön ya da risk sinyali değildir.")
+
+
+# ----------------------------------------------------------------- portföy
+def correlation() -> str:
+    return info_html(
+        "Korelasyon",
+        "İki varlığın günlük getirilerinin birlikte hareket etme derecesi: +1 hep birlikte, 0 ilişkisiz, −1 ters.",
+        "Altın ile BIST arasında korelasyon 0,1 ise biri sert düştüğü gün diğeri çoğunlukla düşmez: birlikte "
+        "tutmak toplam riski azaltır.",
+        "Krizlerde korelasyonlar genelde artar; çeşitlendirme tam ihtiyaç duyulduğunda zayıflayabilir.")
+
+
+def risk_share() -> str:
+    return info_html(
+        "Risk payı",
+        "Portföy oynaklığının ne kadarının o varlıktan geldiği. Toplamı %100'dür.",
+        "Ağırlığı %30 olan bir hisse riskin %55'ini taşıyabilir: oynak olduğu ve diğerleriyle birlikte hareket "
+        "ettiği için.",
+        "Ağırlık ile risk payı farklıysa, parayı değil riski nasıl dağıttığınıza bakın.")
+
+
+def diversification(x: float) -> str:
+    return info_html(
+        "Çeşitlendirme oranı",
+        "Varlıkların ağırlıklı ortalama oynaklığının portföy oynaklığına oranı. 1 = hiç kazanç yok.",
+        f"{fmt.num(x, 2)}: portföy, varlıkların tek tek oynaklığının ortalamasından "
+        f"%{fmt.num((1 - 1 / x) * 100 if x else 0, 0)} daha az oynak.",
+        "Korelasyonlar değiştikçe bu oran da değişir.")

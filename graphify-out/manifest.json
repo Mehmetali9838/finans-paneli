@@ -279,9 +279,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/components.py": {
-    "mtime": 1796770201.73843,
-    "seen": 1796770502.9244647,
-    "ast_hash": "b929e191e6f5205512d29cb2f8b74792",
+    "mtime": 1796770768.60489,
+    "seen": 1796771093.8896875,
+    "ast_hash": "553d8953e5fc25a7a7e239aab57dabdd",
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/fmt.py": {
@@ -291,9 +291,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/views.py": {
-    "mtime": 1796728965.566508,
-    "seen": 1796729161.8227203,
-    "ast_hash": "d3cf39ea3285fafeaf39ee8ac50c5abd",
+    "mtime": 1796770768.7749937,
+    "seen": 1796771093.8896875,
+    "ast_hash": "2be6000188d5d50136b51a01ee6d83bb",
     "semantic_hash": ""
   },
   "tests/test_layout.py": {
@@ -357,9 +357,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/forecast_view.py": {
-    "mtime": 1796770330.6954937,
-    "seen": 1796770502.9244647,
-    "ast_hash": "9f2d19abbac3a9cb996a6b5b16c00b7e",
+    "mtime": 1796770768.778298,
+    "seen": 1796771093.8896875,
+    "ast_hash": "ed2ca1eacc79ba1c5c3aee6584052109",
     "semantic_hash": ""
   },
   "tests/test_adjusted_integrity.py": {
@@ -417,9 +417,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/risk_view.py": {
-    "mtime": 1796728965.5327997,
-    "seen": 1796729161.8227203,
-    "ast_hash": "12b6e8015c7488e427a1a8f10f1f620c",
+    "mtime": 1796770768.7749937,
+    "seen": 1796771093.8896875,
+    "ast_hash": "083b280a3049dd483faa551f0d3d445e",
     "semantic_hash": ""
   },
   "tests/test_risk.py": {
@@ -495,9 +495,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/portfolio_view.py": {
-    "mtime": 1796728970.738768,
-    "seen": 1796729161.8227203,
-    "ast_hash": "57e08384ef3e8ff84e0072e8e80a7695",
+    "mtime": 1796770768.7770598,
+    "seen": 1796771093.8896875,
+    "ast_hash": "3c572106a1f18f3123720b2c7130d32b",
     "semantic_hash": ""
   },
   "tests/test_portfolio.py": {
@@ -561,9 +561,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/explain.py": {
-    "mtime": 1796770330.6954937,
-    "seen": 1796770502.9244647,
-    "ast_hash": "e3d23da0e88aa1f86ea388a322599c7a",
+    "mtime": 1796770591.1445246,
+    "seen": 1796771093.8896875,
+    "ast_hash": "6c69d552bbe0b20733051769a6277982",
     "semantic_hash": ""
   },
   "tests/test_explain.py": {

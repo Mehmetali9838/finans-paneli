@@ -1,31 +1,31 @@
 # Graph Report - veri analizi  (2026-12-09)
 
 ## Corpus Check
-- 95 files · ~94,517 words
+- 95 files · ~96,051 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 3, .toml 1, .bat 1)
 
 ## Summary
-- 1176 nodes · 3402 edges · 66 communities (53 shown, 13 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 259 edges (avg confidence: 0.92)
+- 1197 nodes · 3491 edges · 51 communities (43 shown, 8 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 260 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b0933e8e`
+- Built from commit: `0c8891f4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - risk.py
-- catalog.py
-- test_regressions.py
+- probabilistic.py
+- score_entry
 - json
-- test_regressions.py
+- test_layout.py
 - FetchResult
 - streamlit
 - Finansal Veri Analizi ve Tahmin Paneli
 - components.py
-- load_cache
+- Forecast
 - json
 - finans-paneli
 - CLAUDE.md
@@ -34,63 +34,48 @@
 - crosscheck.py
 - numpy
 - DataService
-- probabilistic.py
+- finans_paneli/genc_pay.py
 - charts.py
 - app.py
 - EmptyDataError
 - forecast_view.py
 - pandas
 - test_search_and_fetch.py
-- num
-- confirm_forecast.py
+- explain.py
+- record
 - errors.py
 - test_crosscheck.py
-- test_probabilistic.py
+- pytest
 - tda.py
-- _TTLCache
+- fmt.py
 - test_audit.py
-- risk_tab
 - YahooProvider
 - journal.py
 - Asset
 - no_trade_days
 - test_adjusted_integrity.py
 - evaluation.py
-- offline
-- search_local
-- pytest
-- test_no_trade_days.py
-- main
+- catalog.py
+- clean_fetched
 - to_local_dates
 - audit.py
 - audit.py
-- QualityReport
-- resolve
-- with_verification
 - rolling_tda_features
-- SearchResponse
+- search_service.py
 - evaluate_assets.py
-- test_genc_pay.py
 - fmt.py
-- test_risk.py
-- pathlib
-- kept
-- finans_paneli/__init__.py
-- _no_second_source_network
-- Resolution
-- test_explain.py
 
 ## God Nodes (most connected - your core abstractions)
 1. `Asset` - 48 edges
 2. `FetchResult` - 44 edges
 3. `DataService` - 42 edges
-4. `FinansError` - 39 edges
-5. `num()` - 31 edges
-6. `resolve()` - 27 edges
-7. `clean_prices()` - 26 edges
-8. `clean_fetched()` - 25 edges
-9. `note()` - 25 edges
-10. `rolling_tda_features()` - 24 edges
+4. `num()` - 41 edges
+5. `FinansError` - 39 edges
+6. `info_html()` - 34 edges
+7. `risk_tab()` - 28 edges
+8. `resolve()` - 27 edges
+9. `clean_prices()` - 26 edges
+10. `clean_fetched()` - 25 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `2026-11-22 — Önbellek çakışması ve yarım gün düzeltmesi` --references--> `new_close_available()`  [INFERRED]
@@ -107,35 +92,35 @@
 ## Import Cycles
 - None detected.
 
-## Communities (66 total, 13 thin omitted)
+## Communities (51 total, 8 thin omitted)
 
 ### Community 0 - "risk.py"
 Cohesion: 0.12
 Nodes (24): christoffersen(), Drawdown, drawdown(), fhs_var_es(), garch_fit(), GarchFit, har_forecast(), har_frame() (+16 more)
 
-### Community 1 - "catalog.py"
-Cohesion: 0.16
-Nodes (11): bare_symbol(), direct_symbol_candidates(), _fuzzy(), get_catalog(), __getattr__(), looks_like_symbol(), Match, normalize() (+3 more)
+### Community 1 - "probabilistic.py"
+Cohesion: 0.20
+Nodes (13): backtest(), Backtest, climatology(), coefficients(), forecast(), forward(), hexp_variance(), historical() (+5 more)
 
-### Community 2 - "test_regressions.py"
-Cohesion: 0.16
-Nodes (19): clean_fetched(), save_cache(), test_gercek_thyao_is_yatirim(), asset(), cache(), result(), test_cache_becomes_stale_once_a_newer_close_exists(), test_completeness_is_decided_at_fetch_time() (+11 more)
+### Community 2 - "score_entry"
+Cohesion: 0.22
+Nodes (4): pit(), score_entry(), score_symbol(), pinball()
 
 ### Community 3 - "json"
-Cohesion: 0.17
-Nodes (13): block_bootstrap(), dogrula(), dondur(), envanter(), evren(), git(), indir(), load_all() (+5 more)
+Cohesion: 0.06
+Nodes (33): block_bootstrap(), evaluate(), git(), group_of(), locked_commit(), main(), score(), pooled() (+25 more)
 
-### Community 4 - "test_regressions.py"
-Cohesion: 0.12
-Nodes (18): test_app_runs_full_pipeline_in_demo_mode(), test_froto_with_search_timeout_selects_and_fetches_once(), test_link_opens_asset_and_tab(), test_portfolio_tab_fetches_only_on_button(), test_search_timeout_with_partial_local_matches_shows_candidates_not_error(), test_tda_and_model_only_on_buttons_and_not_repeated(), test_every_table_cell_has_a_label_for_narrow_screens(), test_external_names_are_html_escaped() (+10 more)
+### Community 4 - "test_layout.py"
+Cohesion: 0.06
+Nodes (41): cache_dir(), _cache_files(), _legacy_cache_files(), save_cache(), test_app_runs_full_pipeline_in_demo_mode(), test_froto_with_search_timeout_selects_and_fetches_once(), test_link_opens_asset_and_tab(), test_portfolio_tab_fetches_only_on_button() (+33 more)
 
 ### Community 5 - "FetchResult"
-Cohesion: 0.10
-Nodes (13): describe_age(), FetchResult, standardize(), DemoProvider, _daily_close(), DerivedProvider, gram_gold(), fake_yahoo() (+5 more)
+Cohesion: 0.12
+Nodes (11): describe_age(), FetchResult, standardize(), DemoProvider, _daily_close(), DerivedProvider, gram_gold(), fake_fetch() (+3 more)
 
 ### Community 6 - "streamlit"
-Cohesion: 0.21
-Nodes (21): bullets(), finding(), note(), table(), localize_dates(), model(), tda(), young_history() (+13 more)
+Cohesion: 0.14
+Nodes (16): Arayüz kuralları, Hız ve gezinme, explainers(), facts(), keep(), kept(), model(), classic_forecast() (+8 more)
 
 ### Community 7 - "Finansal Veri Analizi ve Tahmin Paneli"
 Cohesion: 0.06
@@ -143,15 +128,15 @@ Nodes (32): Algoritma, Doğrulama, Dürüst sınırlar, Geliştirme (yalnızca 2
 
 ### Community 8 - "components.py"
 Cohesion: 0.10
-Nodes (18): brand(), cards(), _cell(), demo_banner(), esc(), headline(), hero(), inject_css() (+10 more)
+Nodes (22): brand(), cards(), _cell(), demo_banner(), esc(), headline(), hero(), inject_css() (+14 more)
 
-### Community 9 - "load_cache"
-Cohesion: 0.43
-Nodes (3): cache_dir(), _cache_files(), _legacy_cache_files()
+### Community 9 - "Forecast"
+Cohesion: 0.50
+Nodes (5): make_entry(), Forecast, interval(), _price(), scenario()
 
 ### Community 10 - "json"
-Cohesion: 0.18
-Nodes (17): CatalogError, CatalogInfo, check_against_meta(), _info(), _load_cached(), load_catalog(), parse_catalog(), read_doc() (+9 more)
+Cohesion: 0.12
+Nodes (23): CatalogError, CatalogInfo, check_against_meta(), _info(), _load_cached(), load_catalog(), parse_catalog(), read_doc() (+15 more)
 
 ### Community 14 - "cleaning.py"
 Cohesion: 0.26
@@ -166,12 +151,12 @@ Cohesion: 0.22
 Nodes (12): train_rows(), base_features(), build_dataset(), forward_log_return(), test_final_forecast_uses_only_known_targets_and_records_everything(), _price(), test_features_do_not_change_when_future_changes(), test_forward_target_alignment() (+4 more)
 
 ### Community 17 - "DataService"
-Cohesion: 0.15
-Nodes (8): check_prices(), check_search(), main(), fetch(), DataService, CooldownActiveError, FinansError, test_failed_fetch_not_repeated_within_ttl()
+Cohesion: 0.13
+Nodes (9): check_prices(), check_search(), main(), fetch(), DataService, load_cache(), CooldownActiveError, FinansError (+1 more)
 
-### Community 18 - "probabilistic.py"
-Cohesion: 0.07
-Nodes (23): applies(), forecast(), frozen(), month_of(), pool_quantiles(), table(), reference(), message() (+15 more)
+### Community 18 - "finans_paneli/genc_pay.py"
+Cohesion: 0.11
+Nodes (8): applies(), forecast(), frozen(), month_of(), pool_quantiles(), table(), message(), min_history()
 
 ### Community 19 - "charts.py"
 Cohesion: 0.16
@@ -182,40 +167,40 @@ Cohesion: 0.10
 Nodes (18): bounded_put(), cached_tda(), do_fetch(), get_cache_reader(), get_cross(), get_forecast(), get_portfolio(), get_risk() (+10 more)
 
 ### Community 21 - "EmptyDataError"
-Cohesion: 0.18
-Nodes (6): http_get(), IsYatirimProvider, _num(), rows(), stock_params(), to_standard()
+Cohesion: 0.17
+Nodes (10): AssetNotFoundError, DataValidationError, EmptyDataError, http_get(), IsYatirimProvider, _num(), rows(), stock_params() (+2 more)
 
 ### Community 22 - "forecast_view.py"
-Cohesion: 0.17
-Nodes (12): facts(), day(), stamp(), forecast(), journal_section(), recent_jumps(), record(), Scope (+4 more)
+Cohesion: 0.19
+Nodes (21): bullets(), finding(), note(), table(), day(), localize_dates(), pct(), stamp() (+13 more)
 
 ### Community 23 - "pandas"
 Cohesion: 0.05
 Nodes (50): aci(), evaluate(), load(), main(), pinball(), pooled_variance(), prepare(), quantiles() (+42 more)
 
 ### Community 24 - "test_search_and_fetch.py"
-Cohesion: 0.12
-Nodes (24): EmptyDataError, SearchUnavailableError, SymbolSearchService, cache_tmp(), Clock, FakePriceProvider, FakeSearch, _frame() (+16 more)
+Cohesion: 0.11
+Nodes (24): RateLimitedError, SearchUnavailableError, SymbolSearchService, fake_yahoo(), fake_search(), cache_tmp(), Clock, FakePriceProvider (+16 more)
 
-### Community 25 - "num"
-Cohesion: 0.20
-Nodes (19): make_entry(), Forecast, info_html(), annual_vol(), coverage(), data_state(), interval(), journal() (+11 more)
+### Community 25 - "explain.py"
+Cohesion: 0.13
+Nodes (31): info_html(), acf(), annual_vol(), correlation(), coverage(), data_state(), diversification(), drawdown() (+23 more)
 
-### Community 27 - "confirm_forecast.py"
-Cohesion: 0.17
-Nodes (9): block_bootstrap(), evaluate(), git(), group_of(), locked_commit(), main(), score(), pooled() (+1 more)
+### Community 27 - "record"
+Cohesion: 0.38
+Nodes (4): recent_jumps(), record(), Scope, scope()
 
 ### Community 28 - "errors.py"
-Cohesion: 0.18
-Nodes (11): is_bist_share(), AssetNotFoundError, PriceNetworkError, _rows(), _series(), test_bedelsiz_ve_temettu_cikarimi_yuvarlama_gurultusu_olay_degil(), test_birincil_is_yatirim_yedek_yahoo(), down() (+3 more)
+Cohesion: 0.27
+Nodes (9): PriceNetworkError, _rows(), _series(), test_bedelsiz_ve_temettu_cikarimi_yuvarlama_gurultusu_olay_degil(), test_birincil_is_yatirim_yedek_yahoo(), down(), ydown(), _yahoo_result() (+1 more)
 
 ### Community 29 - "test_crosscheck.py"
 Cohesion: 0.19
 Nodes (7): test_ayni_seri_uyumlu_sabit_oran_farki_onemsiz(), test_eski_donem_gurultulu_guvenilir_yil_ve_not(), test_gercek_xu100_ikinci_kaynakla_uyumlu(), test_geride_kalan_veri_notu_sariya_ceker(), test_onbellek_taze_ise_aga_cikilmaz_basarisizsa_eskisi(), test_tek_gunluk_fark_bir_kez_sayilir_kur_icin_saat_farki(), _walk()
 
-### Community 30 - "test_probabilistic.py"
-Cohesion: 0.21
-Nodes (12): test_scale_is_causal(), test_young_flag_and_age(), frame(), test_calm_and_turbulent_markets_get_different_widths(), test_coverage_is_calibrated_on_iid_returns(), test_displayed_forecast_is_the_backtested_method(), test_future_changes_never_move_past_forecasts(), test_missing_ohlc_falls_back_to_returns() (+4 more)
+### Community 30 - "pytest"
+Cohesion: 0.05
+Nodes (43): _isolated_journal(), _no_second_source_network(), offline(), _fc(), test_info_is_escaped_and_state_reads_direction(), test_interval_example_uses_displayed_numbers(), test_applies(), test_coverage_on_synthetic_young_stocks() (+35 more)
 
 ### Community 31 - "tda.py"
 Cohesion: 0.26
@@ -225,21 +210,17 @@ Nodes (10): diagram_features(), _entropy(), persistence_diagrams(), takens_embed
 Cohesion: 0.13
 Nodes (13): diebold_mariano(), plan_origins(), pair(), _price(), _run(), test_clean_prices_drops_and_reports_incomplete_bar(), test_dev_metrics_and_interval_calibration_independent_of_test_period(), test_dev_targets_end_before_test_starts() (+5 more)
 
-### Community 34 - "risk_tab"
-Cohesion: 0.20
-Nodes (7): row(), glossary_tab(), render_terms(), _plot(), risk_tab(), _simple(), quality_badge()
-
 ### Community 35 - "YahooProvider"
-Cohesion: 0.12
-Nodes (9): DataValidationError, RateLimitedError, call_with_deadline(), _chain_text(), classify(), _configure(), _country(), validate_price_frame() (+1 more)
+Cohesion: 0.11
+Nodes (7): call_with_deadline(), _chain_text(), classify(), _configure(), _country(), validate_price_frame(), YahooProvider
 
 ### Community 36 - "journal.py"
-Cohesion: 0.08
-Nodes (21): _append(), binom_two_sided(), _canon(), entry_id(), journal_dir(), live_reason(), pit(), _read() (+13 more)
+Cohesion: 0.13
+Nodes (13): _append(), binom_two_sided(), _canon(), entry_id(), journal_dir(), live_reason(), _read(), record() (+5 more)
 
 ### Community 37 - "Asset"
-Cohesion: 0.19
-Nodes (7): Klasör yapısı, Asset, DataProvider, test_online_results_are_labelled_and_deduplicated(), fake_online(), script(), load()
+Cohesion: 0.18
+Nodes (7): Klasör yapısı, Asset, is_bist_share(), DataProvider, test_bist_pay_ayrimi(), script(), load()
 
 ### Community 38 - "no_trade_days"
 Cohesion: 0.23
@@ -253,21 +234,13 @@ Nodes (4): frame(), test_corrupt_history_is_excluded_and_reported(), test_health
 Cohesion: 0.14
 Nodes (13): 2026-11-21 — Tahmin hattı bilimsel/teknik denetimi, _blocks(), EvalConfig, EvaluationResult, InsufficientDataError, _jsonable(), _metrics(), result_record() (+5 more)
 
-### Community 41 - "offline"
-Cohesion: 0.40
-Nodes (3): full_page(), offline(), fail()
+### Community 42 - "catalog.py"
+Cohesion: 0.06
+Nodes (35): 2026-11-21 — "froto" arama hatası düzeltmesi, bare_symbol(), direct_symbol_candidates(), _fuzzy(), get_catalog(), __getattr__(), looks_like_symbol(), normalize() (+27 more)
 
-### Community 42 - "search_local"
-Cohesion: 0.11
-Nodes (13): 2026-11-21 — "froto" arama hatası düzeltmesi, search_assets(), search_local(), SearchOutcome, test_exact_symbol_and_suffixless_symbol(), test_gold_is_ambiguous_and_types_are_distinct(), test_name_and_alias_match_with_turkish_input(), test_online_failure_does_not_break_local_search() (+5 more)
-
-### Community 43 - "pytest"
-Cohesion: 0.31
-Nodes (9): _prices(), test_hizalama_yalniz_ortak_gunler(), test_kur_cevrimi(), test_portfoy_degeri_gunluk_yeniden_dengeleme(), test_risk_katkisi_ozdeslikleri(), test_stres_gunlerinde_korelasyon_yukselir(), test_tam_korelasyonda_cesitlendirme_yok(), test_ucdan_uca_analiz() (+1 more)
-
-### Community 45 - "main"
-Cohesion: 0.33
-Nodes (3): main(), step(), rss()
+### Community 44 - "clean_fetched"
+Cohesion: 0.21
+Nodes (5): clean_fetched(), QualityReport, test_gercek_thyao_is_yatirim(), test_holiday_placeholder_is_dropped_and_reported(), test_real_observations_are_kept()
 
 ### Community 47 - "audit.py"
 Cohesion: 0.20
@@ -277,69 +250,41 @@ Nodes (5): classify_moves(), robust_sigma(), _runs(), scale_break_start(), stale
 Cohesion: 0.22
 Nodes (6): AuditReport, _calendar(), calendar_check(), calendar_code(), fix_ohlc(), grade()
 
-### Community 50 - "resolve"
-Cohesion: 0.35
-Nodes (9): resolve(), test_ambiguous_inputs_require_user_choice(), test_backward_compatible_search_local(), test_direct_symbol_does_not_blindly_append_is(), test_exact_froto_is_auto_selectable(), test_froto_variants_resolve_to_same_bist_asset(), test_misspelling_gives_suggestion_but_never_auto_selects(), test_same_symbol_on_different_exchanges_listed_with_exchange() (+1 more)
-
-### Community 51 - "with_verification"
-Cohesion: 0.33
-Nodes (6): with_verification(), candidate(), test_direct_symbol_becomes_verified_after_provider_confirms(), test_incomplete_provider_answer_does_not_verify(), test_mismatching_exchange_stays_unverified(), test_online_result_is_verified_by_price_metadata()
-
 ### Community 52 - "rolling_tda_features"
 Cohesion: 0.20
 Nodes (6): 2026-11-22 — Arayüz yeniden tasarımı, 2026-11-22 — Veri düzeltmeleri ve olasılıksal tahmin, 2026-11-22 — Önbellek çakışması ve yarım gün düzeltmesi, Graphify kullanım kaydı, rolling_tda_features(), TDAParams
+
+### Community 53 - "search_service.py"
+Cohesion: 0.13
+Nodes (3): Match, SearchResponse, _TTLCache
 
 ### Community 54 - "evaluate_assets.py"
 Cohesion: 0.25
 Nodes (5): fingerprint(), load_series(), main(), md_table(), write_new()
 
-### Community 55 - "test_genc_pay.py"
-Cohesion: 0.27
-Nodes (7): test_applies(), test_coverage_on_synthetic_young_stocks(), test_forecast_refuses_unaccepted_horizon(), test_forecast_scales_frozen_quantiles_by_own_volatility(), test_pool_needs_minimum_size(), test_pool_uses_only_outcomes_known_before_month(), _young()
-
 ### Community 56 - "fmt.py"
-Cohesion: 0.27
-Nodes (5): price_decimals(), _cov_days(), _plot(), results(), stable_colors()
-
-### Community 57 - "test_risk.py"
-Cohesion: 0.31
-Nodes (7): _price(), test_dusus(), test_har_ornekdisi_ve_aralik(), test_kisa_gecmis_aciklayici_hata(), test_rejim_dogru_yonde(), test_var_backtest_ileriye_bakmaz(), test_var_es_sirasi_ve_kapsama()
-
-### Community 59 - "pathlib"
-Cohesion: 0.38
-Nodes (3): run(), test_existing_report_is_never_overwritten(), test_partial_run_is_labelled_and_data_is_fingerprinted()
-
-### Community 60 - "kept"
-Cohesion: 0.33
-Nodes (5): Arayüz kuralları, Hız ve gezinme, keep(), kept(), inputs()
-
-### Community 62 - "_no_second_source_network"
-Cohesion: 0.33
-Nodes (3): _isolated_journal(), _no_second_source_network(), offline()
-
-### Community 64 - "test_explain.py"
-Cohesion: 0.40
-Nodes (3): _fc(), test_info_is_escaped_and_state_reads_direction(), test_interval_example_uses_displayed_numbers()
+Cohesion: 0.29
+Nodes (6): _cov_days(), inputs(), _plot(), _plot_raw(), results(), stable_colors()
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `finans-paneli`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 361 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 362 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Asset` connect `Asset` to `catalog.py`, `test_regressions.py`, `json`, `YahooProvider`, `FetchResult`, `streamlit`, `test_regressions.py`, `search_local`, `json`, `DataService`, `resolve`, `with_verification`, `app.py`, `SearchResponse`, `test_search_and_fetch.py`, `errors.py`, `Resolution`?**
-  _High betweenness centrality (0.088) - this node is a cross-community bridge._
+- **Why does `Asset` connect `Asset` to `YahooProvider`, `test_layout.py`, `FetchResult`, `streamlit`, `catalog.py`, `json`, `DataService`, `app.py`, `search_service.py`, `test_search_and_fetch.py`, `errors.py`?**
+  _High betweenness centrality (0.082) - this node is a cross-community bridge._
 - **Are the 22 inferred relationships involving `Asset` (e.g. with `do_fetch()` and `get_portfolio()`) actually correct?**
   _`Asset` has 22 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `finans-paneli` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `risk.py` be split into smaller, more focused modules?**
   _Cohesion score 0.1166429587482219 - nodes in this community are weakly interconnected._
-- **Why does `Finansal Veri Analizi ve Tahmin Paneli` connect `Finansal Veri Analizi ve Tahmin Paneli` to `kept`, `Asset`?**
+- **Why does `Finansal Veri Analizi ve Tahmin Paneli` connect `Finansal Veri Analizi ve Tahmin Paneli` to `Asset`, `streamlit`?**
   _High betweenness centrality (0.056) - this node is a cross-community bridge._
-- **Should `test_regressions.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.11553030303030302 - nodes in this community are weakly interconnected._
-- **Why does `FinansError` connect `DataService` to `catalog.py`, `json`, `YahooProvider`, `FetchResult`, `crosscheck.py`, `app.py`, `SearchResponse`, `evaluate_assets.py`, `test_search_and_fetch.py`, `confirm_forecast.py`, `errors.py`?**
+- **Should `json` be split into smaller, more focused modules?**
+  _Cohesion score 0.056051587301587304 - nodes in this community are weakly interconnected._
+- **Why does `FinansError` connect `DataService` to `json`, `YahooProvider`, `FetchResult`, `crosscheck.py`, `app.py`, `EmptyDataError`, `evaluate_assets.py`, `search_service.py`, `test_search_and_fetch.py`, `errors.py`?**
   _High betweenness centrality (0.037) - this node is a cross-community bridge._

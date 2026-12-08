@@ -78,7 +78,8 @@ class View:
 
 
 def plot(fig, key: str) -> None:
-    st.plotly_chart(fig, width="stretch", theme=None, config=charts.CONFIG, key=key)
+    with st.container(key=f"reveal_{key}"):
+        st.plotly_chart(fig, width="stretch", theme=None, config=charts.CONFIG, key=key)
 
 
 # ---------------------------------------------------------------- Klasik modeller ve TDA karşılaştırması
@@ -269,6 +270,12 @@ def _data_info(v: View) -> dict:
 
 # ---------------------------------------------------------------- Fiyat
 def price(v: View) -> None:
+    from . import explain as ex
+    ui.lesson("Bu sekme ne anlatıyor?",
+              "Seçilen dönemde fiyatın nasıl gittiğini, hareketli ortalamaları ve varsa işlem hacmini gösterir. "
+              "Üstteki düğmelerle dönemi değiştirebilirsiniz.",
+              f"“1 yıl” seçiliyken grafik {v.asset.name} fiyatının son 12 ayını, alttaki şerit dönemin en yüksek "
+              "ve en düşük kapanışını verir.", icon="↗")
     period = st.segmented_control("Dönem", list(PERIODS), required=True, key="period", label_visibility="collapsed",
                                   **ui.kept("period", lambda x: x in PERIODS, default="1 yıl"))
     ui.keep("period")
@@ -280,7 +287,9 @@ def price(v: View) -> None:
 
     p = shown["price"]
     d = v.decimals
-    ui.facts([("Dönem getirisi", fmt.pct((p.iloc[-1] / p.iloc[0] - 1) * 100, signed=True)),
+    r = (p.iloc[-1] / p.iloc[0] - 1) * 100
+    ui.explainers([("Hareketli ortalama", ex.moving_average())])
+    ui.facts([("Dönem getirisi", fmt.pct(r, signed=True), ex.period_return(r, p.iloc[0], p.iloc[-1], d, v.currency)),
               ("En yüksek kapanış", fmt.num(p.max(), d)), ("En düşük kapanış", fmt.num(p.min(), d)),
               ("Başlangıç", fmt.day(p.index[0])), ("Gözlem", fmt.num(len(p), 0))])
     ui.note(f"{v.basis_text.capitalize()}, {v.currency}."
@@ -289,13 +298,21 @@ def price(v: View) -> None:
 
 # ---------------------------------------------------------------- İstatistik
 def statistics(v: View) -> None:
+    from . import explain as ex
     s = analysis.summary_stats(v.returns, v.ppy)
+    ui.lesson("Bu sekme ne anlatıyor?",
+              "Günlük getirilerin karakteri: ne kadar oynak, uç günler ne sıklıkta, dünkü hareket bugünü "
+              "etkiliyor mu, seri zamanla değişiyor mu.",
+              f"{v.asset.name} için en kötü gün {fmt.pct(s['En düşük günlük (%)'], signed=True)}, en iyi gün "
+              f"{fmt.pct(s['En yüksek günlük (%)'], signed=True)}. Normal dağılım bu kadar uç günleri neredeyse "
+              "hiç beklemezdi.", icon="∑")
     ui.facts([("Yıllık oynaklık", fmt.pct(s["Yıllıklaştırılmış oynaklık (%)"], 1)),
               ("Günlük ortalama", fmt.pct(s["Ortalama günlük log getiri (%)"], 3, signed=True)),
               ("Günlük standart sapma", fmt.pct(s["Günlük std (%)"])),
               ("En düşük gün", fmt.pct(s["En düşük günlük (%)"], signed=True)),
               ("En yüksek gün", fmt.pct(s["En yüksek günlük (%)"], signed=True)),
-              ("Çarpıklık", fmt.num(s["Çarpıklık"])), ("Fazla basıklık", fmt.num(s["Basıklık (fazla)"])),
+              ("Çarpıklık", fmt.num(s["Çarpıklık"]), ex.skew(s["Çarpıklık"])),
+              ("Fazla basıklık", fmt.num(s["Basıklık (fazla)"]), ex.kurtosis(s["Basıklık (fazla)"])),
               ("Gözlem", fmt.num(s["Gözlem"], 0))])
     a, b = st.columns(2, gap="medium")
     with a:
@@ -310,12 +327,14 @@ def statistics(v: View) -> None:
     a, b = st.columns(2, gap="medium")
     with a:
         st.subheader("Getiri otokorelasyonu")
+        ui.explainers([("Otokorelasyon", ex.acf())])
         plot(charts.acf_chart(acf, "acf_getiri"), "acf_return")
     with b:
         st.subheader("Oynaklık kümelenmesi")
         plot(charts.acf_chart(acf, "acf_mutlak_getiri", 1), "acf_absolute")
 
     st.subheader("Durağanlık")
+    ui.explainers([("ADF ve KPSS", ex.stationarity())])
     level = analysis.stationarity_tests(np.log(v.price), "log fiyat")
     change = analysis.stationarity_tests(v.returns, "log getiri")
     rows = []
@@ -336,7 +355,14 @@ def statistics(v: View) -> None:
 
 # ---------------------------------------------------------------- TDA
 def topology(v: View, get_tda: Callable[[bool], pd.DataFrame | None], error: str | None) -> None:
+    from . import explain as ex
     p = v.tda_params
+    ui.lesson("Bu sekme ne anlatıyor?",
+              "Getirilerin kısa bir penceresini noktalara çevirip bu bulutun şeklini ölçer (kümeler ve döngüler). "
+              "Keşif amaçlıdır: araştırmada tahmine katkısı bulunamadı.",
+              f"{p.window} günlük pencere {p.dim} boyutlu {p.n_points} noktaya dönüşür; çalkantılı dönemde bulut "
+              "dağılır ve kalıcı döngüler belirir.", icon="◎")
+    ui.explainers([("TDA", ex.tda())])
     if error:
         st.error(error)
         return
@@ -372,6 +398,7 @@ def topology(v: View, get_tda: Callable[[bool], pd.DataFrame | None], error: str
                 plot(charts.point_cloud(cloud), "cloud")
             with b:
                 st.subheader("Kalıcılık diyagramı")
+                ui.explainers([("Diyagram", ex.persistence_diagram())])
                 plot(charts.persistence_diagram(dgms), "diagram")
             ui.table(["Topolojik özet", "Değer"],
                      [[fmt.tda(k), fmt.num(x, 0 if k.endswith(("sayi", "sonsuz")) else 4)]
@@ -506,6 +533,11 @@ def cross_section(v: View) -> None:
 
 def data(v: View, catalog: CatalogInfo) -> None:
     res, q, a = v.res, v.quality, v.asset
+    ui.lesson("Bu sekme ne anlatıyor?",
+              "Verinin nereden geldiğini, ne kadar temiz olduğunu ve ikinci bir kaynakla tutup tutmadığını "
+              "gösterir. Tahminler ancak verinin kendisi kadar güvenilirdir.",
+              "Bir hissede 15 gün fiyat donmuşsa (hacim yok) bu günler işaretlenir; işlem durdurma ya da veri "
+              "hatası olabilir.", icon="▣")
     st.subheader("Kalite notu")
     audit_section(v)
     cross_section(v)

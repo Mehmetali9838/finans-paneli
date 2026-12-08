@@ -11,6 +11,7 @@ import streamlit as st
 from .. import charts
 from ..risk import ALPHAS, HAR_HORIZON, RiskReport
 from . import components as ui
+from . import explain as ex
 from . import fmt
 from .glossary import render_terms
 
@@ -23,7 +24,8 @@ def _simple(log_pct: float) -> float:
 
 
 def _plot(fig, key: str) -> None:
-    st.plotly_chart(fig, width="stretch", theme=None, config=charts.CONFIG, key=key)
+    with st.container(key=f"reveal_{key}"):
+        st.plotly_chart(fig, width="stretch", theme=None, config=charts.CONFIG, key=key)
 
 
 def risk_tab(v, rep: RiskReport | None, error: str) -> None:
@@ -37,6 +39,14 @@ def risk_tab(v, rep: RiskReport | None, error: str) -> None:
         st.info(error or "Risk hesapları üretilemedi.")
         return
     cur = v.currency
+    name = v.asset.name
+    v1_, e1_ = _simple(rep.now.var[0.01]), _simple(rep.now.es[0.01])
+    ui.lesson("Bu sekme ne anlatıyor?",
+              "Fiyatın nereye gideceğini değil, ne kadar sert oynayabileceğini ve kötü bir günde ne kadar "
+              "kaybedilebileceğini ölçer. Dört soru sırayla cevaplanır: ne kadar oynak, kötü gün kaybı, bu "
+              "ölçü tuttu mu, piyasa şu an sakin mi.",
+              f"{name} için 100.000 {cur}'lik bir pozisyon 100 günden 1'inde günde "
+              f"{fmt.num(abs(v1_) / 100 * POSITION, 0)} {cur}'den fazla kaybedebilir.", icon="▼")
 
     # ----------------------------------------------------------------- oynaklık
     vol = rep.vol
@@ -47,7 +57,8 @@ def risk_tab(v, rep: RiskReport | None, error: str) -> None:
     ui.finding(f"Beklenen oynaklık yıllık {fmt.pct(vol.annual, 1)}: {level} "
                f"({fmt.pct(vol.long_run_annual, 1)}). Bu bir yön tahmini değildir; yalnızca hareketlerin "
                "büyüklüğü hakkındadır.")
-    ui.facts([("Beklenen (yıllık)", fmt.pct(vol.annual, 1)),
+    ui.facts([("Beklenen (yıllık)", fmt.pct(vol.annual, 1), ex.expected_vol(vol.annual, vol.long_run_annual,
+                                                                            vol.daily)),
               ("%80 aralık", f"{fmt.pct(vol.low, 1)} – {fmt.pct(vol.high, 1)}"),
               ("Son 20 gün (gerçekleşen)", fmt.pct(vol.current_annual, 1)),
               ("Uzun dönem", fmt.pct(vol.long_run_annual, 1)),
@@ -65,6 +76,7 @@ def risk_tab(v, rep: RiskReport | None, error: str) -> None:
     now = rep.now
     st.subheader("Yarın kötü bir günde ne kadar kaybedilebilir?")
     v1, e1 = _simple(now.var[0.01]), _simple(now.es[0.01])
+    ui.explainers([("VaR", ex.var(v1, e1, cur)), ("ES", ex.es(e1, cur))])
     ui.finding(f"100 işlem gününün yaklaşık 1'inde günlük kayıp {fmt.pct(abs(v1), 2)} eşiğini aşabilir. "
                f"Aştığı o günlerde ortalama kayıp {fmt.pct(abs(e1), 2)} civarındadır.")
     rows = []
@@ -76,7 +88,7 @@ def risk_tab(v, rep: RiskReport | None, error: str) -> None:
     ui.table(["Ne kadar nadir", "VaR (eşik)", "ES (eşik aşılınca ortalama)",
               f"{fmt.num(POSITION, 0)} {cur} pozisyonda (VaR / ES)"], rows)
     ui.facts([("Yarın beklenen oynaklık", fmt.pct(now.sigma_next, 2) + " (günlük)"),
-              ("Şok kalıcılığı", fmt.num(now.persistence, 3)),
+              ("Şok kalıcılığı", fmt.num(now.persistence, 3), ex.persistence(now.persistence, now.half_life)),
               ("Şokun yarılanma süresi", f"{fmt.num(now.half_life, 0)} gün" if np.isfinite(now.half_life)
                else "sınırsız")])
     ui.note("Yöntem: GJR-GARCH oynaklığı × geçmiş standart hataların dağılımı (filtrelenmiş tarihsel "
@@ -86,6 +98,7 @@ def risk_tab(v, rep: RiskReport | None, error: str) -> None:
     bt = rep.backtest
     if bt is not None:
         st.subheader("Bu VaR geçmişte tuttu mu?")
+        ui.explainers([("Aşım testi", ex.var_test())])
         ok = [r["kupiec_p"] >= 0.05 and r["cc_p"] >= 0.05 for r in bt.rows]
         ui.finding("Son ~3 yılda her iki seviyede de aşım sayısı beklenenle uyumlu ve aşımlar kümelenmemiş."
                    if all(ok) else
@@ -105,6 +118,7 @@ def risk_tab(v, rep: RiskReport | None, error: str) -> None:
     if rg is not None:
         st.subheader("Piyasa şu an sakin mi, gergin mi?")
         state = "gergin" if rg.now >= 0.5 else "sakin"
+        ui.explainers([("Gergin dönem olasılığı", ex.regime(rg.now))])
         ui.finding(f"Son gün için gergin dönemde olma olasılığı {fmt.pct(rg.now * 100, 0)}: model piyasayı "
                    f"şu an {state} dönemde görüyor. Bu bir düşüş tahmini değildir.")
         ann = np.sqrt(v.ppy)
@@ -122,7 +136,7 @@ def risk_tab(v, rep: RiskReport | None, error: str) -> None:
     st.subheader("Zirveden ne kadar uzakta?")
     ui.finding(f"Fiyat şu an en yüksek seviyesinin {fmt.pct(abs(dd.current), 1)} altında."
                if dd.current < -0.05 else "Fiyat şu an zirvesinde.")
-    ui.facts([("Şimdiki düşüş", fmt.pct(dd.current, 1, signed=True)),
+    ui.facts([("Şimdiki düşüş", fmt.pct(dd.current, 1, signed=True), ex.drawdown(dd.current, dd.worst)),
               ("Tarihteki en büyük düşüş", fmt.pct(dd.worst, 1, signed=True)),
               ("O düşüşün zirvesi → dibi", f"{fmt.day(dd.peak_date)} → {fmt.day(dd.worst_date)}"),
               ("Zirveye dönüş", fmt.day(dd.recovered) if dd.recovered is not None else "henüz dönmedi")])

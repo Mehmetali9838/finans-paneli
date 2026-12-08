@@ -233,3 +233,9 @@ def scenarios(items: Sequence[tuple[str, str, str, str, str]]) -> None:
                    f'<div class="fp-scn-t">{esc(title)}{info}</div><div class="fp-scn-v">{esc(value)}</div>'
                    f'<div class="fp-scn-s">{esc(sub)}</div></div>')
     st.html(f'<div class="fp-grid fp-scns">{"".join(out)}</div>')
+
+
+def explainers(items: Sequence[tuple[str, str]]) -> None:
+    """Başlığın altında küçük açıklama satırı: (terim, ``info_html`` çıktısı) çiftleri."""
+    cells = "".join(f'<span class="fp-xp-item">{esc(label)}{info}</span>' for label, info in items)
+    st.html(f'<div class="fp-xp fp-anim"><span class="fp-xp-lbl">Açıklamalar</span>{cells}</div>')
