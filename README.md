@@ -319,7 +319,10 @@ vadesi dolunca gerçekleşenle puanlar (`src/finans_paneli/journal.py`, Tahmin s
   `FINANS_JOURNAL_DIR` ile değiştirilebilir.
 * **Panel açılmadan güncelleme:** `uv run python scripts/journal_update.py [--assets ...] [--horizons 1 5 20]`.
   İzleme listesi için bugünkü tahmini yazar ve vadesi dolanları puanlar. Her iş günü kapanıştan sonra bir kez
-  çalıştırmak yeterlidir (ör. Windows Görev Zamanlayıcı).
+  çalıştırmak yeterlidir. Bu makinede Windows Görev Zamanlayıcı'da "FinansPaneli - Tahmin gunlugu" görevi
+  hafta içi 19:00'da `scripts/journal_update.cmd` başlatıcısını çalıştırır (kaçırılırsa bilgisayar açılınca);
+  çıktı `data/journal/calisma.log` dosyasına eklenir. Kaldırmak için:
+  `Unregister-ScheduledTask -TaskName "FinansPaneli - Tahmin gunlugu"`.
 
 ## Risk sekmesi ve Sözlük
 
