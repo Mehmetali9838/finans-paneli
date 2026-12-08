@@ -40,7 +40,9 @@ header[data-testid="stHeader"], [data-testid="stDecoration"] { display: none; }
   font-weight: 600;
   line-height: 36px;
   white-space: nowrap;
+  text-decoration: none;
 }
+a.fp-brand:hover, a.fp-brand:focus-visible { color: var(--fp-ink); text-decoration: underline; }
 [data-testid="stPopoverBody"] {
   width: min(780px, calc(100vw - 32px));
   max-width: calc(100vw - 32px);
@@ -230,6 +232,20 @@ table.fp-table small { display: block; color: var(--fp-ink-3); font-size: 11px; 
 .st-key-markets button { color: #78a9ff; }
 
 /* --- Dar ekran: tablo satırları etiket/değer olarak alt alta --- */
+@media (max-width: 640px) {
+  /* Üst çubuk ve varlık başlığı: Streamlit sütunları alt alta dizer; kısa denetimler yan yana kalsın */
+  .st-key-topbar [data-testid="stHorizontalBlock"],
+  .st-key-quotebar [data-testid="stHorizontalBlock"] { flex-flow: row wrap; gap: 8px; }
+  .st-key-topbar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"],
+  .st-key-quotebar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    flex: 1 1 calc(50% - 4px) !important; min-width: calc(50% - 4px) !important; width: auto !important;
+  }
+  .st-key-topbar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(-n+2),
+  .st-key-quotebar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child { flex-basis: 100% !important; }
+  .st-key-topbar [data-testid="stForm"] [data-testid="stHorizontalBlock"] { flex-wrap: nowrap; }
+  .st-key-topbar [data-testid="stForm"] [data-testid="stColumn"] { flex: 1 1 auto !important; min-width: 0 !important; }
+  .st-key-topbar [data-testid="stForm"] [data-testid="stColumn"]:last-child { flex: 0 0 76px !important; }
+}
 @media (max-width: 700px) {
   [data-testid="stMainBlockContainer"] { padding-left: 16px; padding-right: 16px; }
   .fp-price { text-align: left; }

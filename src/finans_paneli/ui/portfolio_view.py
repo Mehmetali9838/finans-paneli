@@ -35,19 +35,26 @@ def stable_colors(symbols: list[str]) -> dict[str, str]:
 def inputs(options: dict[str, str], default: list[str]) -> dict | None:
     """Seçim. Hesaplama yalnız düğmeyle yapılır (varlıklar indirilebilir); son hesaplanan istek döner.
     Ekrandaki seçim son hesaplanandan farklıysa bu söylenir."""
-    chosen = st.multiselect("Varlıklar (2–8)", list(options), default=default, format_func=options.get,
-                            max_selections=pf.MAX_ASSETS, key="pf_assets")
+    # Sekme tembel çizildiği için durum ui.kept/ui.keep ile korunur (başka sekmeye geçince kaybolmaz)
+    chosen = st.multiselect("Varlıklar (2–8)", list(options), format_func=options.get, max_selections=pf.MAX_ASSETS,
+                            key="pf_assets",
+                            **ui.kept("pf_assets", lambda x: all(s in options for s in x), default=default))
     c1, c2 = st.columns(2)
     base = c1.radio("Temel para birimi", pf.BASES, horizontal=True, key="pf_base",
-                    format_func=lambda b: {"TRY": "TL", "USD": "USD"}[b])
-    period = c2.selectbox("Karşılaştırma dönemi", list(pf.PERIODS), index=1, key="pf_period")
+                    format_func=lambda b: {"TRY": "TL", "USD": "USD"}[b], **ui.kept("pf_base", index=0))
+    period = c2.selectbox("Karşılaştırma dönemi", list(pf.PERIODS), key="pf_period",
+                          **ui.kept("pf_period", lambda x: x in pf.PERIODS, index=1))
+    for k in ("pf_assets", "pf_base", "pf_period"):
+        ui.keep(k)
     weights = {}
     if chosen:
         st.caption("Ağırlıklar (%): toplamı 100 olmak zorunda değil, oranlanır")
         cols = st.columns(4)
         for i, s in enumerate(chosen):
             weights[s] = cols[i % 4].number_input(options[s].split(" (")[0], min_value=0.0, max_value=100.0,
-                                                  value=round(100 / len(chosen), 1), step=5.0, key=f"pf_w_{s}")
+                                                  step=5.0, key=f"pf_w_{s}",
+                                                  **ui.kept(f"pf_w_{s}", value=round(100 / len(chosen), 1)))
+            ui.keep(f"pf_w_{s}")
     current = {"symbols": chosen, "base": base, "period": period, "weights": weights}
     if st.button("Karşılaştır ve portföy riskini hesapla", type="primary", key="pf_go"):
         if len(chosen) < 2:
@@ -147,6 +154,8 @@ def results(r: pf.Result) -> None:
             facts.append((f"%{x['alpha'] * 100:g} VaR geriye dönük test",
                           f"{'geçti' if ok else 'geçemedi'}: {x['hits']} aşım, beklenen {fmt.num(x['expected'], 1)}"))
     ui.facts(facts)
+    st.caption(f"Portföyün zirveden düşüşü: tüm ortak geçmiş ({fmt.day(rep.dd.series.index[0])} sonrası). "
+               "Risk modelleri de bu geçmişle kurulur; yukarıdaki karşılaştırma yalnız seçilen dönemi kapsar.")
     _plot(charts.drawdown_chart(rep.dd.series), "pf_drawdown")
     ui.note("Risk sekmesindeki modeller portföy değer serisine uygulanır (HAR oynaklık, GJR-GARCH + filtrelenmiş "
             "tarihsel simülasyon VaR/ES, son ~3 yılda geriye dönük test). Ağırlıklar her gün sabit tutulur; "

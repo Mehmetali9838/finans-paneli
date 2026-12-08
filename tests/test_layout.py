@@ -15,7 +15,7 @@ from finans_paneli.errors import PriceNetworkError
 from finans_paneli.providers import yahoo
 from finans_paneli.providers.base import FetchResult, standardize
 from finans_paneli.ui import fmt
-from ui_helpers import page_html, search
+from ui_helpers import TABS, open_tab, page_html, search
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = str(ROOT / "app.py")
@@ -51,7 +51,12 @@ def test_no_horizontally_scrolling_or_dragged_components(full_page):
     assert len(at.table) == 0
     assert len(at.slider) == 0 and len(at.select_slider) == 0
     assert len(at.sidebar.children) == 0
-    plots = at.get("plotly_chart")
+    plots = []
+    for tab in TABS:                                 # tembel sekmeler: her sekme ayrı açılır
+        open_tab(at, tab)
+        assert not at.exception, tab
+        assert len(at.dataframe) == 0 and len(at.table) == 0, tab
+        plots += list(at.get("plotly_chart"))
     assert len(plots) >= 10
     for element in plots:
         layout = json.loads(element.proto.spec)["layout"]
@@ -64,7 +69,9 @@ def test_no_horizontally_scrolling_or_dragged_components(full_page):
 
 
 def test_every_table_cell_has_a_label_for_narrow_screens(full_page):
-    cells = re.findall(r"<td[^>]*>", page_html(full_page))
+    cells = []
+    for tab in TABS:                                 # tembel sekmeler: tüm sekmelerin tabloları
+        cells += re.findall(r"<td[^>]*>", page_html(open_tab(full_page, tab)))
     assert len(cells) > 40 and all('data-label="' in c for c in cells)
 
 

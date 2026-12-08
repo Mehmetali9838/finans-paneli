@@ -111,9 +111,9 @@
     "semantic_hash": ""
   },
   "app.py": {
-    "mtime": 1796727563.0992396,
-    "seen": 1796728058.1468782,
-    "ast_hash": "7da5e024c960980dfa0a95c6d1694101",
+    "mtime": 1796728946.0781417,
+    "seen": 1796729161.8227203,
+    "ast_hash": "74cd602a0f27c627b2729829f25e3d96",
     "semantic_hash": ""
   },
   "src/finans_paneli/charts.py": {
@@ -123,9 +123,9 @@
     "semantic_hash": ""
   },
   "tests/test_app.py": {
-    "mtime": 1796728029.408563,
-    "seen": 1796728058.1468782,
-    "ast_hash": "1baebd7fa7bc4bd1fc6d1775781096b2",
+    "mtime": 1796729142.962518,
+    "seen": 1796729161.8227203,
+    "ast_hash": "d324160d15962b91501b4f7267603dfe",
     "semantic_hash": ""
   },
   "tests/test_catalog.py": {
@@ -165,9 +165,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796727822.667447,
-    "seen": 1796728058.1468782,
-    "ast_hash": "03c6ebfbd5442773cc68ba0f893fdbe5",
+    "mtime": 1796728983.9017313,
+    "seen": 1796729161.8227203,
+    "ast_hash": "4ffd1fad3d8daa32b286802864b0462e",
     "semantic_hash": ""
   },
   "scripts/check_network.py": {
@@ -279,9 +279,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/components.py": {
-    "mtime": 1795353877.7995665,
-    "seen": 1795354482.3508217,
-    "ast_hash": "2f3568cfab92ece3f61e40ce73806c88",
+    "mtime": 1796728670.7268853,
+    "seen": 1796729161.8227203,
+    "ast_hash": "373c46fc5e1908ada005a66c3fc25917",
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/fmt.py": {
@@ -291,21 +291,21 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/views.py": {
-    "mtime": 1796724643.7083888,
-    "seen": 1796724900.5873756,
-    "ast_hash": "e06375ac50914dbfd4e4ef4138bd2b95",
+    "mtime": 1796728965.566508,
+    "seen": 1796729161.8227203,
+    "ast_hash": "d3cf39ea3285fafeaf39ee8ac50c5abd",
     "semantic_hash": ""
   },
   "tests/test_layout.py": {
-    "mtime": 1796726423.0912168,
-    "seen": 1796726615.9084601,
-    "ast_hash": "eb13aaec8e7bd675e1e6497243a38958",
+    "mtime": 1796728465.511311,
+    "seen": 1796729161.8227203,
+    "ast_hash": "7942c634fec4f636a9755f595e596c3d",
     "semantic_hash": ""
   },
   "tests/ui_helpers.py": {
-    "mtime": 1795343518.0179288,
-    "seen": 1795344657.5957236,
-    "ast_hash": "f6cb6b4a752a3c7ccb5abaa8811e0363",
+    "mtime": 1796728439.2998962,
+    "seen": 1796729161.8227203,
+    "ast_hash": "fc47735df3197677032de302c358195e",
     "semantic_hash": ""
   },
   "config/protokol_olasiliksal_v1.json": {
@@ -405,9 +405,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/risk.py": {
-    "mtime": 1796717271.1751344,
-    "seen": 1796717765.5482707,
-    "ast_hash": "75af9e4e3b7bb01bda45a51dec4ff2f6",
+    "mtime": 1796728215.080348,
+    "seen": 1796729161.8227203,
+    "ast_hash": "934bd9270e2e2dacfa161a13082ab4a2",
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/glossary.py": {
@@ -417,9 +417,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/risk_view.py": {
-    "mtime": 1796720678.36709,
-    "seen": 1796721336.1956232,
-    "ast_hash": "9c56bfa4dc1c23b38800a325d450c9b8",
+    "mtime": 1796728965.5327997,
+    "seen": 1796729161.8227203,
+    "ast_hash": "12b6e8015c7488e427a1a8f10f1f620c",
     "semantic_hash": ""
   },
   "tests/test_risk.py": {
@@ -441,9 +441,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/crosscheck.py": {
-    "mtime": 1796724584.9299576,
-    "seen": 1796724900.5873756,
-    "ast_hash": "537d852ccd24bdcdca9e48b0563d0405",
+    "mtime": 1796728227.8217847,
+    "seen": 1796729161.8227203,
+    "ast_hash": "744e228bb143fe92ce072af63c4d3a3d",
     "semantic_hash": ""
   },
   "tests/conftest.py": {
@@ -495,9 +495,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/portfolio_view.py": {
-    "mtime": 1796727806.1147664,
-    "seen": 1796728058.1468782,
-    "ast_hash": "c5bb2b1381811286d614c520d6060c1f",
+    "mtime": 1796728970.738768,
+    "seen": 1796729161.8227203,
+    "ast_hash": "57e08384ef3e8ff84e0072e8e80a7695",
     "semantic_hash": ""
   },
   "tests/test_portfolio.py": {

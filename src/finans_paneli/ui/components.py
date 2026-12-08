@@ -26,7 +26,7 @@ def esc(x) -> str:
 
 
 def brand() -> None:
-    st.html('<div class="fp-brand">Finans Paneli</div>')
+    st.html('<a class="fp-brand" href="./" target="_self" title="Ana sayfa (Piyasalar)">Finans Paneli</a>')
 
 
 def _cell(value) -> str:
@@ -113,3 +113,21 @@ def technical(detail: str, label: str = "Teknik ayrıntı") -> None:
     if detail:
         with st.expander(label):
             st.code(detail[:2000], language=None, wrap_lines=True)
+
+
+# ----------------------------------------------------------------- tembel sekmelerde bileşen durumu
+def kept(key: str, valid=None, **defaults) -> dict:
+    """Tembel sekmede (yalnız açık sekme çizilir) bileşen durumunu korur. Streamlit, bir çalıştırmada
+    çizilmeyen bileşenin değerini siler; değer gölge anahtarda (``_keep_<key>``) saklanır ve bileşen yeniden
+    çizilmeden önce geri yüklenir. Dönüş: bileşene verilecek varsayılanlar (değer zaten varsa boş; böylece
+    "hem varsayılan hem oturum değeri" uyarısı çıkmaz). ``valid``: geri yüklenecek değer için denetim."""
+    ss = st.session_state
+    shadow = f"_keep_{key}"
+    if key not in ss and shadow in ss and (valid is None or valid(ss[shadow])):
+        ss[key] = ss[shadow]
+    return {} if key in ss else defaults
+
+
+def keep(key: str) -> None:
+    if key in st.session_state:
+        st.session_state[f"_keep_{key}"] = st.session_state[key]

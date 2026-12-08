@@ -12,7 +12,7 @@ from streamlit.testing.v1 import AppTest
 from finans_paneli.errors import SearchUnavailableError
 from finans_paneli.providers import yahoo as yh
 from finans_paneli.providers.base import FetchResult, standardize
-from ui_helpers import field, page_html, search
+from ui_helpers import field, open_tab, page_html, search
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
 
@@ -91,10 +91,13 @@ def test_tda_and_model_only_on_buttons_and_not_repeated(fake_yahoo):
     at = AppTest.from_file(APP, default_timeout=600)
     at.run()
     search(at, "froto")
+    assert fake_yahoo["tda"] == 0              # TDA sekmesi kapalıyken hesaplanmaz
+    open_tab(at, "TDA")
     next(b for b in at.button if "TDA hesapla" in b.label).click().run()
     assert not at.exception and fake_yahoo["tda"] == 1
     at.run()                                   # sıradan yeniden çalıştırma
     assert fake_yahoo["tda"] == 1
+    open_tab(at, "Tahmin")
     next(b for b in at.button if "Modelleri değerlendir" in b.label).click().run()
     assert not at.exception, at.exception
     assert fake_yahoo["tda"] == 1              # model aynı TDA sonucunu yeniden kullanır
@@ -125,6 +128,7 @@ def test_portfolio_tab_fetches_only_on_button(fake_yahoo):
     at.run()
     search(at, "froto")
     assert fake_yahoo["fetch"] == 1
+    open_tab(at, "Portföy")
     assert at.multiselect(key="pf_assets").value[0] == "FROTO.IS"
     assert fake_yahoo["fetch"] == 1                       # sekme açılınca başka varlık indirilmez
     at.multiselect(key="pf_assets").set_value(["FROTO.IS", "XU100.IS"]).run()
@@ -138,3 +142,25 @@ def test_portfolio_tab_fetches_only_on_button(fake_yahoo):
     assert fake_yahoo["fetch"] == 2                       # yalnız yeni varlık (FROTO önbellekte)
     at.number_input(key="pf_w_FROTO.IS").set_value(50).run()
     assert "Seçim son hesaplamadan farklı" in page_html(at)
+    open_tab(at, "Fiyat")                                  # başka sekmeye geçip dönünce seçim korunur
+    open_tab(at, "Portföy")
+    assert at.multiselect(key="pf_assets").value == ["FROTO.IS", "XU100.IS"]
+    assert at.number_input(key="pf_w_FROTO.IS").value == 50
+    assert not at.exception
+
+
+def test_link_opens_asset_and_tab(fake_yahoo):
+    at = AppTest.from_file(APP, default_timeout=300)
+    at.query_params["varlik"] = "FROTO.IS"
+    at.query_params["tabs"] = "Risk"
+    at.run()
+    assert not at.exception, at.exception
+    assert "<b>FROTO.IS</b>" in page_html(at) and fake_yahoo["fetch"] == 1
+    assert any("kötü bir günde" in s.value for s in at.subheader)     # Risk sekmesi açık
+
+
+def test_link_with_unknown_symbol_shows_home(fake_yahoo):
+    at = AppTest.from_file(APP, default_timeout=120)
+    at.query_params["varlik"] = "YOKBOYLE"
+    at.run()
+    assert not at.exception and fake_yahoo["fetch"] == 0

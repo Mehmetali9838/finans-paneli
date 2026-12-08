@@ -94,6 +94,19 @@ kaynaklar sessizce birleştirilmez; eklenirse kaynak değişimi panelde ayrıca 
 * Emoji, degrade, gölge ve dekoratif kart yok. Sayılar sağa yaslı, `1.234,50` ve `20.11.2026` biçiminde.
 * Yazı tipi sistemden gelir (Segoe UI); dış yazı tipi sunucusuna istek gönderilmez.
 * Dışarıdan gelen metin HTML içine yalnızca escape edilerek yazılır.
+* Dar ekranda (≤640 piksel) üst çubukta arama ve Ara yan yana, ufuk ve Ayarlar yan yana; Yenile ve Değiştir
+  yan yana.
+
+### Hız ve gezinme
+
+* **Tembel sekmeler:** yalnız açık sekme hesaplanır ve çizilir (`st.tabs(..., on_change="rerun")`). Risk
+  modelleri (~2 sn) yalnız Risk sekmesi açılınca çalışır; sonuçlar oturumda saklanır, sekmeye dönüş ~0,2 sn.
+  Sekmede çizilmeyen bileşenin değeri Streamlit tarafından silinir; seçimler (dönem, TDA tarihi, portföy
+  seçimi ve ağırlıkları) `ui.kept`/`ui.keep` ile gölge anahtarda korunur.
+* **Bağlantı:** adres çubuğu açık varlığı ve sekmeyi taşır, örneğin `?varlik=THYAO.IS&tabs=Risk`. Yer imine
+  eklenebilir; yalnız katalogdaki semboller açılır. Sol üstteki "Finans Paneli" ana sayfaya (Piyasalar) döner.
+* Ölçüm (XU100, ılık önbellek): varlık açılışı 4,0 → 0,7 sn. Ağır `arch` kütüphanesi yalnız risk hesabında
+  yüklenir; çapraz kontroldeki olay taraması tek `searchsorted` geçişine indirildi (sonuçlar aynı).
 
 Tema (`.streamlit/config.toml`) veya `src/` değişince sunucu yeniden başlatılmalıdır; F5 yetmez.
 

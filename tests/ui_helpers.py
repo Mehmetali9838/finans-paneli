@@ -16,3 +16,13 @@ def field(at, name: str) -> str | None:
 def search(at, text: str) -> None:
     at.text_input(key="query").set_value(text)
     next(b for b in at.button if b.label == "Ara").click().run()
+
+
+TABS = ["Tahmin", "Risk", "Portföy", "Fiyat", "İstatistik", "TDA", "Veri ve kalite", "Sözlük"]
+
+
+def open_tab(at, label: str):
+    """Tembel sekmeler: yalnız açık sekme çizilir. AppTest'te sekme, durum anahtarıyla seçilir."""
+    assert label in TABS, label
+    at.session_state["tabs"] = label
+    return at.run()

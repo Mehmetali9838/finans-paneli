@@ -65,7 +65,7 @@ def risk_tab(v, rep: RiskReport | None, error: str) -> None:
     now = rep.now
     st.subheader("Yarın kötü bir günde ne kadar kaybedilebilir?")
     v1, e1 = _simple(now.var[0.01]), _simple(now.es[0.01])
-    ui.finding(f"100 işlem gününün yaklaşık 1'inde günlük kayıp {fmt.pct(abs(v1), 2)}'yi aşabilir. "
+    ui.finding(f"100 işlem gününün yaklaşık 1'inde günlük kayıp {fmt.pct(abs(v1), 2)} eşiğini aşabilir. "
                f"Aştığı o günlerde ortalama kayıp {fmt.pct(abs(e1), 2)} civarındadır.")
     rows = []
     for a in ALPHAS:

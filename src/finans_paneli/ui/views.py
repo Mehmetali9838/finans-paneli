@@ -269,8 +269,9 @@ def _data_info(v: View) -> dict:
 
 # ---------------------------------------------------------------- Fiyat
 def price(v: View) -> None:
-    period = st.segmented_control("Dönem", list(PERIODS), default="1 yıl", required=True, key="period",
-                                  label_visibility="collapsed")
+    period = st.segmented_control("Dönem", list(PERIODS), required=True, key="period", label_visibility="collapsed",
+                                  **ui.kept("period", lambda x: x in PERIODS, default="1 yıl"))
+    ui.keep("period")
     days = PERIODS[period]
     start = v.df.index[0] if days is None else max(v.df.index[0], v.last_obs - pd.Timedelta(days=days))
     shown = v.df.loc[v.df.index >= start]
@@ -355,7 +356,9 @@ def topology(v: View, get_tda: Callable[[bool], pd.DataFrame | None], error: str
         else:
             left, right = st.columns([1, 2], vertical_alignment="bottom")
             with left:
+                ui.kept("tda_date", lambda x: x in dates)
                 end = st.selectbox("Pencerenin bitiş tarihi", dates, format_func=fmt.day, key="tda_date")
+                ui.keep("tda_date")
             with right:
                 ui.note(f"Hesaplanan pencere: {fmt.num(len(dates), 0)} "
                         f"({fmt.day(dates[-1])} – {fmt.day(dates[0])})")
@@ -465,12 +468,12 @@ def cross_section(v: View) -> None:
     old = cc.reliable_from and cc.first_common is not None and cc.reliable_from > cc.first_common.year
     if old and v.res.provider == "isyatirim":
         ui.finding(f"Yedek kaynak Yahoo, {cc.first_common.year}–{cc.reliable_from - 1} arasında bu seriden sık sık "
-                   f"ayrışıyor; {cc.reliable_from}'den beri uyumlu. Bu farklar Yahoo kaynaklı (ör. THYAO'da 3.1.2005 "
+                   f"ayrışıyor; {cc.reliable_from} yılından beri uyumlu. Bu farklar Yahoo kaynaklı (ör. THYAO'da 3.1.2005 "
                    "ölçek kırılması, GARAN 2008 ve FROTO 2005'te düzeltilmemiş bedelsiz, günlerce değişmeyen gün içi "
                    "uç fiyatlar). Bu nedenle BIST paylarında ana kaynak İş Yatırım.")
     elif old:
         ui.finding(f"{cc.first_common.year}–{cc.reliable_from - 1} arasında bu seri ikinci kaynaktan sık sık "
-                   f"ayrışıyor; {cc.reliable_from}'den beri uyumlu. Uzun geçmişe dayanan sonuçlarda (oynaklık, en "
+                   f"ayrışıyor; {cc.reliable_from} yılından beri uyumlu. Uzun geçmişe dayanan sonuçlarda (oynaklık, en "
                    "kötü günler, en büyük düşüş) eski dönemin verisi daha az güvenilirdir.")
     if cc.by_year:
         with st.expander("Yıllara göre ayrışma"):

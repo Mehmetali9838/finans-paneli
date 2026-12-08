@@ -18,7 +18,6 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
-from arch import arch_model
 from scipy.special import xlogy
 from scipy.stats import chi2
 
@@ -126,6 +125,7 @@ class GarchFit:
 def garch_fit(r: np.ndarray) -> GarchFit:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
+        from arch import arch_model                 # ağır (statsmodels/matplotlib): yalnız gerektiğinde
         res = arch_model(r, mean="Constant", vol="GARCH", p=1, o=1, q=1, dist="t").fit(disp="off")
         fc = res.forecast(horizon=1, reindex=False)
     sigma = np.asarray(res.conditional_volatility)
@@ -209,6 +209,7 @@ def var_backtest(r: pd.Series, days: int = BACKTEST_DAYS) -> VarBacktest:
         g = garch_fit(x[:s])
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
+            from arch import arch_model
             fixed = arch_model(x[:e], mean="Constant", vol="GARCH", p=1, o=1, q=1, dist="t").fix(g.params)
         sig = np.asarray(fixed.conditional_volatility)[s:e]   # σ_i, r_{i−1}'e kadar bilinir
         for a in ALPHAS:

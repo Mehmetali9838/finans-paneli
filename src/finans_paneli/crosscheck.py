@@ -230,6 +230,15 @@ def compare(primary: pd.Series, second: pd.Series, kind: str,
     ev = events if events is not None else pd.DataFrame(index=common)
     div = ev["dividends"].fillna(0) if "dividends" in ev else pd.Series(dtype=float)
     spl = ev["splits"].fillna(0) if "splits" in ev else pd.Series(dtype=float)
+    def in_gap(z: pd.Series) -> pd.Series:
+        """Her ortak gün t için (önceki ortak gün, t] aralığında olay var mı (searchsorted, tek geçiş)."""
+        if not len(z):
+            return pd.Series(False, index=common)
+        days = np.sort(z.index[z.to_numpy() != 0].to_numpy())
+        c = np.searchsorted(days, common.to_numpy(), side="right")
+        return pd.Series(np.r_[c[0] > 0, np.diff(c) > 0], index=common)
+
+    split_hit, div_hit = in_gap(spl), in_gap(div)
     rows = []
     big = np.abs(d.to_numpy()) > tau
     dv = d.to_numpy()
@@ -240,13 +249,12 @@ def compare(primary: pd.Series, second: pd.Series, kind: str,
             continue
         t = d.index[k]
         prev = common[common.get_loc(t) - 1]
-        window = lambda z: z[(z.index > prev) & (z.index <= t)]                       # noqa: E731
         # bir gün ayrışıp ertesi gün geri dönen çift tek olaydır: o gün bir kaynağın fiyatı farklı
         pair = k + 1 < len(d) and big[k + 1] and np.sign(dv[k + 1]) == -np.sign(dv[k]) \
             and abs(dv[k] + dv[k + 1]) < tau
-        if len(spl) and (window(spl) != 0).any():
+        if split_hit[t]:
             cls = CLASS_SPLIT
-        elif basis == "close" and len(div) and (window(div) != 0).any():
+        elif basis == "close" and div_hit[t]:
             cls = CLASS_DIV
         elif pair:
             cls = CLASS_TIMING if kind == KIND_FX else CLASS_ONEDAY

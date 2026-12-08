@@ -109,6 +109,7 @@ def do_fetch(asset: Asset, *, refresh=False, force=False, cache_only=False) -> N
 def select_asset(asset: Asset) -> None:
     ss.asset = asset
     ss.show_results = False
+    st.query_params["varlik"] = asset.symbol      # sayfa yer imine eklenebilir / bağlantıyla paylaşılabilir
     ss.pop("fetch", None)
     do_fetch(asset)
 
@@ -299,6 +300,14 @@ if demo_mode:
     res = ss.demo_fetch
     issues: list[str] = []
 else:
+    # Bağlantıyla açılış: ?varlik=THYAO.IS (yalnız katalogdaki semboller; açık sekme &tabs=Risk ile)
+    wanted = st.query_params.get("varlik")
+    if wanted and ss.get("asset") is None and ss.get("search_resp") is None:
+        linked = next((a for a in catalog.assets if a.symbol == wanted), None)
+        if linked is not None:
+            select_asset(linked)
+        else:
+            del st.query_params["varlik"]
     asset = ss.get("asset")
     results_open = ss.get("search_resp") is not None and ss.get("show_results", False)
     if results_open:
@@ -400,7 +409,7 @@ view = views.View(
     cross=cross, cross_error=cross_error)
 
 # ----------------------------------------------------------------- varlık başlığı
-h_quote, h_refresh, h_back = st.columns([7.6, 1.2, 1.2], vertical_alignment="center")
+h_quote, h_refresh, h_back = st.container(key="quotebar").columns([7.6, 1.2, 1.2], vertical_alignment="center")
 with h_quote:
     kind = asset.instrument_type
     if kind == "bilinmiyor":
@@ -578,64 +587,75 @@ def run_models() -> None:
 
 # ----------------------------------------------------------------- sekmeler
 tab_forecast, tab_risk, tab_pf, tab_price, tab_stats, tab_tda, tab_data, tab_terms = st.tabs(
-    ["Tahmin", "Risk", "Portföy", "Fiyat", "İstatistik", "TDA", "Veri ve kalite", "Sözlük"], key="tabs")
+    ["Tahmin", "Risk", "Portföy", "Fiyat", "İstatistik", "TDA", "Veri ve kalite", "Sözlük"], key="tabs",
+    on_change="rerun", bind="query-params")
+# Tembel sekmeler: yalnız açık sekmenin içeriği hesaplanır ve çizilir (ör. risk modelleri ~1,5 sn, yalnız
+# Risk sekmesi açılınca). Sekme değişimi kısa bir yeniden çalıştırmadır; ağır sonuçlar oturumda saklıdır.
 
-with tab_forecast:
-    fc, bt, why = get_forecast()
-    if end < today - timedelta(days=5):
-        st.info(f"Bitiş tarihi bugünden önce; tahmin {fmt.day(view.last_obs)} itibarıyladır.")
-    forecast_view.forecast(view, fc, why)
-    if fc is not None:
-        forecast_view.history(view, bt)
-        forecast_view.journal_section(view, fc, *journal_step(fc))
-        st.download_button("Tahmin kaydı (JSON)", mime="application/json", key="forecast_record",
-                           data=json.dumps(forecast_view.record(view, fc, bt), ensure_ascii=False,
-                                           indent=1).encode("utf-8"),
-                           file_name=f"tahmin_{res.symbol}_h{horizon}.json")
+if tab_forecast.open:
+    with tab_forecast:
+        fc, bt, why = get_forecast()
+        if end < today - timedelta(days=5):
+            st.info(f"Bitiş tarihi bugünden önce; tahmin {fmt.day(view.last_obs)} itibarıyladır.")
+        forecast_view.forecast(view, fc, why)
+        if fc is not None:
+            forecast_view.history(view, bt)
+            forecast_view.journal_section(view, fc, *journal_step(fc))
+            st.download_button("Tahmin kaydı (JSON)", mime="application/json", key="forecast_record",
+                               data=json.dumps(forecast_view.record(view, fc, bt), ensure_ascii=False,
+                                               indent=1).encode("utf-8"),
+                               file_name=f"tahmin_{res.symbol}_h{horizon}.json")
 
-    st.subheader("TDA'nın ölçülen katkısı")
-    ui.finding("TDA bu modele alınmadı: 2012–2022 geliştirme verisinde dağılım tahminine tutarlı katkısı "
-               "görülmedi (1 günde %1,34 → %1,12, 5 günde %0,94 → %0,86, 20 günde %0,20 → %0,32 kazanç).")
-    result = ss.get("eval_results", {}).get(run_key)
-    if tda_error:
-        st.error("TDA ayarları geçersiz; karşılaştırma için önce Ayarlar'dan düzeltin.")
-    elif result is None:
-        ui.note("Referans, AR(p), makine öğrenmesi ve makine öğrenmesi + TDA modellerini bu varlıkta aynı "
-                "tarihlerde karşılaştırabilirsiniz. Genellikle 30–60 saniye sürer.")
-        if st.button("Modelleri değerlendir ve TDA katkısını ölç", key="run_models"):
-            run_models()
-            st.rerun()
-        error = ss.get("eval_error", {}).get(run_key)
-        if error:
-            st.error(f"Karşılaştırma üretilmedi: {error}")
-    else:
-        views.tda_effect(result)
-        views.classic_forecast(view, result)
-        views.classic_results(view, result)
-    views.limitations(view, result)
-with tab_risk:
-    with st.spinner("Risk hesaplanıyor"):
-        risk_report, risk_error = get_risk()
-    risk_view.risk_tab(view, risk_report, risk_error)
-with tab_pf:
-    pf_opts, pf_assets, pf_default = portfolio_options()
-    ui.note("Birden çok varlığı aynı para biriminde karşılaştırır ve seçtiğiniz ağırlıklarla portföyün riskini "
-            "ölçer. Yalnız TL ve USD cinsinden varlıklar; tüm varlıkların işlem gördüğü günler kullanılır.")
-    pf_req = portfolio_view.inputs(pf_opts, pf_default)
-    if pf_req:
-        with st.spinner("Portföy hesaplanıyor"):
-            pf_result, pf_error = get_portfolio(pf_req, pf_assets)
-        if pf_result is None:
-            st.warning(pf_error)
+        st.subheader("TDA'nın ölçülen katkısı")
+        ui.finding("TDA bu modele alınmadı: 2012–2022 geliştirme verisinde dağılım tahminine tutarlı katkısı "
+                   "görülmedi (1 günde %1,34 → %1,12, 5 günde %0,94 → %0,86, 20 günde %0,20 → %0,32 kazanç).")
+        result = ss.get("eval_results", {}).get(run_key)
+        if tda_error:
+            st.error("TDA ayarları geçersiz; karşılaştırma için önce Ayarlar'dan düzeltin.")
+        elif result is None:
+            ui.note("Referans, AR(p), makine öğrenmesi ve makine öğrenmesi + TDA modellerini bu varlıkta aynı "
+                    "tarihlerde karşılaştırabilirsiniz. Genellikle 30–60 saniye sürer.")
+            if st.button("Modelleri değerlendir ve TDA katkısını ölç", key="run_models"):
+                run_models()
+                st.rerun()
+            error = ss.get("eval_error", {}).get(run_key)
+            if error:
+                st.error(f"Karşılaştırma üretilmedi: {error}")
         else:
-            portfolio_view.results(pf_result)
-with tab_terms:
-    glossary.glossary_tab()
-with tab_price:
-    views.price(view)
-with tab_stats:
-    views.statistics(view)
-with tab_tda:
-    views.topology(view, get_tda, tda_error)
-with tab_data:
-    views.data(view, catalog)
+            views.tda_effect(result)
+            views.classic_forecast(view, result)
+            views.classic_results(view, result)
+        views.limitations(view, result)
+if tab_risk.open:
+    with tab_risk:
+        with st.spinner("Risk hesaplanıyor"):
+            risk_report, risk_error = get_risk()
+        risk_view.risk_tab(view, risk_report, risk_error)
+if tab_pf.open:
+    with tab_pf:
+        pf_opts, pf_assets, pf_default = portfolio_options()
+        ui.note("Birden çok varlığı aynı para biriminde karşılaştırır ve seçtiğiniz ağırlıklarla portföyün riskini "
+                "ölçer. Yalnız TL ve USD cinsinden varlıklar; tüm varlıkların işlem gördüğü günler kullanılır.")
+        pf_req = portfolio_view.inputs(pf_opts, pf_default)
+        if pf_req:
+            with st.spinner("Portföy hesaplanıyor"):
+                pf_result, pf_error = get_portfolio(pf_req, pf_assets)
+            if pf_result is None:
+                st.warning(pf_error)
+            else:
+                portfolio_view.results(pf_result)
+if tab_terms.open:
+    with tab_terms:
+        glossary.glossary_tab()
+if tab_price.open:
+    with tab_price:
+        views.price(view)
+if tab_stats.open:
+    with tab_stats:
+        views.statistics(view)
+if tab_tda.open:
+    with tab_tda:
+        views.topology(view, get_tda, tda_error)
+if tab_data.open:
+    with tab_data:
+        views.data(view, catalog)
