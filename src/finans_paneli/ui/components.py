@@ -131,3 +131,93 @@ def kept(key: str, valid=None, **defaults) -> dict:
 def keep(key: str) -> None:
     if key in st.session_state:
         st.session_state[f"_keep_{key}"] = st.session_state[key]
+
+
+# ----------------------------------------------------------------- tasarım sistemi v2
+def tutor_on() -> bool:
+    """Öğretici mod: açıksa bölüm başlarında ders kutuları gösterilir (varsayılan açık)."""
+    return bool(st.session_state.get("tutor", True))
+
+
+def info_html(title: str, what: str, example: str = "", warn: str = "") -> str:
+    """ⓘ baloncuğu (HTML parçası): tanım, o anki verilerle örnek, dikkat."""
+    parts = [f'<b class="fp-i-t">{esc(title)}</b>', f"<p>{esc(what)}</p>"]
+    if example:
+        parts.append(f'<p class="fp-i-eg"><span class="fp-i-lbl">Örnek</span>{esc(example)}</p>')
+    if warn:
+        parts.append(f'<p class="fp-i-warn"><span class="fp-i-lbl">Dikkat</span>{esc(warn)}</p>')
+    return (f'<details class="fp-i"><summary aria-label="Açıklama: {esc(title)}" title="Ne demek?">i</summary>'
+            f'<div class="fp-i-pop">{"".join(parts)}</div></details>')
+
+
+def lesson(title: str, text: str, example: str = "", icon: str = "?") -> None:
+    """Öğretici mod kutusu: bu bölüm ne anlatıyor + örnek."""
+    if not tutor_on():
+        return
+    eg = f'<p class="fp-eg">{esc(example)}</p>' if example else ""
+    st.html(f'<div class="fp-lesson"><div class="fp-lesson-icon">{esc(icon)}</div><b>{esc(title)}</b>'
+            f"<p>{esc(text)}</p>{eg}</div>")
+
+
+def section(title: str, sub: str = "", info: str = "") -> None:
+    st.html(f'<div class="fp-section-title fp-anim">{esc(title)}{info}</div>'
+            + (f'<p class="fp-section-sub">{esc(sub)}</p>' if sub else ""))
+
+
+def hero(title_html: str, text: str) -> None:
+    """title_html güvenilir sabit metindir (vurgu için <span> içerir); kullanıcı girdisi verilmez."""
+    st.html(f'<div class="fp-hero fp-anim"><h1>{title_html}</h1><p>{esc(text)}</p></div>')
+
+
+def cards(items: Sequence[tuple[str, str, str, str]], steps: bool = False) -> None:
+    """(simge, başlık, metin, örnek) kartları; örnek, '**' ile kalın yazılabilen tek satırdır."""
+    out = []
+    for i, (icon, title, text, example) in enumerate(items):
+        eg = ""
+        if example:
+            bits = esc(example).split("**")
+            eg = '<div class="fp-eg">' + "".join(f"<b>{b}</b>" if k % 2 else b for k, b in enumerate(bits)) + "</div>"
+        ic = f'<div class="fp-card-icon">{esc(icon)}</div>' if icon else ""
+        out.append(f'<div class="fp-card fp-anim" style="--i:{i}">{ic}<h4>{esc(title)}</h4>'
+                   f"<p>{esc(text)}</p>{eg}</div>")
+    cls = "fp-grid fp-steps" if steps else "fp-grid"
+    st.html(f'<div class="{cls}">{"".join(out)}</div>')
+
+
+def sparkline(values: Sequence[float], up: bool | None, width: int = 220, height: int = 46,
+              delay_ms: int = 0) -> str:
+    """Kendini çizen mini fiyat grafiği. Streamlit satır içi SVG'yi süzdüğü için animasyonunu kendi içinde
+    taşıyan bir SVG, data URI'li <img> olarak verilir. Renk son değişimin yönünden."""
+    import base64
+    v = [float(x) for x in values if x == x]
+    if len(v) < 2:
+        return ""
+    lo, hi = min(v), max(v)
+    span = (hi - lo) or 1.0
+    pts = [(i * width / (len(v) - 1), 3 + (height - 6) * (1 - (x - lo) / span)) for i, x in enumerate(v)]
+    line = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    area = f"{line} L{width},{height} L0,{height} Z"
+    color = "#42be65" if up else "#fa4d56" if up is False else "#78a9ff"
+    d = delay_ms / 1000
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" preserveAspectRatio="none">'
+           "<style>@keyframes d{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}"
+           "@keyframes f{from{opacity:0}to{opacity:.16}}"
+           f".l{{fill:none;stroke:{color};stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;"
+           f"stroke-dasharray:1;animation:d 1.1s cubic-bezier(.2,.7,.2,1) {d + .15:.2f}s both}}"
+           f".a{{fill:{color};opacity:.16;animation:f 1s ease {d + .5:.2f}s both}}"
+           "@media (prefers-reduced-motion:reduce){.l,.a{animation:none}}</style>"
+           f'<path class="a" d="{area}"/><path class="l" d="{line}" pathLength="1"/></svg>')
+    uri = "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
+    return f'<img class="fp-spark" src="{uri}" alt="">'
+
+
+def market_card(i: int, name: str, symbol: str, kind: str, price: str, unit: str, change: float | None,
+                date: str, spark: Sequence[float]) -> None:
+    cls = "" if fmt.missing(change) else "fp-up" if change > 0 else "fp-down" if change < 0 else ""
+    up = bool(spark[-1] >= spark[0]) if len(spark) > 1 else None     # grafiğin rengi kendi döneminin yönü
+    st.html(f'<div class="fp-card fp-anim" style="--i:{i}"><div class="fp-mc-top"><div>'
+            f'<div class="fp-mc-name">{esc(name)}</div><div class="fp-mc-sym">{esc(symbol)} · {esc(kind)}</div>'
+            f'</div><span class="fp-chip {cls}">{esc(fmt.pct(change, signed=True))}</span></div>'
+            f'<div class="fp-mc-price">{esc(price)}<small>{esc(unit)}</small></div>'
+            f'{sparkline(spark, up, delay_ms=60 * i)}'
+            f'<div class="fp-mc-foot"><span>Son 3 ay</span><span>{esc(date)}</span></div></div>')

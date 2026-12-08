@@ -119,7 +119,8 @@ today = date.today()
 model_std = STD["model"]
 
 with st.container(key="topbar"):
-    c_brand, c_search, c_horizon, c_settings = st.columns([1.35, 4.2, 2, 1.25], vertical_alignment="center")
+    c_brand, c_search, c_horizon, c_tutor, c_settings = st.columns([1.35, 3.9, 1.9, 1.15, 1.15],
+                                                                   vertical_alignment="center")
     with c_brand:
         ui.brand()
     with c_search:
@@ -132,6 +133,9 @@ with st.container(key="topbar"):
     with c_horizon:
         horizon = st.selectbox("Tahmin ufku", STD["ufuklar"], index=1, key="horizon", required=True,
                                format_func=lambda h: f"Ufuk: {h} işlem günü", label_visibility="collapsed")
+    with c_tutor:
+        st.toggle("Öğretici mod", value=True, key="tutor",
+                  help="Açıkken her bölümün başında ne anlattığı ve bir örnek gösterilir.")
     with c_settings, st.popover("Ayarlar", width="stretch"):
         s_data, s_tda, s_model = st.columns(3, gap="medium")
         with s_data:
@@ -264,10 +268,30 @@ def search_panel() -> None:
 # ----------------------------------------------------------------- açılış
 def home() -> None:
     by_symbol = {a.symbol: a for a in catalog.assets}
-    st.subheader("Piyasalar")
-    ui.note("Yerel önbellekteki son kapanışlar; canlı fiyat değildir. Diğer varlıklar için arama kutusunu kullanın.")
+    ui.hero('Piyasayı <span>olasılıklarla</span> okuyun',
+            "Bu panel fiyatın nereye gideceğini söylemez; ne kadar oynayabileceğini, kötü bir günde ne "
+            "kaybedebileceğinizi ve bunların geçmişte ne kadar tuttuğunu ölçer. Her sayının yanındaki ⓘ "
+            "işaretine tıklayınca ne demek olduğunu örnekle görürsünüz.")
+    ui.cards([
+        ("◔", "Olası fiyat aralığı",
+         "Önümüzdeki 1, 5 veya 20 işlem gününde fiyatın hangi aralıkta kalabileceği, olasılıklarıyla.",
+         "100 TL'lik bir hisse için: 5 gün sonra **%90 olasılıkla 93–108 TL**. Yani 10 benzer durumun "
+         "yaklaşık 9'unda fiyat bu aralıkta kalır."),
+        ("▼", "Risk",
+         "Kötü bir günde ne kadar kaybedilebileceği (VaR, ES), oynaklığın bugün ne kadar yüksek olduğu.",
+         "%1 VaR **−%4** ise: 100 işlem gününün yaklaşık 1'inde günlük kayıp %4'ü aşar."),
+        ("⧉", "Portföy",
+         "Birden çok varlığı birlikte tutunca riskin nasıl değiştiği ve riskin kimden geldiği.",
+         "Altın ile BIST birlikte tutulunca ikisi aynı gün nadiren sert düştüğü için **toplam risk azalır**."),
+        ("◇", "Dürüst doğrulama",
+         "Her model, sonuçlar görülmeden kilitlendi ve hiç görmediği verilerle sınandı.",
+         "THYAO'da %90'lık aralık 2023'ten beri **978 tahminin %93'ünde** tuttu."),
+    ])
+    ui.section("Piyasalar", "Yerel önbellekteki son kapanışlar ve son 3 ayın gidişi (canlı fiyat değildir). "
+               "İncelemek için karta tıklayın; başka bir varlık için üstteki arama kutusunu kullanın.")
     with st.container(key="markets"):
-        for symbol in HOME_SYMBOLS:
+        cols = st.columns(4, gap="small")
+        for i, symbol in enumerate(HOME_SYMBOLS):
             a = by_symbol.get(symbol)
             if a is None:
                 continue
@@ -276,15 +300,24 @@ def home() -> None:
                 last = float(closes.iloc[-1])
                 change = (last / float(closes.iloc[-2]) - 1) * 100
                 shown = fmt.num(last, fmt.price_decimals(last, a.instrument_type))
-                unit, when = a.currency, fmt.day(closes.index[-1])
+                unit, when, spark = a.currency, fmt.day(closes.index[-1]), closes.iloc[-63:].to_numpy()
             except (FinansError, IndexError):
-                shown, unit, change, when = fmt.DASH, "", None, "Henüz veri alınmadı"
-            info, action = st.columns([9, 1], vertical_alignment="center")
-            with info:
-                ui.market_row(a.name, f"{a.symbol} · {a.exchange} · {a.instrument_type}", shown, unit, change, when)
-            if action.button("İncele", key=f"open_{symbol}", width="stretch", type="tertiary"):
-                select_asset(a)
-                st.rerun()
+                shown, unit, change, when, spark = fmt.DASH, "", None, "Henüz veri alınmadı", []
+            with cols[i % 4], st.container(key=f"mcard_{i}"):
+                ui.market_card(i, a.name, a.symbol, a.instrument_type, shown, unit, change, when, spark)
+                if st.button(f"{a.name} incele", key=f"open_{symbol}", type="tertiary"):
+                    select_asset(a)
+                    st.rerun()
+    ui.section("Nasıl kullanılır", "Üç adımda:")
+    ui.cards([
+        ("", "Varlığı seçin", "Bir karta tıklayın ya da üstteki kutuya hisse, endeks, döviz veya altın yazın.",
+         "“THYAO”, “altın” ya da “dolar” yazmanız yeterli."),
+        ("", "Sekmeleri gezin", "Tahmin, Risk, Portföy, Fiyat… Her sekme tek bir soruyu cevaplar ve en üstte "
+         "bu sorunun ne olduğunu yazar.", "Risk sekmesi: “Kötü bir günde ne kaybedebilirim?”"),
+        ("", "ⓘ işaretine tıklayın", "Her ölçünün yanında tanım, o anki varlığın sayılarıyla bir örnek ve dikkat "
+         "edilecek nokta açılır. Öğretici modu üst çubuktan kapatabilirsiniz.", "VaR ⓘ → “Bu hissede 100 günün "
+         "1'inde kayıp %3,8'i aşar.”"),
+    ], steps=True)
     ui.note(f"{catalog.membership_note} Panel yatırım tavsiyesi değildir.")
 
 

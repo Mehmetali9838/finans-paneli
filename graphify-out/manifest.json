@@ -111,9 +111,9 @@
     "semantic_hash": ""
   },
   "app.py": {
-    "mtime": 1796748194.1593251,
-    "seen": 1796748606.5764518,
-    "ast_hash": "29f2144af6ce5deb7e224e132f7b9a55",
+    "mtime": 1796770057.095814,
+    "seen": 1796770170.5166059,
+    "ast_hash": "9d429379e993dafccc52e72a9efe2188",
     "semantic_hash": ""
   },
   "src/finans_paneli/charts.py": {
@@ -279,9 +279,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/components.py": {
-    "mtime": 1796728670.7268853,
-    "seen": 1796729161.8227203,
-    "ast_hash": "373c46fc5e1908ada005a66c3fc25917",
+    "mtime": 1796769772.8791847,
+    "seen": 1796770170.5166059,
+    "ast_hash": "c615fc4015ff43bb662d3d758b7abf91",
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/fmt.py": {
