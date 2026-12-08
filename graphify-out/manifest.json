@@ -21,9 +21,9 @@
     "ast_empty": true
   },
   "pyproject.toml": {
-    "mtime": 1795343509.7910054,
-    "seen": 1795344657.5957236,
-    "ast_hash": "a697742f4d895d458ac0e4d3ecaa7df0",
+    "mtime": 1796717221.8746784,
+    "seen": 1796717765.5482707,
+    "ast_hash": "caf7d0592684850920dc3e410425a042",
     "semantic_hash": ""
   },
   "src/finans_paneli/__init__.py": {
@@ -111,15 +111,15 @@
     "semantic_hash": ""
   },
   "app.py": {
-    "mtime": 1795354477.0441756,
-    "seen": 1795354482.3508217,
-    "ast_hash": "7beeda69fd7c09393468b33648e56d21",
+    "mtime": 1796717376.6582766,
+    "seen": 1796717765.5482707,
+    "ast_hash": "bde8044e486194ae3c6ea853b0fc66a7",
     "semantic_hash": ""
   },
   "src/finans_paneli/charts.py": {
-    "mtime": 1795353877.7985647,
-    "seen": 1795354482.3508217,
-    "ast_hash": "05e4b48e3e2adae62a0640a407f0e465",
+    "mtime": 1796717302.4715536,
+    "seen": 1796717765.5482707,
+    "ast_hash": "1f8503759115f9f79a59a440e6cdb32e",
     "semantic_hash": ""
   },
   "tests/test_app.py": {
@@ -165,9 +165,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795354477.0441756,
-    "seen": 1795354482.3508217,
-    "ast_hash": "1acdb44503d411f1df42ec0d030d6176",
+    "mtime": 1796717757.5517383,
+    "seen": 1796717765.5482707,
+    "ast_hash": "23f672b8a2a3f06b834bba3f2c1f9150",
     "semantic_hash": ""
   },
   "scripts/check_network.py": {
@@ -402,6 +402,30 @@
     "mtime": 1795354477.040303,
     "seen": 1795354482.3508217,
     "ast_hash": "8688e4cfae86ad65a87acfdb966533f8",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/risk.py": {
+    "mtime": 1796717271.1751344,
+    "seen": 1796717765.5482707,
+    "ast_hash": "75af9e4e3b7bb01bda45a51dec4ff2f6",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/ui/glossary.py": {
+    "mtime": 1796717364.9196603,
+    "seen": 1796717765.5482707,
+    "ast_hash": "380f959e4776534b4453c806c0accff5",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/ui/risk_view.py": {
+    "mtime": 1796717376.37714,
+    "seen": 1796717765.5482707,
+    "ast_hash": "07b3836e0dcc18884ea09f872081f1d8",
+    "semantic_hash": ""
+  },
+  "tests/test_risk.py": {
+    "mtime": 1796717395.4454987,
+    "seen": 1796717765.5482707,
+    "ast_hash": "f657c1c544c7cf88a3fb9b1df84b2de5",
     "semantic_hash": ""
   }
 }

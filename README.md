@@ -236,6 +236,24 @@ Yöntem, kanıt, sınırlar ve kaynaklar: [docs/TAHMIN_YONTEMI.md](docs/TAHMIN_Y
 Referans / AR(p) / ML / ML+TDA karşılaştırması Tahmin sekmesinde ayrı düğmededir. Aşağıdaki "Yöntem" ve
 "Sabit değerlendirme sonuçları" bölümleri o karşılaştırmayı anlatır.
 
+## Risk sekmesi ve Sözlük
+
+Risk sekmesi (`src/finans_paneli/risk.py`, görünüm `ui/risk_view.py`) seçili varlığın tüm geçmişiyle, ~1–3 sn'de:
+
+| Bölüm | Yöntem | Neden bu yöntem |
+|---|---|---|
+| 20 günlük oynaklık | HAR (5/20/60 günlük log gerçekleşen oynaklık), %80 aralık | BIST araştırmasında (7. adım, kilitli) LSTM, Transformer ve haber verili modeller HAR'ı geçemedi |
+| Yarın için VaR / ES (%1, %5) | GJR-GARCH-t oynaklığı × standart hataların dağılımı (FHS) | 8. adımda dört aday arasında en düşük pinball kaybı |
+| Geriye dönük test | Son ~750 gün, her gün yalnız önceki veriyle; Kupiec ve Christoffersen | Modelin bu varlıkta tutup tutmadığını gösterir |
+| Rejim | İki durumlu Markov (Hamilton), son ~10 yıl, filtrelenmiş olasılık | Durum özetidir; 8. adımda kriz öngörüsü göstermedi (AUC ≈ 0,51) |
+| Düşüş | Zirveden uzaklık, en büyük düşüş, en kötü 5 gün | Tanımlayıcı |
+
+Uyarlanabilir konformal VaR (ACI) araştırmada kapsamayı tutturdu ama aşırı temkinli olduğu için alınmadı.
+Araştırma: [bist-tda-erken-uyari](https://github.com/Mehmetali9838/bist-tda-erken-uyari), raporlar 07 ve 08.
+
+"Sözlük" sekmesi (`ui/glossary.py`) paneldeki terimleri (oynaklık, VaR, ES, Kupiec, p-değeri, rejim…) günlük dille
+açıklar; Risk sekmesinin başında da kısa bir açıklama bölümü vardır.
+
 ## Yöntem
 
 **Hedef:** `y_t = ln(P_{t+h} / P_t)`, h ∈ {1, 5, 20} **gözlem**, yani o varlığın kendi işlem takviminde

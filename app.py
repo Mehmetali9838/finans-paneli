@@ -39,7 +39,8 @@ from finans_paneli.search_service import (ONLINE_COOLDOWN, ONLINE_NOT_REQUESTED,
                                           ONLINE_SKIPPED_EXACT, ONLINE_UNAVAILABLE, SymbolSearchService)
 from finans_paneli.tda import MAX_WINDOW, PROFILES, TDAParams, rolling_tda_features
 from finans_paneli.ui import components as ui
-from finans_paneli.ui import fmt, forecast_view, views
+from finans_paneli import risk
+from finans_paneli.ui import fmt, forecast_view, glossary, risk_view, views
 
 st.set_page_config(page_title="Finans Paneli", layout="wide", initial_sidebar_state="collapsed")
 ui.inject_css()
@@ -442,6 +443,21 @@ def get_forecast() -> tuple[probabilistic.Forecast | None, probabilistic.Backtes
     return ss.forecast_store[store_key]
 
 
+def get_risk() -> tuple[risk.RiskReport | None, str]:
+    """Risk sekmesi (~1–3 sn): veri değişmedikçe yeniden hesaplanmaz."""
+    store_key = (res.provider, res.symbol, str(res.fetched_at), str(end), basis)
+    store = ss.setdefault("risk_store", {})
+    if store_key not in store:
+        try:
+            value = (risk.report(history["price"].dropna(), view.ppy), "")
+        except risk.NotEnoughHistoryError as exc:
+            value = (None, str(exc))
+        except Exception as exc:
+            value = (None, f"Risk hesapları başarısız: {type(exc).__name__}: {exc}")
+        bounded_put("risk_store", store_key, value, 6)
+    return ss.risk_store[store_key]
+
+
 def run_models() -> None:
     errors = ss.setdefault("eval_error", {})
     errors.pop(run_key, None)
@@ -460,8 +476,8 @@ def run_models() -> None:
 
 
 # ----------------------------------------------------------------- sekmeler
-tab_forecast, tab_price, tab_stats, tab_tda, tab_data = st.tabs(
-    ["Tahmin", "Fiyat", "İstatistik", "TDA", "Veri ve kalite"], key="tabs")
+tab_forecast, tab_risk, tab_price, tab_stats, tab_tda, tab_data, tab_terms = st.tabs(
+    ["Tahmin", "Risk", "Fiyat", "İstatistik", "TDA", "Veri ve kalite", "Sözlük"], key="tabs")
 
 with tab_forecast:
     fc, bt, why = get_forecast()
@@ -495,6 +511,12 @@ with tab_forecast:
         views.classic_forecast(view, result)
         views.classic_results(view, result)
     views.limitations(view, result)
+with tab_risk:
+    with st.spinner("Risk hesaplanıyor"):
+        risk_report, risk_error = get_risk()
+    risk_view.risk_tab(view, risk_report, risk_error)
+with tab_terms:
+    glossary.glossary_tab()
 with tab_price:
     views.price(view)
 with tab_stats:

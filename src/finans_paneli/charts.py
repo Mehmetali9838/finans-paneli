@@ -218,6 +218,54 @@ def fan_chart(price: pd.Series, fc, decimals: int) -> go.Figure:
     return fig
 
 
+def var_history(t: pd.DataFrame, alpha: float) -> go.Figure:
+    """Geriye dönük test: günlük getiri, o gün için önceden hesaplanmış VaR ve aşımlar."""
+    col = f"VaR_{alpha}"
+    hit = (t["r"] < t[col]).to_numpy()
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=t.index, y=t["r"], mode="markers", name="Günlük getiri",
+                             marker=dict(color=MUTED, size=2.5), hovertemplate="%{y:.2f}"))
+    fig.add_trace(go.Scatter(x=t.index, y=t[col], mode="lines", name=f"VaR %{alpha * 100:g}",
+                             line=dict(color=SLOTS[0], width=1.6), hovertemplate="%{y:.2f}"))
+    fig.add_trace(go.Scatter(x=t.index[hit], y=t["r"].to_numpy()[hit], mode="markers", name="Aşım",
+                             marker=dict(color=SLOTS[1], size=6), hovertemplate="%{y:.2f}"))
+    fig.update_yaxes(ticksuffix="%")
+    return _layout(fig, 250, dates=True, legend=True)
+
+
+def vol_history(h: pd.DataFrame) -> go.Figure:
+    """Örneklem dışı HAR tahmini ve sonradan gerçekleşen 20 günlük oynaklık (yıllık %)."""
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=h.index, y=h["gerceklesen"], name="Gerçekleşen", hovertemplate="%{y:.1f}",
+                             line=dict(color=MUTED, width=1)))
+    fig.add_trace(go.Scatter(x=h.index, y=h["tahmin"], name="Önceden tahmin", hovertemplate="%{y:.1f}",
+                             line=dict(color=SLOTS[0], width=2)))
+    fig.update_yaxes(ticksuffix="%")
+    return _layout(fig, 230, dates=True, legend=True, hover="x unified")
+
+
+def regime_chart(prob: pd.Series, price: pd.Series) -> go.Figure:
+    """Üstte fiyat, altta gergin rejimde olma olasılığı."""
+    fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.05, row_heights=[0.6, 0.4])
+    p = price.reindex(prob.index)
+    fig.add_trace(go.Scatter(x=p.index, y=p, name="Fiyat", hovertemplate="%{y:,.2f}",
+                             line=dict(color=SLOTS[0], width=1.6)), row=1, col=1)
+    fig.add_trace(go.Scatter(x=prob.index, y=prob * 100, name="P(gergin)", fill="tozeroy",
+                             fillcolor="rgba(217,89,38,0.35)", hovertemplate="%{y:.0f}%",
+                             line=dict(color=SLOTS[1], width=1)), row=2, col=1)
+    fig.add_hline(y=50, line=dict(color=MUTED, width=1, dash="dash"), row=2, col=1)
+    fig.update_yaxes(range=[0, 100], ticksuffix="%", nticks=3, row=2, col=1)
+    fig.update_yaxes(side="right")
+    return _layout(fig, 300, dates=True, hover="x unified")
+
+
+def drawdown_chart(dd: pd.Series) -> go.Figure:
+    fig = go.Figure(go.Scatter(x=dd.index, y=dd, fill="tozeroy", fillcolor="rgba(217,89,38,0.30)",
+                               line=dict(color=SLOTS[1], width=1), hovertemplate="%{y:.1f}%"))
+    fig.update_yaxes(ticksuffix="%")
+    return _layout(fig, 220, dates=True, hover="x unified")
+
+
 def band_history(t: pd.DataFrame) -> go.Figure:
     """Geçmişte verilen aralıklar ve gerçekleşen getiri."""
     fig = go.Figure()
