@@ -5,6 +5,7 @@ description = "Finansal veri analizi, TDA ve tahmin paneli (Streamlit)"
 requires-python = ">=3.12"
 dependencies = [
     "arch>=9.0.0",
+    "exchange-calendars>=4.13.4",
     "numpy>=2.5.5",
     "pandas>=3.1.1",
     "plotly>=7.1.0",

@@ -31,6 +31,8 @@ def risk_tab(v, rep: RiskReport | None, error: str) -> None:
         render_terms("Temel kavramlar")
         render_terms("Risk ölçüleri")
         ui.note("Tüm terimler için “Sözlük” sekmesine bakın.")
+    from .views import quality_badge
+    quality_badge(v)
     if rep is None:
         st.info(error or "Risk hesapları üretilemedi.")
         return

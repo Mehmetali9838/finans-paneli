@@ -82,6 +82,8 @@ def scope(symbol: str, horizon: int, basis: str, price: pd.Series, demo: bool = 
 
 def forecast(v, fc: pr.Forecast | None, error: str = "") -> None:
     st.subheader("Tahmin")
+    from .views import quality_badge
+    quality_badge(v)
     if fc is None:
         st.warning(f"Tahmin üretilmedi: {error}")
         return

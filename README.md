@@ -227,6 +227,27 @@ Zaman damgaları borsanın yerel saat dilimine çevrilip takvim gününe indirge
 sonuncu tutulur ve sayılır. Fiyatı eksik/sıfır/negatif satırlar çıkarılır ve sayılır; **eksik günler
 doldurulmaz**, 4 günden uzun boşluklar listelenir. |günlük log getiri| > %20 olan günler işaretlenir.
 
+Denetim (`src/finans_paneli/audit.py`, temizleme hattında sırayla). Değer uydurulmaz; hatalı olduğu
+gösterilebilen satır ya da alan çıkarılır ve tarihiyle raporlanır:
+
+| Denetim | Kural | İşlem |
+|---|---|---|
+| OHLC tutarlılığı | yüksek ≥ max(açılış, kapanış), düşük ≤ min(açılış, kapanış) | Bozuk günde açılış/yüksek/düşük NaN, kapanış korunur |
+| Ölçek kırılması | Tek günde ×4 ya da ÷4, bölünme kaydı yok (ör. THYAO 3.1.2005, ×982: YTL geçişi) | Kırılma öncesi kullanılmaz |
+| Borsa takvimi | `exchange_calendars` (BIST: XIST, ABD: XNYS…) | Takvim dışı yer tutucu (düz çubuk, sıfır hacim ya da değişmeyen fiyat; ör. 8.2.2023 deprem kapanışı) çıkarılır; eksik işlem günleri listelenir |
+| Bayat fiyat | ≥ 5 gün aynı fiyat, hacim yok | İlk gün dışındakiler çıkarılır |
+| Hatalı fiyat | \|r\| > max(%10, 8·MAD-σ) ve ertesi gün ≥ %70 geri dönüş | O günün fiyatı çıkarılır |
+| Düzeltilmemiş bölünme | ±3 gün içinde bölünme kaydı ve fiyat oranı kayda uyuyor | Kırmızı not |
+| Fiyat limiti dışı | BIST payında tek günde > %25 (fiyat limiti nedeniyle piyasa hareketi olamaz) | İşaretlenir, sarı not |
+
+Kalite notu: **Yeşil** (sorun yok), **Sarı** (düzeltilen ya da dikkat gereken nokta var), **Kırmızı** (getiri ve
+risk hesaplarını bozabilecek sorun). Not ve nedenleri Veri sekmesinin başında; Tahmin ve Risk sekmelerinde
+yeşil değilse tek satırlık uyarı. Kayıt bulunmayan büyük hareketler (1987, 2000, 2018 kur krizi gibi) yalnız
+listelenir, notu etkilemez.
+
+Not: olasılıksal v1'in doğrulaması (commit 0d814e6) bu denetimden önceki temizlemeyle yapıldı. Denetim aynı
+seride bazı satırları çıkarabildiği için o raporun sayıları bugünkü temizlemeyle birebir yeniden üretilmeyebilir.
+
 ## Tahmin: olasılıksal v1
 
 Panelin ana tahmini fiyat aralığıdır (%50/80/90); düğmesiz ve bir saniyenin altında gelir. Yön tahmini yoktur.

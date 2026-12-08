@@ -11,6 +11,8 @@ import pandas as pd
 import streamlit as st
 
 from .. import analysis, charts
+from ..audit import CLASS_SCALE as SCALE_CLASS
+from ..audit import GREEN, RED, YELLOW
 from ..catalog import Asset
 from ..catalog_store import CatalogInfo
 from ..cleaning import PRICE_ADJUSTED, QualityReport
@@ -393,8 +395,55 @@ def topology(v: View, get_tda: Callable[[bool], pd.DataFrame | None], error: str
 
 
 # ---------------------------------------------------------------- Veri
+def quality_badge(v: View) -> None:
+    """Tahmin ve Risk sekmelerinde: not yeşil değilse tek satırlık uyarı."""
+    if v.quality.grade != GREEN:
+        ui.note(f"Veri kalite notu: {v.quality.grade}. {v.quality.grade_reasons[0]} "
+                "Ayrıntı “Veri ve kalite” sekmesinde.")
+
+
+def audit_section(v: View) -> None:
+    q, au_ = v.quality, v.quality.audit
+    show = {GREEN: st.success, YELLOW: st.warning, RED: st.error}[q.grade]
+    show(f"Veri kalite notu: {q.grade}")
+    ui.bullets(q.grade_reasons)
+    ui.note("Yeşil: denetimlerde sorun yok. Sarı: düzeltilen ya da dikkat edilmesi gereken noktalar var; analiz "
+            "kullanılabilir. Kırmızı: getiri ve risk hesaplarını bozabilecek bir sorun var.")
+    if au_.anomalies:
+        with st.expander(f"Büyük hareketler ve sınıfları ({len(au_.anomalies)})", expanded=q.grade != GREEN):
+            ui.table(["Tarih", "Günlük değişim", "Sınıf"],
+                     [[fmt.day(x["tarih"]),
+                       (f"×{fmt.num(np.exp(x['getiri']), 0)} (birim değişimi)" if x["getiri"] > 0 else
+                        f"÷{fmt.num(np.exp(-x['getiri']), 0)} (birim değişimi)") if x["sinif"] == SCALE_CLASS
+                       else fmt.pct((np.exp(x["getiri"]) - 1) * 100, 1, signed=True), x["sinif"]]
+                      for x in au_.anomalies], text=True)
+            ui.note("Aday: o güne kadarki 60 günün sağlam (MAD) oynaklığının 8 katını ve %10'u aşan hareket. Ertesi "
+                    "gün neredeyse tamamen geri dönen sıçrama hatalı fiyat sayılır ve çıkarılır; diğerleri korunur.")
+    if au_.calendar and au_.sessions_missing:
+        with st.expander(f"Borsa takviminde olup veride olmayan işlem günleri ({len(au_.sessions_missing)})"):
+            ui.note(f"Takvim: {au_.calendar} (exchange_calendars), {fmt.day(au_.calendar_from)} sonrası. "
+                    "Eksik günler doldurulmaz; ertesi günün getirisi iki günlük olur.")
+            ui.bullets([fmt.localize_dates(d) for d in au_.sessions_missing[-30:][::-1]])
+    if au_.off_calendar_removed or au_.stale_runs or au_.ohlc_fixed:
+        with st.expander("Çıkarılan ve düzeltilen satırlar"):
+            rows = []
+            if au_.off_calendar_removed:
+                rows.append(["Takvim dışı yer tutucu (çıkarıldı)", fmt.num(len(au_.off_calendar_removed), 0),
+                             ", ".join(fmt.localize_dates(d) for d in au_.off_calendar_removed[-5:])])
+            if au_.stale_runs:
+                rows.append(["Bayat fiyat dizisi (ilk gün dışındakiler çıkarıldı)", fmt.num(au_.stale_removed, 0),
+                             ", ".join(f"{fmt.localize_dates(s)} – {fmt.localize_dates(e)}" for s, e, _ in au_.stale_runs[-3:])])
+            if au_.ohlc_fixed:
+                rows.append(["Yüksek/düşük tutarsız (açılış/yüksek/düşük çıkarıldı, kapanış korundu)",
+                             fmt.num(len(au_.ohlc_fixed), 0),
+                             ", ".join(fmt.localize_dates(d) for d in au_.ohlc_fixed[-5:])])
+            ui.table(["İşlem", "Satır", "Son örnekler"], rows, text=True)
+
+
 def data(v: View, catalog: CatalogInfo) -> None:
     res, q, a = v.res, v.quality, v.asset
+    st.subheader("Kalite notu")
+    audit_section(v)
     delay = res.meta.get("exchangeDataDelayedBy")
     st.subheader("Kaynak")
     ui.table(["Alan", "Değer"], [
