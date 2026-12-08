@@ -49,6 +49,8 @@ class View:
     obs_age_days: int
     full: pd.DataFrame              # bitiş tarihine kadar TÜM geçmiş (olasılıksal model bunu kullanır)
     day_open: bool                  # sağlayıcının "kapanışı" aslında gün başı fiyatı
+    cross: object = None            # crosscheck.CrossCheck | None
+    cross_error: str = ""           # ikinci kaynak alınamadıysa nedeni ("" = uygulanmıyor ya da başarılı)
 
     @property
     def last_obs(self) -> pd.Timestamp:
@@ -440,10 +442,63 @@ def audit_section(v: View) -> None:
             ui.table(["İşlem", "Satır", "Son örnekler"], rows, text=True)
 
 
+def cross_section(v: View) -> None:
+    from .. import crosscheck as cx
+    cc = v.cross
+    if cc is None:
+        if v.cross_error:
+            st.subheader("İkinci kaynakla çapraz kontrol")
+            ui.note(v.cross_error + " Kalite notu yalnız iç denetimlere dayanıyor.")
+        return
+    st.subheader("İkinci kaynakla çapraz kontrol")
+    (st.success if cc.ok else st.warning)(f"{cc.source}: {cc.status}")
+    if cc.reasons:
+        ui.bullets(cc.reasons)
+    if cc.common_days < 30:
+        return
+    bp = cc.median_abs_diff * 1e4
+    ui.facts([("Ortak gün", fmt.num(cc.common_days, 0) + f" ({fmt.day(cc.first_common)} sonrası)"),
+              ("Son gün: bu veri / ikinci kaynak", f"{fmt.day(cc.primary_last)} / {fmt.day(cc.second_last)}"),
+              ("Günlük getiri farkı (medyan)", f"{fmt.num(bp, 2)} baz puan"),
+              ("Ayrışma eşiği", fmt.pct(cc.tau * 100, 2)),
+              ("Uyumlu olduğu dönem", f"{cc.reliable_from} sonrası" if cc.reliable_from else "—")])
+    old = cc.reliable_from and cc.first_common is not None and cc.reliable_from > cc.first_common.year
+    if old:
+        ui.finding(f"{cc.first_common.year}–{cc.reliable_from - 1} arasında bu seri ikinci kaynaktan sık sık "
+                   f"ayrışıyor; {cc.reliable_from}'den beri uyumlu. Uzun geçmişe dayanan sonuçlarda (oynaklık, en "
+                   "kötü günler, en büyük düşüş) eski dönemin verisi daha az güvenilirdir.")
+    if cc.by_year:
+        with st.expander("Yıllara göre ayrışma"):
+            ui.table(["Yıl", "Ortak gün", "Ayrışan gün", "Pay"],
+                     [[str(y), fmt.num(n, 0), fmt.num(b, 0), fmt.pct(b / n * 100, 1)] for y, n, b in cc.by_year][::-1],
+                     text=True)
+    if cc.disagreements:
+        shown = cc.disagreements[-40:][::-1]
+        with st.expander(f"Ayrışan günler (son {len(shown)} / {len(cc.disagreements)})"):
+            ui.table(["Tarih", "Bu veri: değişim / fiyat", "İkinci kaynak: değişim / fiyat", "Sınıf"],
+                     [[fmt.day(x["tarih"]),
+                       f"{fmt.pct((np.exp(x['birincil']) - 1) * 100, 2, signed=True)} / {fmt.num(x['birincil_fiyat'], v.decimals)}",
+                       f"{fmt.pct((np.exp(x['ikinci']) - 1) * 100, 2, signed=True)} / {fmt.num(x['ikinci_fiyat'], v.decimals)}",
+                       x["sinif"]] for x in shown], text=True)
+    if cc.only_primary or cc.only_second:
+        with st.expander("Yalnız bir kaynakta olan günler"):
+            ui.table(["Kaynak", "Gün", "Son örnekler"],
+                     [["Yalnız bu veride", fmt.num(len(cc.only_primary), 0),
+                       ", ".join(fmt.localize_dates(d) for d in cc.only_primary[-6:])],
+                      ["Yalnız ikinci kaynakta", fmt.num(len(cc.only_second), 0),
+                       ", ".join(fmt.localize_dates(d) for d in cc.only_second[-6:])]], text=True)
+    ui.note(f"Yöntem: ortak günlerde günlük log getiriler karşılaştırılır (temettü düzeltmesi seviyeyi kaydırabilir, "
+            f"getiriyi kaydırmaz). Fark eşiği aşarsa gün “ayrışan” sayılır; ertesi gün geri birleşiyorsa tek günlük "
+            f"fark olarak bir kez sayılır. Son bir yıldaki ayrışma ve verinin geride kalması kalite notunu Sarı yapar. "
+            f"Veri kaynağı {'önbellekten' if cc.from_cache else 'şimdi'} alındı. İkinci kaynak yalnız karşılaştırma "
+            f"içindir; seriye hiçbir değer aktarılmaz. {cx.SOURCE_NAME[cc.kind]} resmî bir API değildir.")
+
+
 def data(v: View, catalog: CatalogInfo) -> None:
     res, q, a = v.res, v.quality, v.asset
     st.subheader("Kalite notu")
     audit_section(v)
+    cross_section(v)
     delay = res.meta.get("exchangeDataDelayedBy")
     st.subheader("Kaynak")
     ui.table(["Alan", "Değer"], [

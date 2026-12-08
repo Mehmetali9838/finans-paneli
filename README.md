@@ -245,6 +245,30 @@ risk hesaplarını bozabilecek sorun). Not ve nedenleri Veri sekmesinin başınd
 yeşil değilse tek satırlık uyarı. Kayıt bulunmayan büyük hareketler (1987, 2000, 2018 kur krizi gibi) yalnız
 listelenir, notu etkilemez.
 
+### İkinci kaynakla çapraz kontrol
+BIST payları, BIST endeksleri ve Dolar/TL için Yahoo verisi ikinci bir kaynakla karşılaştırılır
+(`src/finans_paneli/crosscheck.py`):
+
+| Varlık | İkinci kaynak |
+|---|---|
+| BIST payı | İş Yatırım `HisseTekil`, düzeltilmiş kapanış |
+| BIST endeksi | İş Yatırım `IndexHistoricalAll` |
+| Dolar/TL | TCMB döviz satış kuru (İş Yatırım yanıtındaki `DD_DEGER`; TCMB XML'iyle birebir aynı olduğu denetlendi) |
+
+Ortak günlerde günlük log getiriler karşılaştırılır: d = r_Yahoo − r_ikinci. Seviye yerine getiri kullanılır,
+çünkü temettü düzeltmesi seviyeyi sabit oranla kaydırabilir. |d| > max(taban, 6·MAD-σ) olan gün ayrışan
+sayılır. Taban pay ve endekste %0,5, kurda %1,5'tir (TCMB kuru 15:30'da belirlenir, Yahoo günün sonunu verir).
+Bir gün ayrışıp ertesi gün birleşen çift tek olay sayılır. Kurda bu durum saat farkıdır, hata sayılmaz.
+Son bir yıldaki ayrışma ya da verinin ikinci kaynağa göre geride kalması kalite notunu Sarı yapar. Ayrışma
+yıllara göre özetlenir; "uyumlu olduğu dönem", her yıl ayrışma payının %2'nin altında kaldığı ilk yıldır.
+İkinci kaynak yalnız karşılaştırma içindir; seriye değer aktarılmaz. Disk önbelleği 12 saattir; ağ yoksa
+eski önbellek, o da yoksa yalnız bir not gösterilir.
+
+Gerçek veride (Aralık 2026): XU100, 2000'den beri iki tek günlük fark dışında birebir aynı. THYAO, FROTO
+ve GARAN 2021'den beri uyumlu. Yahoo'nun 2012 öncesindeki BIST pay verisi ise İş Yatırım'dan yılda
+150–190 gün ayrışıyor. Dolar/TL 2009'dan beri uyumlu. THYAO'daki 3.1.2005 ×982 sıçraması İş Yatırım'da
+yok; bu da Yahoo hatası olduğunu doğruluyor.
+
 Not: olasılıksal v1'in doğrulaması (commit 0d814e6) bu denetimden önceki temizlemeyle yapıldı. Denetim aynı
 seride bazı satırları çıkarabildiği için o raporun sayıları bugünkü temizlemeyle birebir yeniden üretilmeyebilir.
 

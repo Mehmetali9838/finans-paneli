@@ -47,7 +47,8 @@ CLASS_UNADJ = "Düzeltilmemiş bölünme (seri güvenilmez)"
 CLASS_SPLIT = "Bölünme kaydıyla açıklanan"
 CLASS_OPEN = "Büyük hareket (kayıt yok; çoğunlukla gerçek piyasa olayı)"
 CLASS_LAST = "Son gün sıçraması (henüz doğrulanamaz)"
-CLASS_LIMIT = "Borsa fiyat limitini aşan hareket (düzeltilmemiş sermaye işlemi olası)"
+NO_ISSUE = "Denetimlerin hiçbirinde sorun bulunmadı."
+CLASS_LIMIT ="Borsa fiyat limitini aşan hareket (düzeltilmemiş sermaye işlemi olası)"
 CLASS_SCALE = "Ölçek kırılması (öncesi kullanılmadı)"
 
 SCALE_BREAK = np.log(4.0)     # tek günde ×4 ya da ÷4: hiçbir varlıkta piyasa hareketi değil, birim/ölçek hatası
@@ -294,4 +295,4 @@ def grade(audit: AuditReport, rows_clean: int, adjusted_invalid_rows: int, ppy: 
         return RED, red + yellow
     if yellow:
         return YELLOW, yellow
-    return GREEN, ["Denetimlerin hiçbirinde sorun bulunmadı."]
+    return GREEN, [NO_ISSUE]

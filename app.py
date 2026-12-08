@@ -39,7 +39,7 @@ from finans_paneli.search_service import (ONLINE_COOLDOWN, ONLINE_NOT_REQUESTED,
                                           ONLINE_SKIPPED_EXACT, ONLINE_UNAVAILABLE, SymbolSearchService)
 from finans_paneli.tda import MAX_WINDOW, PROFILES, TDAParams, rolling_tda_features
 from finans_paneli.ui import components as ui
-from finans_paneli import risk
+from finans_paneli import crosscheck, risk
 from finans_paneli.ui import fmt, forecast_view, glossary, risk_view, views
 
 st.set_page_config(page_title="Finans Paneli", layout="wide", initial_sidebar_state="collapsed")
@@ -346,6 +346,30 @@ if start >= end:
 full, quality = clean_fetched(res, basis)
 # Oturumda tutulan veri de, çekildikten sonra yeni kapanış oluştuysa eskidir
 res.is_stale = res.is_stale or new_close_available(res.meta.get("session_end"), res.fetched_at)
+
+
+def get_cross() -> tuple[crosscheck.CrossCheck | None, str]:
+    """İkinci kaynakla çapraz kontrol (BIST payı/endeksi, Dolar/TL). Diskte 12 saat önbellek;
+    oturumda veri değişmedikçe yeniden hesaplanmaz. Başarısızlık analizi durdurmaz."""
+    target = crosscheck.plan(res.symbol, res.meta.get("instrumentType"), res.provider)
+    if target is None or res.is_demo:
+        return None, ""
+    store_key = (res.provider, res.symbol, str(res.fetched_at), basis)
+    store = ss.setdefault("cross_store", {})
+    if store_key not in store:
+        try:
+            value = (crosscheck.check(full["price"], *target, events=full[["dividends", "splits"]], basis=basis), "")
+        except crosscheck.CrossCheckError as exc:
+            value = (None, f"İkinci kaynakla karşılaştırılamadı: {exc}.")
+        except Exception as exc:
+            value = (None, f"İkinci kaynakla karşılaştırma başarısız: {type(exc).__name__}.")
+        bounded_put("cross_store", store_key, value, 6)
+    return ss.cross_store[store_key]
+
+
+with st.spinner("İkinci kaynakla karşılaştırılıyor"):
+    cross, cross_error = get_cross()
+quality = crosscheck.apply_to_quality(quality, cross)
 df = slice_dates(full, start, end)
 if quality.adjusted_invalid_rows and (quality.adjusted_valid_from is None
                                       or pd.Timestamp(start) < quality.adjusted_valid_from):
@@ -364,7 +388,8 @@ view = views.View(
     horizon=horizon, tda_params=tda_params, profile=profile, max_windows=max_windows,
     cfg=EvalConfig(horizon=horizon, min_train=min_train, refit_every=refit_every, holdout_frac=holdout,
                    ml_kind=ml_kind),
-    deviations=deviations, obs_age_days=(pd.Timestamp(today) - price.index[-1]).days)
+    deviations=deviations, obs_age_days=(pd.Timestamp(today) - price.index[-1]).days,
+    cross=cross, cross_error=cross_error)
 
 # ----------------------------------------------------------------- varlık başlığı
 h_quote, h_refresh, h_back = st.columns([7.6, 1.2, 1.2], vertical_alignment="center")
