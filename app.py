@@ -39,8 +39,8 @@ from finans_paneli.search_service import (ONLINE_COOLDOWN, ONLINE_NOT_REQUESTED,
                                           ONLINE_SKIPPED_EXACT, ONLINE_UNAVAILABLE, SymbolSearchService)
 from finans_paneli.tda import MAX_WINDOW, PROFILES, TDAParams, rolling_tda_features
 from finans_paneli.ui import components as ui
-from finans_paneli import crosscheck, journal, risk
-from finans_paneli.ui import fmt, forecast_view, glossary, risk_view, views
+from finans_paneli import crosscheck, journal, portfolio, risk
+from finans_paneli.ui import fmt, forecast_view, glossary, portfolio_view, risk_view, views
 
 st.set_page_config(page_title="Finans Paneli", layout="wide", initial_sidebar_state="collapsed")
 ui.inject_css()
@@ -503,7 +503,48 @@ def journal_step(fc: probabilistic.Forecast):
     return (ss.journal_memo[sig], journal.table(res.symbol, basis), journal.table(), journal.verify())
 
 
-def get_risk() ->tuple[risk.RiskReport | None, str]:
+def portfolio_options() -> tuple[dict[str, str], dict[str, Asset], list[str]]:
+    """Seçilebilir varlıklar (TL ya da USD), sembol → varlık ve varsayılan seçim."""
+    by_symbol = {a.symbol: a for a in catalog.assets}
+    by_symbol.setdefault(asset.symbol, asset)
+    opts = {s: f"{a.name} ({s})" for s, a in by_symbol.items() if a.currency in portfolio.BASES}
+    default = [s for s in dict.fromkeys([asset.symbol, "XU100.IS", "GC=F", "USDTRY=X"]) if s in opts][:3]
+    return opts, by_symbol, default
+
+
+def get_portfolio(req: dict, by_symbol: dict[str, Asset]) -> tuple[portfolio.Result | None, str]:
+    """Portföy hesapları; aynı istek ve gün için oturumda bir kez."""
+    key = (tuple(req["symbols"]), req["base"], req["period"], tuple(sorted(req["weights"].items())), basis,
+           str(today))
+    store = ss.setdefault("pf_store", {})
+    if key not in store:
+        prices, currencies, names, skipped = {}, {}, {}, []
+        for s in req["symbols"]:
+            a = by_symbol[s]
+            try:
+                r = get_service().fetch(a)
+                prices[s] = clean_fetched(r, basis)[0]["price"]
+                currencies[s], names[s] = r.meta.get("currency") or a.currency, a.name
+            except FinansError as exc:
+                skipped.append(f"{a.name}: {exc.user_message}")
+        usdtry = None
+        if any(c != req["base"] for c in currencies.values()) and "USDTRY=X" in by_symbol:
+            try:
+                usdtry = clean_fetched(get_service().fetch(by_symbol["USDTRY=X"]), basis)[0]["price"]
+            except FinansError as exc:
+                skipped.append(f"Dolar/TL kuru: {exc.user_message}")
+        try:
+            value = (portfolio.analyze(prices, currencies, names, req["base"], usdtry, req["weights"],
+                                       req["period"], skipped), "")
+        except portfolio.PortfolioError as exc:
+            value = (None, str(exc) + (" " + " ".join(skipped) if skipped else ""))
+        except Exception as exc:
+            value = (None, f"Portföy hesapları başarısız: {type(exc).__name__}: {exc}")
+        bounded_put("pf_store", key, value, 4)
+    return ss.pf_store[key]
+
+
+def get_risk() -> tuple[risk.RiskReport | None, str]:
     """Risk sekmesi (~1–3 sn): veri değişmedikçe yeniden hesaplanmaz."""
     store_key = (res.provider, res.symbol, str(res.fetched_at), str(end), basis)
     store = ss.setdefault("risk_store", {})
@@ -536,8 +577,8 @@ def run_models() -> None:
 
 
 # ----------------------------------------------------------------- sekmeler
-tab_forecast, tab_risk, tab_price, tab_stats, tab_tda, tab_data, tab_terms = st.tabs(
-    ["Tahmin", "Risk", "Fiyat", "İstatistik", "TDA", "Veri ve kalite", "Sözlük"], key="tabs")
+tab_forecast, tab_risk, tab_pf, tab_price, tab_stats, tab_tda, tab_data, tab_terms = st.tabs(
+    ["Tahmin", "Risk", "Portföy", "Fiyat", "İstatistik", "TDA", "Veri ve kalite", "Sözlük"], key="tabs")
 
 with tab_forecast:
     fc, bt, why = get_forecast()
@@ -576,6 +617,18 @@ with tab_risk:
     with st.spinner("Risk hesaplanıyor"):
         risk_report, risk_error = get_risk()
     risk_view.risk_tab(view, risk_report, risk_error)
+with tab_pf:
+    pf_opts, pf_assets, pf_default = portfolio_options()
+    ui.note("Birden çok varlığı aynı para biriminde karşılaştırır ve seçtiğiniz ağırlıklarla portföyün riskini "
+            "ölçer. Yalnız TL ve USD cinsinden varlıklar; tüm varlıkların işlem gördüğü günler kullanılır.")
+    pf_req = portfolio_view.inputs(pf_opts, pf_default)
+    if pf_req:
+        with st.spinner("Portföy hesaplanıyor"):
+            pf_result, pf_error = get_portfolio(pf_req, pf_assets)
+        if pf_result is None:
+            st.warning(pf_error)
+        else:
+            portfolio_view.results(pf_result)
 with tab_terms:
     glossary.glossary_tab()
 with tab_price:

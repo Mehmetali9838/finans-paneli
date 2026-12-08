@@ -324,6 +324,31 @@ vadesi dolunca gerçekleşenle puanlar (`src/finans_paneli/journal.py`, Tahmin s
   çıktı `data/journal/calisma.log` dosyasına eklenir. Kaldırmak için:
   `Unregister-ScheduledTask -TaskName "FinansPaneli - Tahmin gunlugu"`.
 
+## Portföy sekmesi
+
+2–8 varlığı (TL ya da USD cinsinden) aynı temel para biriminde karşılaştırır ve seçilen ağırlıklarla portföyün
+riskini ölçer (`src/finans_paneli/portfolio.py`, `ui/portfolio_view.py`).
+
+* **Veri:** P_temel = P × aynı günün USDTRY kapanışı (ya da bölümü). Yalnız tüm varlıkların gözlemi olan günler
+  kullanılır; tatil farkında getiri sonraki ortak güne uzanır, gün doldurulmaz. Dolar varlığı TL'ye
+  çevrildiğinde ortak geçmiş USDTRY verisiyle (2005) başlar.
+* **Karşılaştırma:** 100'e endekslenmiş performans; yıllık bileşik getiri, yıllık oynaklık, oran, en büyük
+  düşüş ve en kötü gün (seçilen dönemde).
+* **Korelasyon:** aynı dönemde normal günler ve stres günleri (eşit ağırlıklı sepetin en kötü %10'u). Uç
+  günlerde korelasyon kısmen mekanik olarak da artar; bulgu yaklaşık okunur.
+* **Portföy:** Σw = 1, açığa satış yok, günlük yeniden dengeleme: r_p = Σ wᵢRᵢ. Değer serisi V = Π(1 + r_p),
+  Risk sekmesinin modellerine verilir (HAR, GJR-GARCH + FHS VaR/ES, geriye dönük test, düşüş).
+* **Risk katkısı:** son 252 ortak gün; σ_p = √(wᵀΣw), MCᵢ = (Σw)ᵢ/σ_p, CCᵢ = wᵢ·MCᵢ (ΣCCᵢ = σ_p), risk payı
+  = CCᵢ/σ_p. Çeşitlendirme oranı DR = Σwᵢσᵢ / σ_p.
+* En iyi ağırlık önerilmez; işlem maliyeti ve vergi yoktur.
+* Renkler varlığa bağlıdır, sıraya değil: bir varlık çıkarılınca diğerlerinin rengi değişmez. 8 renk yuvası,
+  panel yüzeyinde (#161616) renk körlüğü ve kontrast doğrulayıcısından geçti. Korelasyon haritası ıraksak
+  ölçekte: mavi (−1), gri (0), kırmızı (+1).
+
+Örnek (Aralık 2026, TL; THYAO 40, XU100 30, altın vadeli 20, AAPL 10): THYAO'nun ağırlığı %40, riskteki payı
+%56. Çeşitlendirme oranı 1,33. Stres günlerinde ortalama korelasyon −0,04, normal günlerde 0,07: TL bazında
+altın ve dolar varlıkları BIST'in kötü günlerinde ters yönde hareket ediyor.
+
 ## Risk sekmesi ve Sözlük
 
 Risk sekmesi (`src/finans_paneli/risk.py`, görünüm `ui/risk_view.py`) seçili varlığın tüm geçmişiyle, ~1–3 sn'de:

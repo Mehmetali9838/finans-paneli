@@ -280,3 +280,49 @@ def band_history(t: pd.DataFrame) -> go.Figure:
         fig.add_trace(go.Scatter(x=t.index[mask], y=t["y"].to_numpy()[mask] * 100, mode="markers", name=name,
                                  marker=dict(color=color, size=size), hovertemplate="%{y:.2f}"))
     return _layout(fig, 240, dates=True, legend=True)
+
+
+# ----------------------------------------------------------------- portföy
+# 8 yuvalı sıra: ilk 4 panelin yuvaları, 5–8 referans paletin koyu adımları. #161616 üzerinde doğrulandı
+# (validate_palette.js --mode dark: tüm denetimler geçti; en zayıf komşu çift sarı↔yeşil-mavi CVD ΔE 8,4).
+SLOTS8 = SLOTS + ["#e24d8b", "#0aac23", "#9887ef", "#eb6263"]
+DIVERGING = [[0.0, "#3987e5"], [0.5, "#383838"], [1.0, "#eb6263"]]   # −1 mavi · 0 gri · +1 kırmızı
+
+
+def performance_chart(V: pd.DataFrame, names: dict[str, str], colors: dict[str, str]) -> go.Figure:
+    """100'e endekslenmiş seriler (tek eksen); son değer sağda etiketli değil, lejant + üzerine gelince."""
+    fig = go.Figure()
+    for c in V.columns:
+        fig.add_trace(go.Scatter(x=V.index, y=V[c], name=names.get(c, c), hovertemplate="%{y:,.1f}",
+                                 line=dict(color=colors[c], width=2)))
+    fig.add_hline(y=100, line=dict(color=AXIS, width=1))
+    fig.update_yaxes(side="right")
+    return _layout(fig, 320, dates=True, legend=True, hover="x unified")
+
+
+def correlation_heatmap(C: pd.DataFrame, names: dict[str, str]) -> go.Figure:
+    """Eksenlerde kısa kod (ör. THYAO, GC=F); tam ad üzerine gelince."""
+    short = [c.removesuffix(".IS") for c in C.columns]
+    full = [names.get(c, c) for c in C.columns]
+    z = C.to_numpy(float)
+    text = [[fmt.num(v, 2) for v in row] for row in z]
+    hover = [[f"{full[i]} · {full[j]}: {text[i][j]}" for j in range(len(full))] for i in range(len(full))]
+    fig = go.Figure(go.Heatmap(z=z, x=short, y=short, zmin=-1, zmax=1, colorscale=DIVERGING,
+                               text=text, texttemplate="%{text}", textfont=dict(color="#f4f4f4", size=12),
+                               customdata=hover, xgap=2, ygap=2, showscale=False,
+                               hovertemplate="%{customdata}<extra></extra>"))
+    fig.update_yaxes(autorange="reversed", showgrid=False)
+    fig.update_xaxes(showgrid=False, side="top", tickangle=0)
+    return _layout(fig, 60 + 46 * len(short))
+
+
+def contribution_chart(t: pd.DataFrame, names: dict[str, str]) -> go.Figure:
+    labels = [names.get(c, c) for c in t.index]
+    fig = go.Figure()
+    for col, title, color in (("agirlik", "Ağırlık", SLOTS[0]), ("risk_payi", "Risk payı", SLOTS[1])):
+        fig.add_trace(go.Bar(y=labels, x=t[col], name=title, orientation="h", marker=dict(color=color),
+                             hovertemplate=f"{title}: %{{x:,.1f}}%<extra>%{{y}}</extra>"))
+    fig.update_layout(barmode="group", bargap=0.35, bargroupgap=0.08)
+    fig.update_yaxes(autorange="reversed", showgrid=False)
+    fig.update_xaxes(ticksuffix="%", zeroline=True, zerolinecolor=AXIS)
+    return _layout(fig, 70 + 52 * len(labels), legend=True)

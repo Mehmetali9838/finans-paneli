@@ -118,3 +118,23 @@ def test_app_runs_full_pipeline_in_demo_mode():
     assert not at.exception, at.exception
     assert any("Geçmiş test başarısı" in s.value for s in at.subheader)
     assert "TDA katkısı değerlendirildi" in page_html(at)
+
+
+def test_portfolio_tab_fetches_only_on_button(fake_yahoo):
+    at = AppTest.from_file(APP, default_timeout=300)
+    at.run()
+    search(at, "froto")
+    assert fake_yahoo["fetch"] == 1
+    assert at.multiselect(key="pf_assets").value[0] == "FROTO.IS"
+    assert fake_yahoo["fetch"] == 1                       # sekme açılınca başka varlık indirilmez
+    at.multiselect(key="pf_assets").set_value(["FROTO.IS", "XU100.IS"]).run()
+    at.number_input(key="pf_w_FROTO.IS").set_value(70).run()
+    at.button(key="pf_go").click().run()
+    assert not at.exception, at.exception
+    heads = [s.value for s in at.subheader]
+    for h in ("Karşılaştırma", "Birlikte mi hareket ediyorlar?", "Risk nereden geliyor?",
+              "Portföy kötü bir günde ne kadar kaybedebilir?"):
+        assert h in heads, h
+    assert fake_yahoo["fetch"] == 2                       # yalnız yeni varlık (FROTO önbellekte)
+    at.number_input(key="pf_w_FROTO.IS").set_value(50).run()
+    assert "Seçim son hesaplamadan farklı" in page_html(at)

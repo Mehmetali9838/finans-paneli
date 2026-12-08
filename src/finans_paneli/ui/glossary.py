@@ -69,6 +69,26 @@ TERMS: dict[str, dict[str, tuple[str, str]]] = {
             "Modelin kurulurken görmediği verideki performansı.",
             "Gerçek kullanıma en yakın ölçüdür; modelin kendi verisindeki başarısı her zaman olduğundan iyi görünür."),
     },
+    "Portföy": {
+        "Korelasyon": (
+            "İki varlığın aynı günlerde aynı yöne gidip gitmediğinin ölçüsü; −1 ile +1 arasında. +1 hep birlikte, "
+            "0 ilişkisiz, −1 hep ters yönde.",
+            "Düşük ya da negatif korelasyonlu varlıklar birbirinin kötü günlerini yumuşatır. Örneğin TL bazında altın, "
+            "BIST'in kötü günlerinde çoğu zaman ters yönde hareket eder."),
+        "Stres günü korelasyonu": (
+            "Yalnız piyasanın en kötü günlerinde hesaplanan korelasyon.",
+            "Normal günlere göre yükseliyorsa çeşitlendirme tam ihtiyaç duyulan anda zayıflıyor demektir."),
+        "Risk katkısı (risk payı)": (
+            "Portföyün toplam oynaklığının ne kadarının hangi varlıktan geldiği; payların toplamı %100.",
+            "Ağırlığı %40 olan bir hissenin risk payı %56 ise portföyün riski o hisseye ağırlığından fazla bağlıdır."),
+        "Çeşitlendirme oranı": (
+            "Varlıkların tek tek ağırlıklı oynaklığının, portföyün oynaklığına oranı.",
+            "1 hiç çeşitlendirme olmadığını gösterir (her şey birlikte hareket ediyor). 1,3: varlıklar birbirini "
+            "dengelediği için portföy, parçalarının ortalamasından yaklaşık %23 daha az oynak (1 − 1/1,3)."),
+        "Yeniden dengeleme": (
+            "Ağırlıkları hedefte tutmak için yükselen varlıktan satıp düşenden almak.",
+            "Paneldeki portföy hesapları ağırlıkların her gün sabit tutulduğunu varsayar; işlem maliyeti yoktur."),
+    },
     "Rejim ve tahmin": {
         "Rejim (Markov modeli)": (
             "Piyasanın gizli “durumları” olduğu varsayımı: sakin dönem ve gergin dönem. Model, getirilere bakarak "

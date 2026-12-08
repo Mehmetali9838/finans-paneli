@@ -111,21 +111,21 @@
     "semantic_hash": ""
   },
   "app.py": {
-    "mtime": 1796726151.7550886,
-    "seen": 1796726615.9084601,
-    "ast_hash": "4cb1f675ae56c905c2dd4b82fe670d30",
+    "mtime": 1796727563.0992396,
+    "seen": 1796728058.1468782,
+    "ast_hash": "7da5e024c960980dfa0a95c6d1694101",
     "semantic_hash": ""
   },
   "src/finans_paneli/charts.py": {
-    "mtime": 1796717302.4715536,
-    "seen": 1796717765.5482707,
-    "ast_hash": "1f8503759115f9f79a59a440e6cdb32e",
+    "mtime": 1796727780.5742788,
+    "seen": 1796728058.1468782,
+    "ast_hash": "45fe3f8b8a5a2c78fcd37c8f85b92295",
     "semantic_hash": ""
   },
   "tests/test_app.py": {
-    "mtime": 1795343509.7889967,
-    "seen": 1795344657.5957236,
-    "ast_hash": "47f71a6547d2246a32307ca6d62e4b2f",
+    "mtime": 1796728029.408563,
+    "seen": 1796728058.1468782,
+    "ast_hash": "1baebd7fa7bc4bd1fc6d1775781096b2",
     "semantic_hash": ""
   },
   "tests/test_catalog.py": {
@@ -165,9 +165,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796726170.3638475,
-    "seen": 1796726615.909956,
-    "ast_hash": "085a4068fa13cbe8d0bb7374fd92b7b2",
+    "mtime": 1796727822.667447,
+    "seen": 1796728058.1468782,
+    "ast_hash": "03c6ebfbd5442773cc68ba0f893fdbe5",
     "semantic_hash": ""
   },
   "scripts/check_network.py": {
@@ -411,9 +411,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/glossary.py": {
-    "mtime": 1796717364.9196603,
-    "seen": 1796717765.5482707,
-    "ast_hash": "380f959e4776534b4453c806c0accff5",
+    "mtime": 1796727822.5512764,
+    "seen": 1796728058.1468782,
+    "ast_hash": "38fca0e8a381a26a48f00bf8f5f053ad",
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/risk_view.py": {
@@ -486,6 +486,24 @@
     "mtime": 1796726022.4196787,
     "seen": 1796726615.9084601,
     "ast_hash": "246d5f16562f90b0f0a3a14221f5e8d1",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/portfolio.py": {
+    "mtime": 1796727676.2094102,
+    "seen": 1796728058.1468782,
+    "ast_hash": "35943d204a9f9f7f54a74a3c9a77d390",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/ui/portfolio_view.py": {
+    "mtime": 1796727806.1147664,
+    "seen": 1796728058.1468782,
+    "ast_hash": "c5bb2b1381811286d614c520d6060c1f",
+    "semantic_hash": ""
+  },
+  "tests/test_portfolio.py": {
+    "mtime": 1796727703.1340122,
+    "seen": 1796728058.1468782,
+    "ast_hash": "892983c13fe61025adbbf1d0b14c1f38",
     "semantic_hash": ""
   }
 }
