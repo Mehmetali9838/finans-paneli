@@ -284,7 +284,8 @@ def grade(audit: AuditReport, rows_clean: int, adjusted_invalid_rows: int, ppy: 
     if any(a["sinif"] == CLASS_LAST for a in audit.anomalies):
         yellow.append("Son gündeki büyük hareket henüz doğrulanamıyor (ertesi gün geri dönerse hatalı fiyattır).")
     if audit.stale_removed:
-        yellow.append(f"{audit.stale_removed} bayat (donmuş) fiyat satırı çıkarıldı.")
+        yellow.append(f"{audit.stale_removed} işlem görmemiş gün (fiyat donmuş, hacim yok; işlem durdurma ya da "
+                      "veri hatası) çıkarıldı; sonraki ilk getiri bu boşluğu kapsar.")
     if rows_clean and len(audit.ohlc_fixed) / rows_clean > 0.01:
         yellow.append(f"Satırların %{len(audit.ohlc_fixed) / rows_clean * 100:.1f}'inde yüksek/düşük fiyat tutarsız.")
     if adjusted_invalid_rows:

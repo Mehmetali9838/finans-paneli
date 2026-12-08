@@ -222,6 +222,25 @@ düzeltilmiş geçmiş güvenilmez sayılır: düzeltilmiş fiyatla analize alı
 * **Düzeltilmiş** (varsayılan): Yahoo `Adj Close` — bölünme + temettü düzeltmeli.
 * **Ham**: Yahoo `Close` — yalnızca bölünme düzeltmeli. Kullanılan tür panelde gösterilir.
 
+BIST paylarında aynı iki tür İş Yatırım verisinden kurulur (aşağıya bakın).
+
+### BIST payları: birincil kaynak İş Yatırım
+BIST paylarında (`.IS`, endeks ve fon dışı) fiyat İş Yatırım `HisseTekil` uç noktasından alınır
+(`providers/isyatirim.py`). Yahoo yedek ve karşılaştırma kaynağıdır. Gerekçe çapraz kontroldedir:
+Yahoo'nun BIST pay verisi 2012 öncesinde İş Yatırım'dan yılda 150–190 gün ayrışıyor. Yahoo'da ayrıca
+THYAO'da 3.1.2005 ×982 ölçek kırılması, GARAN 9.6.2008 ve FROTO 27.5.2005'te düzeltilmemiş bedelsiz var.
+
+* Alanlar: ham kapanış/en düşük/en yüksek (`HG_*`), düzeltilmiş kapanış (`HGDG_KAPANIS`) ve TL hacim.
+  Açılış fiyatı bu kaynakta yoktur.
+* Sermaye işlemleri ayrıca verilmez; düzeltme oranından çıkarılır. ρ_t = düzeltilmiş / ham kapanış, k = ρ_t/ρ_{t−1}.
+  Olay sayılması için k, iki günün yuvarlama hatasının 2 katını aşmalı ve kalıcı olmalı (ρ ertesi gün eski düzeyine
+  dönmemeli). k ≥ 1,10 bedelsiz/bölünme (oran k), daha küçüğü nakit temettü (kapanış_{t−1}·(1 − 1/k)). THYAO,
+  GARAN ve FROTO'da bulunan temettüler Yahoo kayıtlarıyla tarih ve tutar olarak örtüşüyor (ör. THYAO 16.6.2025, 3,442 TL).
+* "Ham" fiyat türü Yahoo'daki tanımla aynıdır: yalnız bölünmeye göre düzeltilir.
+* İş Yatırım alınamazsa (ağ, biçim değişikliği) seri Yahoo'dan gelir ve bu bir notla belirtilir. Yahoo alınamazsa
+  İş Yatırım tek başına sabit BIST meta verisiyle kullanılır. Ölçüm: THYAO'da en büyük düşüş −%63,8 (Yahoo, 2005
+  sonrası) yerine −%79,1 (2000 sonrası). GARAN'da Yahoo'nun 25.9.2001 tarihli sahte −%33,7'lik günü kalktı.
+
 ### Veri kalitesi kuralları
 Zaman damgaları borsanın yerel saat dilimine çevrilip takvim gününe indirgenir. Yinelenen tarihlerde
 sonuncu tutulur ve sayılır. Fiyatı eksik/sıfır/negatif satırlar çıkarılır ve sayılır; **eksik günler

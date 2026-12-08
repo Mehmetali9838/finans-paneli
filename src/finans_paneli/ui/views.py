@@ -463,7 +463,12 @@ def cross_section(v: View) -> None:
               ("Ayrışma eşiği", fmt.pct(cc.tau * 100, 2)),
               ("Uyumlu olduğu dönem", f"{cc.reliable_from} sonrası" if cc.reliable_from else "—")])
     old = cc.reliable_from and cc.first_common is not None and cc.reliable_from > cc.first_common.year
-    if old:
+    if old and v.res.provider == "isyatirim":
+        ui.finding(f"Yedek kaynak Yahoo, {cc.first_common.year}–{cc.reliable_from - 1} arasında bu seriden sık sık "
+                   f"ayrışıyor; {cc.reliable_from}'den beri uyumlu. Bu farklar Yahoo kaynaklı (ör. THYAO'da 3.1.2005 "
+                   "ölçek kırılması, GARAN 2008 ve FROTO 2005'te düzeltilmemiş bedelsiz, günlerce değişmeyen gün içi "
+                   "uç fiyatlar). Bu nedenle BIST paylarında ana kaynak İş Yatırım.")
+    elif old:
         ui.finding(f"{cc.first_common.year}–{cc.reliable_from - 1} arasında bu seri ikinci kaynaktan sık sık "
                    f"ayrışıyor; {cc.reliable_from}'den beri uyumlu. Uzun geçmişe dayanan sonuçlarda (oynaklık, en "
                    "kötü günler, en büyük düşüş) eski dönemin verisi daha az güvenilirdir.")
@@ -490,8 +495,10 @@ def cross_section(v: View) -> None:
     ui.note(f"Yöntem: ortak günlerde günlük log getiriler karşılaştırılır (temettü düzeltmesi seviyeyi kaydırabilir, "
             f"getiriyi kaydırmaz). Fark eşiği aşarsa gün “ayrışan” sayılır; ertesi gün geri birleşiyorsa tek günlük "
             f"fark olarak bir kez sayılır. Son bir yıldaki ayrışma ve verinin geride kalması kalite notunu Sarı yapar. "
-            f"Veri kaynağı {'önbellekten' if cc.from_cache else 'şimdi'} alındı. İkinci kaynak yalnız karşılaştırma "
-            f"içindir; seriye hiçbir değer aktarılmaz. {cx.SOURCE_NAME[cc.kind]} resmî bir API değildir.")
+            "İkinci kaynak yalnız karşılaştırma içindir; seriye hiçbir değer aktarılmaz. "
+            + ("BIST paylarında birincil kaynak İş Yatırım'dır (Yahoo'nun 2012 öncesi pay verisi gürültülü olduğu "
+               "için); Yahoo yedek ve karşılaştırma kaynağıdır. " if v.res.provider == "isyatirim" else "")
+            + "İş Yatırım uç noktaları resmî bir API değildir.")
 
 
 def data(v: View, catalog: CatalogInfo) -> None:

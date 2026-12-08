@@ -85,7 +85,7 @@ class CrossCheck:
 
 # ------------------------------------------------------------------ hangi varlık, hangi kaynak
 def plan(symbol: str, instrument_type: str | None, provider: str) -> tuple[str, str] | None:
-    if provider not in ("yahoo",):
+    if provider not in ("yahoo", "isyatirim"):
         return None
     if symbol.upper() == "USDTRY=X":
         return KIND_FX, "USD"
@@ -96,14 +96,14 @@ def plan(symbol: str, instrument_type: str | None, provider: str) -> tuple[str, 
 
 
 # ------------------------------------------------------------------ indirme ve çözme
-def _http_get(url: str, params: dict) -> bytes:          # testlerde değiştirilir; ağ yalnız buradan
-    import requests
+def _http_get(url: str, params: dict) -> bytes:
+    """Ağa çıkan tek nokta: İş Yatırım sağlayıcısınınki (testlerde değiştirilir)."""
+    from .errors import FinansError
+    from .providers import isyatirim as isy
     try:
-        r = requests.get(url, params=params, headers=HEADERS, timeout=TIMEOUT)
-        r.raise_for_status()
-    except requests.RequestException as exc:
-        raise CrossCheckError(f"ikinci kaynağa ulaşılamadı: {type(exc).__name__}") from exc
-    return r.content
+        return isy.http_get(url, params)
+    except FinansError as exc:
+        raise CrossCheckError("ikinci kaynağa ulaşılamadı") from exc
 
 
 def parse_stock(raw: bytes, column: str) -> pd.Series:
@@ -306,9 +306,15 @@ def apply_to_quality(quality, cc: CrossCheck | None):
 
 
 def check(primary: pd.Series, kind: str, code: str, events: pd.DataFrame | None = None,
-          basis: str = "adj_close", refresh: bool = False) -> CrossCheck:
-    second, fetched_at, from_cache = load_second(kind, code, refresh)
-    cc = CrossCheck(kind=kind, code=code, source=SOURCE_NAME[kind], fetched_at=fetched_at, from_cache=from_cache)
+          basis: str = "adj_close", refresh: bool = False, second: pd.Series | None = None,
+          second_source: str = "", second_fetched_at: str = "") -> CrossCheck:
+    """``second`` verilirse (ör. birincil İş Yatırım iken Yahoo serisi) indirme yapılmaz."""
+    if second is None:
+        second, fetched_at, from_cache = load_second(kind, code, refresh)
+        source = SOURCE_NAME[kind]
+    else:
+        fetched_at, from_cache, source = second_fetched_at, True, second_source
+    cc = CrossCheck(kind=kind, code=code, source=source, fetched_at=fetched_at, from_cache=from_cache)
     for k, v in compare(primary, second, kind, events, basis).items():
         setattr(cc, k, v)
     judge(cc)

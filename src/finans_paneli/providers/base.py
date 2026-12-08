@@ -33,6 +33,7 @@ class FetchResult:
     is_stale: bool = False            # önbellek tazelik süresini aşmış
     refresh_error: str = ""           # yenileme denendi ve başarısız olduysa kısa neden
     refresh_error_detail: str = ""
+    secondary: "FetchResult | None" = None   # birincil yerine geçebilecek kaynak (BIST payı: Yahoo)
 
     @property
     def age_hours(self) -> float:

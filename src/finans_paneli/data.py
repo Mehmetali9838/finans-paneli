@@ -25,17 +25,24 @@ from pathlib import Path
 
 import pandas as pd
 
-from .catalog import Asset
+from .catalog import ALTIN_ETF, DOVIZ, ENDEKS, FON, Asset
 from .cleaning import new_close_available
 from .errors import CooldownActiveError, EmptyDataError, FinansError
 from .providers.base import FetchResult
 from .providers.demo import DemoProvider
 from .providers.derived import DerivedProvider
+from .providers.isyatirim import BIST_META, IsYatirimProvider
 from .providers.yahoo import YahooProvider
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_MAX_AGE = timedelta(hours=12)
 FAILURE_TTL_S = 60.0
+
+
+def is_bist_share(asset: Asset) -> bool:
+    """Yahoo sembolü .IS ile biten ve endeks/fon olmayan varlık (BIST payı adayı)."""
+    return (asset.provider == "yahoo" and asset.symbol.upper().endswith(".IS")
+            and asset.instrument_type not in (ENDEKS, FON, DOVIZ, ALTIN_ETF))
 
 
 def cache_dir() -> Path:
@@ -108,6 +115,7 @@ class DataService:
         self.yahoo = YahooProvider()
         self.providers = {
             "yahoo": self.yahoo,
+            "isyatirim": IsYatirimProvider(),
             "derived": DerivedProvider(lambda s: self.fetch_symbol("yahoo", s, self._refresh,
                                                                    self._force, self._cache_only)),
             "demo": DemoProvider(),
@@ -202,9 +210,43 @@ class DataService:
                               user_message=f"Desteklenmeyen veri sağlayıcısı: {asset.provider}")
         self._refresh, self._force, self._cache_only = refresh, force, cache_only
         try:
+            if is_bist_share(asset):
+                return self._fetch_bist_share(asset.symbol, refresh, force, cache_only)
             return self.fetch_symbol(asset.provider, asset.symbol, refresh, force, cache_only)
         finally:
             self._refresh = self._force = self._cache_only = False
+
+    def _fetch_bist_share(self, symbol: str, refresh: bool, force: bool, cache_only: bool) -> FetchResult:
+        """BIST payı: birincil İş Yatırım, yedek Yahoo. Yahoo seans/para birimi meta verisini ve
+        karşılaştırma serisini verir; Yahoo alınamazsa sabit BIST meta verisiyle devam edilir. İş Yatırım
+        alınamazsa Yahoo sonucu açık bir notla döndürülür. İkisi de yoksa Yahoo'nun hatası fırlatılır."""
+        y, y_err = None, None
+        try:
+            y = self.fetch_symbol("yahoo", symbol, refresh, force, cache_only)
+        except FinansError as err:
+            y_err = err
+        if y is not None and y.meta.get("instrumentType") not in (None, "EQUITY"):
+            return y                                         # .IS ama pay değil (ör. endeks, fon)
+        try:
+            i = self.fetch_symbol("isyatirim", symbol, refresh, force, cache_only)
+            # Yahoo'nun seans bilgisi yeni kapanış gösteriyorsa önbellekteki İş Yatırım verisi de eskidir
+            if (i.from_cache and not cache_only and y is not None
+                    and new_close_available(y.meta.get("session_end"), i.fetched_at)):
+                i = self.fetch_symbol("isyatirim", symbol, True, force, cache_only)
+        except FinansError as err:
+            if y is None:
+                raise y_err from err
+            y.notes = [*y.notes, f"İş Yatırım verisi alınamadı ({err.user_message}); bu seride Yahoo "
+                                 "kullanılıyor (2012 öncesi daha gürültülü)."]
+            return y
+        meta = {**BIST_META, **(y.meta if y is not None else {}), "primary_source": "isyatirim"}
+        notes = list(i.notes)
+        if y is None:
+            notes.append(f"Yahoo alınamadı ({y_err.user_message}); seans bilgisi ve karşılaştırma yok.")
+        return FetchResult(data=i.data, provider=i.provider, provider_label=i.provider_label, symbol=symbol,
+                           fetched_at=i.fetched_at, meta=meta, notes=notes, cache_status=i.cache_status,
+                           from_cache=i.from_cache, is_stale=i.is_stale, refresh_error=i.refresh_error,
+                           refresh_error_detail=i.refresh_error_detail, secondary=y)
 
     def has_cache(self, asset: Asset) -> bool:
         if asset.provider == "derived":

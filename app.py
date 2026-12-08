@@ -358,7 +358,15 @@ def get_cross() -> tuple[crosscheck.CrossCheck | None, str]:
     store = ss.setdefault("cross_store", {})
     if store_key not in store:
         try:
-            value = (crosscheck.check(full["price"], *target, events=full[["dividends", "splits"]], basis=basis), "")
+            extra = {}
+            if res.provider == "isyatirim":                 # birincil İş Yatırım: Yahoo ikinci kaynak
+                if res.secondary is None:
+                    raise crosscheck.CrossCheckError("Yahoo verisi alınamadı")
+                extra = dict(second=clean_fetched(res.secondary, basis)[0]["price"],
+                             second_source="Yahoo Finance (yedek kaynak)",
+                             second_fetched_at=res.secondary.fetched_at.isoformat())
+            value = (crosscheck.check(full["price"], *target, events=full[["dividends", "splits"]], basis=basis,
+                                      **extra), "")
         except crosscheck.CrossCheckError as exc:
             value = (None, f"İkinci kaynakla karşılaştırılamadı: {exc}.")
         except Exception as exc:
