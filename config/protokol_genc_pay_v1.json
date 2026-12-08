@@ -1,0 +1,55 @@
+{
+ "ad": "genc-pay-v1",
+ "kilit": "Bu dosya, model (src/finans_paneli/genc_pay.py) ve doğrulama betiği (scripts/genc_pay.py) commit'lenmeden doğrulama çalıştırılmaz. Kilitten önce veriye yalnızca envanter olarak bakıldı: pay sayısı, ilk/son işlem tarihi, gözlem sayısı ve |günlük log getiri| > 0,5 olan pay sayısı. Getiri, oynaklık ya da tahmin başarısı kilitten önce hesaplanmadı. Sonuçlara göre değiştirilmez; değişiklik yeni sürüm gerektirir.",
+ "soru": "Olasılıksal v1'in tahmin üretemediği yeni listelenmiş BIST paylarında (ilk ~2 yıl) güvenilir olasılık aralıkları üretilebilir mi?",
+ "model": "q_τ = σ_t √h · Q_τ(z havuzu). σ²_t: payın kendi EWMA(0,94) r²'si (en az 20 gözlem). z = ln(P_{t+h}/P_t)/(σ_t √h). Havuz: yeni listelenmiş payların ilk 504 gözlemindeki z'ler, son 5 yıl, her ayın ilk günü o tarihten önce sonucu bilinen gözlemlerle güncellenir; en az 2000 gözlem.",
+ "karsilastirmalar": {
+  "B_referans": "Aynı genç havuzun ham h günlük log getiri kantilleri (payın kendi oynaklığı yok).",
+  "A_olgun_havuz": "z havuzu genç olmayan gözlemlerden (listelenmeden 504+ gözlem sonra ya da yaşı bilinmeyen eski paylar); σ aynı."
+ },
+ "hipotezler": {
+  "H1": "Model, B'den daha düşük ortalama pinball kaybı verir (beceri > 0).",
+  "H2": "Model, A'dan daha düşük ortalama pinball kaybı verir (yaşa göre eşleştirmenin katkısı)."
+ },
+ "ufuklar": [
+  1,
+  5,
+  20
+ ],
+ "evren": "config/genc_pay_evren.json: İş Yatırım Temel Değerler sayfasındaki bugün işlem gören paylar.",
+ "yeni_listelenmis": "İlk geçerli kapanışı 2010-01-01'den en az 60 gün sonra olan pay. Daha önce işlem gören payların yaşı bilinmez; bunlar olgun sayılır ve genç havuza girmez.",
+ "puanlanan_tahminler": {
+  "kokenler": "Yeni listelenmiş payların yaşı (0'dan sayılan gözlem sırası) 20 ile min_history(h) − 1 arasında olan günleri; yani panelde v1'in yerine bu modelin kullanılacağı aralık.",
+  "baslangic": "2015-01-01",
+  "bitis": "2026-11-30",
+  "kosul": "Hedef bilinir; model, A ve B kantilleri tanımlı (havuz ≥ 2000)."
+ },
+ "olcu": "19 kantilde (0,05–0,95) ortalama pinball kaybı; beceri = 1 − model/karşılaştırma, yüzde. Olasılıksal v1 ile aynı.",
+ "cikarim": {
+  "yontem": "dairesel tarih bloklu bootstrap (günlük toplam kayıp farkı / günlük sayı)",
+  "blok_gun": 40,
+  "tekrar": 2000,
+  "tohum": 20261208,
+  "anlamlilik": 0.05,
+  "hipotez_sayisi": 6,
+  "duzeltme": "Bonferroni (3 ufuk × 2 hipotez)"
+ },
+ "kabul": {
+  "kural": "Bir ufukta panelde gösterilmesi için ÜÇÜ de: H1 güven aralığının alt sınırı > 0; %90 kapsam 87–93; yaş dilimlerinde (20–59, 60–249, 250+) %90 kapsamın 90'dan sapması en fazla 5 puan.",
+  "H2": "Rapor edilir; kabul koşulu değildir (A daha iyi çıksa bile model sonradan A'ya çevrilmez)."
+ },
+ "basarisizlikta": "Kabul edilmeyen ufukta panel kısa geçmiş tahmini GÖSTERMEZ; mevcut açıklayıcı mesaj kalır ve 'kısa geçmiş modeli bu ufukta doğrulanamadı' eklenir. Model bu sonuçlara göre ayarlanmaz.",
+ "dislama": {
+  "kural": "|günlük log getiri| > 0,5 olan pay (çoğunlukla işlenmemiş bölünme: veri hatası) hem havuzdan hem puanlamadan çıkarılır.",
+  "duyarlilik": "Dışlananlar dahil sonuç da raporlanır."
+ },
+ "panel_dondurma": "Doğrulama betiği, kabul edilen ufuklar için her h = 1..20 adımın son ay havuz kantillerini (en son veriyle, aynı kural) src/finans_paneli/model_data/genc_pay_v1.json'a yazar. Panel σ'yı payın kendi verisinden hesaplar.",
+ "bilinen_sinirlar": [
+  "Evren bugün işlem gören paylardır: borsadan çıkmış ya da halka arzdan sonra kötü giden ve kotasyondan çıkan paylar yoktur (hayatta kalma yanlılığı).",
+  "'Yeni listelenmiş' tanımı İş Yatırım verisinin başlangıcına dayanır: başka pazardan geçiş ya da uzun işlem yasağı sonrası dönüş de halka arz gibi görünebilir.",
+  "Paylar ve günler birbiriyle ilişkilidir; çıkarım tarih bloklarıyla yapılır.",
+  "Halka arz sonrası tavan serileri gibi yönlü hareketler aralık modelinin konusu değildir; yön tahmini yapılmaz.",
+  "Ara adımların (h ≠ 1, 5, 20) kantilleri aynı yöntemle üretilir ama ayrı doğrulanmaz."
+ ],
+ "veri": "İş Yatırım HisseTekil, 2010-01-01'den itibaren (sunucu yanıt süresi tarih aralığıyla orantılı; havuz en çok 5 yıl geriye baktığı ve puanlama 2015'te başladığı için öncesi kullanılmaz). Daha uzun indirilmiş seriler de 2010-01-01'de kesilir. Fiyat: panelin temizleme hattı, düzeltilmiş kapanış."
+}
