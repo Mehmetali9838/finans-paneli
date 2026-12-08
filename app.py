@@ -629,6 +629,14 @@ def run_models() -> None:
     progress.empty()
 
 
+# ----------------------------------------------------------------- ilk ziyaret turu (oturum başına bir kez)
+if ui.tutor_on() and not st.session_state.get("tour_done"):
+    with st.container(key="tour"):
+        ui.tour()
+        if st.button("Anladım, turu kapat", key="tour_close", type="secondary"):
+            st.session_state["tour_done"] = True
+            st.rerun()
+
 # ----------------------------------------------------------------- sekmeler
 tab_forecast, tab_risk, tab_pf, tab_price, tab_stats, tab_tda, tab_data, tab_terms = st.tabs(
     ["Tahmin", "Risk", "Portföy", "Fiyat", "İstatistik", "TDA", "Veri ve kalite", "Sözlük"], key="tabs",

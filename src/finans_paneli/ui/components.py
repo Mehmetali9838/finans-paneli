@@ -239,3 +239,17 @@ def explainers(items: Sequence[tuple[str, str]]) -> None:
     """Başlığın altında küçük açıklama satırı: (terim, ``info_html`` çıktısı) çiftleri."""
     cells = "".join(f'<span class="fp-xp-item">{esc(label)}{info}</span>' for label, info in items)
     st.html(f'<div class="fp-xp fp-anim"><span class="fp-xp-lbl">Açıklamalar</span>{cells}</div>')
+
+
+def tour() -> None:
+    """Varlık sayfasının ilk açılışındaki kısa tur (öğretici mod açıkken, oturum başına bir kez)."""
+    steps = [
+        ("Sekmeler tek soru cevaplar.", "Tahmin: “fiyat nerede olabilir?”, Risk: “kötü günde ne kaybederim?”, "
+         "Portföy: “birlikte tutunca ne olur?”"),
+        ("ⓘ işaretine tıklayın.", "Tanım, bu varlığın kendi sayılarıyla bir örnek ve dikkat edilecek nokta açılır."),
+        ("Mavi kutular derstir.", "Her bölümün ne anlattığını örnekle söyler. Üstteki “Öğretici mod” ile "
+         "kapatabilirsiniz."),
+        ("Ufku değiştirin.", "Üst çubuktaki “Ufuk” 1, 5 veya 20 işlem günü sonrası için aralığı yeniden hesaplar."),
+    ]
+    items = "".join(f'<li style="--i:{i}"><b>{esc(a)}</b> {esc(b)}</li>' for i, (a, b) in enumerate(steps))
+    st.html(f'<div class="fp-tour fp-anim"><h3>Hızlı tur: bu sayfa nasıl okunur?</h3><ol>{items}</ol></div>')

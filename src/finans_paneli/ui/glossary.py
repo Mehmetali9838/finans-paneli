@@ -109,16 +109,36 @@ TERMS: dict[str, dict[str, tuple[str, str]]] = {
 }
 
 
+def _cards(items: list[tuple[str, str, str]]) -> None:
+    out = []
+    for i, (term, what, how) in enumerate(items):
+        out.append(f'<div class="fp-card fp-term fp-anim" style="--i:{min(i, 12)}"><h4>{ui.esc(term)}</h4>'
+                   f'<p>{ui.esc(what)}</p><div class="fp-eg"><span class="fp-i-lbl">Panelde nasıl okunur</span>'
+                   f'{ui.esc(how)}</div></div>')
+    st.html(f'<div class="fp-grid fp-terms">{"".join(out)}</div>')
+
+
 def render_terms(group: str | None = None) -> None:
     groups = [group] if group else list(TERMS)
     for g in groups:
         if not group:
             st.subheader(g)
-        for term, (what, how) in TERMS[g].items():
-            ui.row(term, what, "", "")
-            ui.note(how)
+        _cards([(t, w, h) for t, (w, h) in TERMS[g].items()])
 
 
 def glossary_tab() -> None:
-    ui.note("Paneldeki terimlerin günlük dille kısa açıklamaları. Sayılar örnektir.")
-    render_terms()
+    ui.lesson("Bu sekme ne anlatıyor?",
+              "Paneldeki terimlerin günlük dille açıklamaları; her kartın altında o ölçünün panelde nasıl "
+              "okunacağı örnekle verilir. Sayılar yuvarlak örneklerdir.",
+              "“VaR” yazın: kötü gün kaybı eşiği ve ES ile farkı çıkar.", icon="Aa")
+    q = st.text_input("Terim ara", key="glossary_q", placeholder="ör. VaR, korelasyon, oynaklık",
+                      label_visibility="collapsed").strip().casefold()
+    if not q:
+        render_terms()
+        return
+    hits = [(t, w, h) for g in TERMS.values() for t, (w, h) in g.items()
+            if q in t.casefold() or q in w.casefold() or q in h.casefold()]
+    if hits:
+        _cards(hits)
+    else:
+        ui.note("Bu kelimeyle eşleşen terim yok.")
