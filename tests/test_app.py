@@ -164,3 +164,31 @@ def test_link_with_unknown_symbol_shows_home(fake_yahoo):
     at.query_params["varlik"] = "YOKBOYLE"
     at.run()
     assert not at.exception and fake_yahoo["fetch"] == 0
+
+
+def test_young_bist_share_uses_short_history_model_only_on_accepted_horizon(fake_yahoo, monkeypatch):
+    """Yeni halka arz: v1 yerine genc-pay-v1 (doğrulanan ufukta); doğrulanmayan ufukta açıklayıcı mesaj."""
+    from finans_paneli.providers import isyatirim as iy
+
+    def short_fetch(self, symbol):
+        idx = pd.bdate_range("2026-07-01", periods=113, tz="Europe/Istanbul")
+        close = 40 * np.exp(np.cumsum(np.random.default_rng(2).normal(0, 0.03, len(idx))))
+        df = standardize(pd.DataFrame({"close": close, "adj_close": close, "high": close * 1.01,
+                                       "low": close * 0.99, "volume": 1e6}, index=idx))
+        return FetchResult(data=df, provider="isyatirim", provider_label="SAHTE İş (test)", symbol=symbol,
+                           fetched_at=FetchResult.now(), meta=dict(iy.BIST_META))
+
+    monkeypatch.setattr(iy.IsYatirimProvider, "fetch", short_fetch)
+    at = AppTest.from_file(APP, default_timeout=300)
+    at.run()
+    search(at, "BETAE")
+    keys = [b.key for b in at.button if b.key and b.key.startswith("pick_")]
+    assert keys[:2] == ["pick_BETAE.IS", "pick_BETAE"]           # BIST adayı önce
+    next(b for b in at.button if b.key == "pick_BETAE.IS").click().run()
+    assert not at.exception, at.exception
+    at.selectbox(key="horizon").set_value(5).run()
+    assert any("Bu pay yeni" in i.value for i in at.info)
+    assert not any("Tahmin üretilmedi" in w.value for w in at.warning)
+    at.selectbox(key="horizon").set_value(20).run()
+    msg = " ".join(w.value for w in at.warning)
+    assert "Tahmin üretilmedi" in msg and "1 Temmuz 2026" in msg and "doğrulanmadı" in msg

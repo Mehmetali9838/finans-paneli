@@ -16,6 +16,7 @@ import pandas as pd
 import streamlit as st
 
 from .. import charts
+from .. import genc_pay as gp
 from .. import probabilistic as pr
 from ..cleaning import PRICE_ADJUSTED
 from . import components as ui
@@ -80,28 +81,25 @@ def scope(symbol: str, horizon: int, basis: str, price: pd.Series, demo: bool = 
     return Scope("Evren dışı", "Yöntem başka 90 varlıkta doğrulandı; bu sembol aralarında değildi.", True)
 
 
-def forecast(v, fc: pr.Forecast | None, error: str = "") -> None:
+@lru_cache(maxsize=1)
+def young_validation() -> dict | None:
+    """genc-pay-v1'in en son kilitli doğrulama raporu."""
+    files = sorted((Path(__file__).resolve().parents[3] / "reports").glob(f"dogrulama_{gp.AD}__*.json"))
+    return json.loads(files[-1].read_text(encoding="utf-8")) if files else None
+
+
+def forecast(v, fc: pr.Forecast | None, error: str = "", kind: str = "v1") -> None:
     st.subheader("Tahmin")
     from .views import quality_badge
     quality_badge(v)
     if fc is None:
         st.warning(f"Tahmin üretilmedi: {error}")
         return
-    h, d, p, r = fc.horizon, v.decimals, fc.prices(), (np.exp(fc.returns()) - 1) * 100
-    lo, hi = pr.BANDS[90]
-    ui.headline(f"{h} işlem günü sonra %90 olasılık aralığı", f"{fmt.num(p[lo], d)} – {fmt.num(p[hi], d)}",
-                v.currency)
-    chart, ranges = st.columns([3, 2], gap="medium")
-    with chart:
-        st.plotly_chart(charts.fan_chart(v.full["price"], fc, d), width="stretch", theme=None,
-                        config=charts.CONFIG, key="fan")
-    with ranges:
-        rows = [[f"%{level}", f"{fmt.num(p[a], d)} – {fmt.num(p[b], d)}",
-                 f"{fmt.pct(r[a], 1, True)} / {fmt.pct(r[b], 1, True)}"]
-                for level, (a, b) in pr.BANDS.items()]
-        rows.append(["Orta değer", fmt.num(p[pr.MEDIAN], d), fmt.pct(r[pr.MEDIAN], 1, True)])
-        ui.table(["Olasılık", f"Fiyat ({v.currency})", "Getiri"], rows)
-        ui.note("Orta değer bir yön tahmini değildir: yön öngörüsünde beceri bulunamadı.")
+    if kind == "genc":
+        young_forecast(v, fc, error)
+        return
+    h, d = fc.horizon, v.decimals
+    _fan(v, fc)
 
     where = scope(v.asset.symbol, h, v.quality.price_basis, v.full["price"], v.res.is_demo)
     ui.facts([("Son gözlem", fmt.day(fc.last_date)),
@@ -120,6 +118,72 @@ def forecast(v, fc: pr.Forecast | None, error: str = "") -> None:
     ui.note(f"Model: olasılıksal v1 (üç dağılım tahmininin eşit ağırlıklı ortalaması). Hedef: "
             f"ln(P(t+{h}) / P(t)), {v.basis_text}. Kaynak: {v.res.provider_label}, çekilme "
             f"{fmt.stamp(v.res.fetched_at)} TSİ. Panel al/sat önerisi üretmez.")
+
+
+def _fan(v, fc: pr.Forecast) -> None:
+    h, d, p, r = fc.horizon, v.decimals, fc.prices(), (np.exp(fc.returns()) - 1) * 100
+    lo, hi = pr.BANDS[90]
+    ui.headline(f"{h} işlem günü sonra %90 olasılık aralığı", f"{fmt.num(p[lo], d)} – {fmt.num(p[hi], d)}",
+                v.currency)
+    chart, ranges = st.columns([3, 2], gap="medium")
+    with chart:
+        st.plotly_chart(charts.fan_chart(v.full["price"], fc, d), width="stretch", theme=None,
+                        config=charts.CONFIG, key="fan")
+    with ranges:
+        rows = [[f"%{level}", f"{fmt.num(p[a], d)} – {fmt.num(p[b], d)}",
+                 f"{fmt.pct(r[a], 1, True)} / {fmt.pct(r[b], 1, True)}"]
+                for level, (a, b) in pr.BANDS.items()]
+        rows.append(["Orta değer", fmt.num(p[pr.MEDIAN], d), fmt.pct(r[pr.MEDIAN], 1, True)])
+        ui.table(["Olasılık", f"Fiyat ({v.currency})", "Getiri"], rows)
+        ui.note("Orta değer bir yön tahmini değildir: yön öngörüsünde beceri bulunamadı.")
+
+
+def young_forecast(v, fc: pr.Forecast, why: str) -> None:
+    """Kısa geçmişli BIST payı: genc-pay-v1 (yalnız kilitli doğrulamada kabul edilen ufuklarda çağrılır)."""
+    st.info("Bu pay yeni: olasılıksal v1 için geçmiş yetmiyor, bu yüzden kısa geçmiş modeli kullanılıyor. "
+            "Aralığın genişliği payın kendi son haftalarındaki oynaklıktan, şekli başka yeni payların ilk iki "
+            "yılındaki hatalarından gelir.")
+    _fan(v, fc)
+    d, h = v.decimals, fc.horizon
+    ui.facts([("Son gözlem", fmt.day(fc.last_date)),
+              ("Son fiyat", f"{fmt.num(fc.last_price, d)} {v.currency}"),
+              ("Oynaklık (yıllık)", fmt.pct(fc.annual_vol * 100, 1)),
+              ("Gözlem", fmt.num(len(v.full), 0)),
+              ("Doğrulama", "Kısa geçmiş modeli: doğrulandı"),
+              ("Üretim zamanı", fmt.stamp(fc.generated_at))])
+    ui.note(why)
+    ui.note(f"Model: {gp.AD}. Hedef: ln(P(t+{h}) / P(t)), {v.basis_text}. Kaynak: {v.res.provider_label}, "
+            f"çekilme {fmt.stamp(v.res.fetched_at)} TSİ. Panel al/sat önerisi üretmez.")
+
+
+def young_history(v) -> None:
+    st.subheader("Kısa geçmiş modeli nasıl doğrulandı")
+    rep = young_validation()
+    res = rep["ufuklar"].get(str(v.horizon)) if rep else None
+    if res is None:
+        ui.note("Doğrulama kaydı bulunamadı.")
+        return
+    b = res["H1_beceri_vs_B"]
+    ui.finding(f"Kilitli doğrulamada {res['pay']} yeni listelenmiş BIST payının ilk iki yılındaki "
+               f"{fmt.num(res['tahmin'], 0)} tahminde %90'lık aralık {fmt.pct(res['kapsam_model']['90'], 1)} "
+               f"tuttu (hedef %90).")
+    ui.table(["Aralık", "Bu model", "Olgun paylardan ödünç şekil", "Oynaklıksız referans"],
+             [[f"%{k}", fmt.pct(res["kapsam_model"][str(k)], 1), fmt.pct(res["kapsam_A"][str(k)], 1),
+               fmt.pct(res["kapsam_B"][str(k)], 1)] for k in pr.BANDS])
+    ui.table(["Yaş (gözlem)", "%90 aralığın tutma oranı", "Tahmin"],
+             [[k, fmt.pct(x, 1) if x is not None else fmt.DASH, fmt.num(res["yas_dilimi_n"][k], 0)]
+              for k, x in res["yas_dilimi_kapsam90"].items()])
+    ui.note(f"Oynaklıksız referansa göre dağılım kazancı {fmt.pct(b['nokta'], 1, True)} "
+            f"({fmt.pct(b['alt'], 1, True)} … {fmt.pct(b['ust'], 1, True)}). Bu payın kendi geçmiş testi "
+            "henüz yapılamaz; canlı tahmin günlüğü yalnız olasılıksal v1 tahminlerini kaydeder.")
+    with st.expander("Sınırlar"):
+        ui.bullets([
+            "Doğrulama evreni bugün işlem gören paylardır: halka arzdan sonra kötü gidip borsadan çıkan paylar "
+            "yoktur (hayatta kalma yanlılığı).",
+            "Başka pazardan geçen ya da uzun işlem yasağından dönen paylar da 'yeni' görünebilir.",
+            "Halka arz sonrası tavan serileri gibi yönlü hareketler öngörülmez; model yalnız aralık verir.",
+            f"Protokol ve model, sonuçlardan önce commit {rep['kilit_commit'][:7]} ile kilitlendi.",
+        ])
 
 
 def history(v, bt: pr.Backtest | None) -> None:
@@ -192,10 +256,13 @@ def history(v, bt: pr.Backtest | None) -> None:
             ])
 
 
-def record(v, fc: pr.Forecast, bt: pr.Backtest | None) -> dict:
+def record(v, fc: pr.Forecast, bt: pr.Backtest | None, kind: str = "v1") -> dict:
     """Tahminin tekrar üretilebilir kaydı."""
-    where = scope(v.asset.symbol, fc.horizon, v.quality.price_basis, v.full["price"], v.res.is_demo)
-    return {"model": pr.coefficients()["ad"], "sembol": v.asset.symbol, "uretim_zamani_utc": fc.generated_at,
+    if kind == "genc":
+        where = Scope("Kısa geçmiş modeli: doğrulandı", "", False)
+    else:
+        where = scope(v.asset.symbol, fc.horizon, v.quality.price_basis, v.full["price"], v.res.is_demo)
+    return {"model": gp.AD if kind == "genc" else pr.coefficients()["ad"], "sembol": v.asset.symbol, "uretim_zamani_utc": fc.generated_at,
             "son_gozlem": f"{fc.last_date:%Y-%m-%d}", "son_fiyat": fc.last_price, "ufuk": fc.horizon,
             "hedef": f"ln(P_(t+{fc.horizon})/P_t), {v.quality.price_basis}", "kantiller": pr.TAUS.tolist(),
             "log_getiri": fc.returns().tolist(), "fiyat": fc.prices().tolist(),

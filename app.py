@@ -30,7 +30,7 @@ from finans_paneli.catalog import SOURCE_USER, Asset
 from finans_paneli.catalog_store import load_catalog, with_verification
 from finans_paneli.cleaning import (PRICE_ADJUSTED, PRICE_RAW, clean_fetched, new_close_available,
                                     slice_dates)
-from finans_paneli.data import DataService, describe_age
+from finans_paneli.data import DataService, describe_age, is_bist_share
 from finans_paneli.errors import FinansError
 from finans_paneli.evaluation import EvalConfig, InsufficientDataError, walk_forward
 from finans_paneli.features import base_features
@@ -39,7 +39,7 @@ from finans_paneli.search_service import (ONLINE_COOLDOWN, ONLINE_NOT_REQUESTED,
                                           ONLINE_SKIPPED_EXACT, ONLINE_UNAVAILABLE, SymbolSearchService)
 from finans_paneli.tda import MAX_WINDOW, PROFILES, TDAParams, rolling_tda_features
 from finans_paneli.ui import components as ui
-from finans_paneli import crosscheck, journal, kisa_gecmis, portfolio, risk
+from finans_paneli import crosscheck, genc_pay, journal, kisa_gecmis, portfolio, risk
 from finans_paneli.ui import fmt, forecast_view, glossary, portfolio_view, risk_view, views
 
 st.set_page_config(page_title="Finans Paneli", layout="wide", initial_sidebar_state="collapsed")
@@ -471,21 +471,29 @@ def get_tda(compute: bool) -> pd.DataFrame | None:
     return feats
 
 
-def get_forecast() -> tuple[probabilistic.Forecast | None, probabilistic.Backtest | None, str]:
-    """Olasılıksal tahmin hızlıdır (< 1 sn); yine de veri + ufuk değişmedikçe yeniden hesaplanmaz."""
+def get_forecast() -> tuple[probabilistic.Forecast | None, probabilistic.Backtest | None, str, str]:
+    """Olasılıksal tahmin hızlıdır (< 1 sn); yine de veri + ufuk değişmedikçe yeniden hesaplanmaz.
+
+    Dördüncü değer modeldir: ``v1`` ya da kısa geçmişli BIST payında ``genc`` (genc-pay-v1)."""
     store_key = (res.provider, res.symbol, str(res.fetched_at), str(end), basis, horizon)
-    store = ss.setdefault("forecast_store", {})
+    store = ss.setdefault("forecast_store4", {})
     if store_key not in store:
         kisa = kisa_gecmis.message(history.index, horizon, view.ppy)
         try:
-            if kisa:
+            if kisa and genc_pay.applies(len(history), horizon, is_bist_share(asset) and not res.is_demo):
+                try:
+                    value = (genc_pay.forecast(history, horizon, view.ppy), None, kisa, "genc")
+                except probabilistic.NotEnoughHistoryError as exc:
+                    raise probabilistic.NotEnoughHistoryError(f"{kisa} {exc}") from exc
+            elif kisa:
                 raise probabilistic.NotEnoughHistoryError(kisa)
-            value = (probabilistic.forecast(history, horizon, view.ppy),
-                     probabilistic.backtest(history, horizon), "")
+            else:
+                value = (probabilistic.forecast(history, horizon, view.ppy),
+                         probabilistic.backtest(history, horizon), "", "v1")
         except probabilistic.NotEnoughHistoryError as exc:
-            value = (None, None, str(exc))
-        bounded_put("forecast_store", store_key, value, 6)
-    return ss.forecast_store[store_key]
+            value = (None, None, str(exc), "v1")
+        bounded_put("forecast_store4", store_key, value, 6)
+    return ss.forecast_store4[store_key]
 
 
 def journal_step(fc: probabilistic.Forecast):
@@ -597,15 +605,18 @@ tab_forecast, tab_risk, tab_pf, tab_price, tab_stats, tab_tda, tab_data, tab_ter
 
 if tab_forecast.open:
     with tab_forecast:
-        fc, bt, why = get_forecast()
+        fc, bt, why, kind = get_forecast()
         if end < today - timedelta(days=5):
             st.info(f"Bitiş tarihi bugünden önce; tahmin {fmt.day(view.last_obs)} itibarıyladır.")
-        forecast_view.forecast(view, fc, why)
+        forecast_view.forecast(view, fc, why, kind)
         if fc is not None:
-            forecast_view.history(view, bt)
-            forecast_view.journal_section(view, fc, *journal_step(fc))
+            if kind == "genc":
+                forecast_view.young_history(view)       # günlük yalnız doğrulanmış v1 tahminlerini kaydeder
+            else:
+                forecast_view.history(view, bt)
+                forecast_view.journal_section(view, fc, *journal_step(fc))
             st.download_button("Tahmin kaydı (JSON)", mime="application/json", key="forecast_record",
-                               data=json.dumps(forecast_view.record(view, fc, bt), ensure_ascii=False,
+                               data=json.dumps(forecast_view.record(view, fc, bt, kind), ensure_ascii=False,
                                                indent=1).encode("utf-8"),
                                file_name=f"tahmin_{res.symbol}_h{horizon}.json")
 

@@ -310,6 +310,13 @@ Panelin ana tahmini fiyat aralığıdır (%50/80/90); düğmesiz ve bir saniyeni
 Model kilitlendikten sonra 90 görülmemiş varlıkta doğrulandı: çalkantılı dönemde %90 aralığın tutma oranı (5 gün) %81,9 → %90,3.
 Yöntem, kanıt, sınırlar ve kaynaklar: [docs/TAHMIN_YONTEMI.md](docs/TAHMIN_YONTEMI.md).
 
+**Kısa geçmişli BIST payları (genc-pay-v1).** v1 en az 2·250 + h gözlem ister (~2 yıl); yeni halka arzda
+panel bunun nedenini ve tahminin en erken ne zaman mümkün olacağını yazar. 21 gözlemden sonra kısa geçmiş
+modeli devreye girer: σ payın kendi EWMA'sı, aralığın şekli başka yeni payların ilk 504 gözlemindeki
+hatalardan. Sonuçlardan önce kilitlendi (`437ea1a`), 356 yeni payın ~146 bin tahmininde doğrulandı
+(`5111bbf`): 1 ve 5 günde kabul (%90 aralık %89,8 tuttu), 20 günde kabul edilmedi ve gösterilmez. Ayrıntı:
+[docs/TAHMIN_YONTEMI.md](docs/TAHMIN_YONTEMI.md#kısa-geçmişli-bist-payları-genc-pay-v1).
+
 Referans / AR(p) / ML / ML+TDA karşılaştırması Tahmin sekmesinde ayrı düğmededir. Aşağıdaki "Yöntem" ve
 "Sabit değerlendirme sonuçları" bölümleri o karşılaştırmayı anlatır.
 

@@ -74,6 +74,32 @@ uv run python scripts/confirm_forecast.py evaluate
 
 Model değişirse (v2) bu sonuç geçersizdir: yeni protokol ve görülmemiş veri gerekir. En temiz sınav 22.11.2026'dan sonra oluşacak fiyatlardır. `tests/test_forecast_scope.py` kilitli dosyaların değişmesini engeller.
 
+## Kısa geçmişli BIST payları (genc-pay-v1)
+
+v1, aralığın şeklini payın kendi ~500 günlük geçmiş hatalarından öğrenir; yeni halka arzda bu yoktur.
+genc-pay-v1 şekli başka yeni payların ilk iki yılından ödünç alır, düzeyi payın kendisinden:
+
+* σ²_t = EWMA(0,94) r² (v1 ile aynı, en az 20 gözlem); z = ln(P_{t+h}/P_t) / (σ_t √h).
+* q_τ = σ_t √h · Q_τ(havuz). Havuz: 2010'dan sonra listelenmiş payların ilk 504 gözlemindeki z'ler, son
+  5 yıl; doğrulamada her ay başı yalnız sonucu bilinenlerle güncellendi, panelde son hali dondurulmuştur.
+* Kapsam: BIST payı, 21 ≤ gözlem < 2·250 + h. Daha uzun geçmişte v1 devralır.
+
+**Doğrulama** (`config/protokol_genc_pay_v1.json`, kilit `437ea1a`, sonuç `5111bbf`): İş Yatırım'ın bugünkü
+629 payı; 434'ü yeni listelenmiş, veri hatalı 8 pay dışlandı. 2015–2026'da 356 payın ilk iki yılındaki
+~146 bin tahmin. Referans: aynı genç havuzun ham getiri kantilleri (payın kendi oynaklığı yok).
+
+| Ufuk | Referansa göre beceri (Bonferroni %99,2 aralık) | %90 kapsam | Kabul |
+|---|---|---:|---|
+| 1 gün | +%2,38 (+1,87 … +3,01) | 89,8 | evet |
+| 5 gün | +%1,65 (+1,09 … +2,36) | 89,8 | evet |
+| 20 gün | +%0,72 (−0,39 … +1,93) | 89,8 | hayır: panel göstermez |
+
+Yaş dilimlerinde (20–59, 60–249, 250+ gözlem) %90 kapsam 89,4–92,2. Yaşa göre eşleştirme, olgun
+paylardan ödünç alınan şekle göre anlamlı katkı vermedi (H2); protokol gereği model değiştirilmedi.
+Sınırlar: bugün işlem gören paylar (borsadan çıkanlar yok), başka pazardan geçen pay da "yeni" görünebilir,
+tavan serileri gibi yönlü hareketler öngörülmez, ara adımlar (h ≠ 1, 5, 20) ayrı doğrulanmadı.
+Yeniden üretim: `uv run python scripts/genc_pay.py evren | indir | envanter | dogrula`.
+
 ## Kaynaklar ve ne kadar okundukları
 
 Literatürün tamamı değildir; ana çalışmalar ve karşı kanıtlarıdır. Çoğu tam metin okunmadı:
