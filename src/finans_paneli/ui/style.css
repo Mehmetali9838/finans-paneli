@@ -427,3 +427,15 @@ table.fp-table tbody tr { transition: background .15s; }
   .fp-hero h1 { font-size: 24px; line-height: 30px; }
   .fp-i-pop { position: fixed; left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; }
 }
+
+/* --- Senaryo kartları (tahmin) --- */
+.fp-scns { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.fp-card.fp-scn { padding: 12px 14px; border-top-width: 3px; }
+.fp-scn-down { border-top-color: var(--fp-down); }
+.fp-scn-up { border-top-color: var(--fp-up); }
+.fp-scn-mid { border-top-color: var(--fp-accent); }
+.fp-scn-t { color: var(--fp-ink-2); font-size: 12.5px; line-height: 18px; }
+.fp-scn-v { margin-top: 4px; color: var(--fp-ink); font-size: 22px; font-weight: 600; line-height: 28px;
+  font-variant-numeric: tabular-nums; animation: fp-pop .45s var(--fp-ease) both; }
+.fp-scn-s { margin-top: 2px; color: var(--fp-ink-3); font-size: 12px; line-height: 17px; }
+.fp-facts dt details.fp-i > summary { width: 15px; height: 15px; font-size: 9.5px; }

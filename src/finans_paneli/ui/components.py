@@ -47,8 +47,10 @@ def table(headers: Sequence[str], rows: Iterable[Sequence], caption: str = "", t
     st.html(f'<table class="{cls}">{cap}<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>')
 
 
-def facts(items: Iterable[tuple[str, str]]) -> None:
-    cells = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in items)
+def facts(items: Iterable[tuple]) -> None:
+    """(etiket, değer) ya da (etiket, değer, ⓘ HTML'i: ``info_html`` çıktısı, güvenilir)."""
+    cells = "".join(f"<div><dt>{esc(it[0])}{it[2] if len(it) > 2 else ''}</dt><dd>{esc(it[1])}</dd></div>"
+                    for it in items)
     st.html(f'<dl class="fp-facts">{cells}</dl>')
 
 
@@ -87,8 +89,8 @@ def market_row(name: str, detail: str, price: str, unit: str, change: float | No
             f'<div class="fp-market-date">{esc(date)}</div></div>')
 
 
-def headline(label: str, value: str, unit: str) -> None:
-    st.html(f'<div class="fp-headline"><span>{esc(label)}</span>'
+def headline(label: str, value: str, unit: str, info: str = "") -> None:
+    st.html(f'<div class="fp-headline"><span>{esc(label)}{info}</span>'
             f'<strong data-field="interval90">{esc(value)}</strong><em>{esc(unit)}</em></div>')
 
 
@@ -221,3 +223,13 @@ def market_card(i: int, name: str, symbol: str, kind: str, price: str, unit: str
             f'<div class="fp-mc-price">{esc(price)}<small>{esc(unit)}</small></div>'
             f'{sparkline(spark, up, delay_ms=60 * i)}'
             f'<div class="fp-mc-foot"><span>Son 3 ay</span><span>{esc(date)}</span></div></div>')
+
+
+def scenarios(items: Sequence[tuple[str, str, str, str, str]]) -> None:
+    """Senaryo kartları: (başlık, değer, alt satır, ⓘ HTML'i, ton: up/down/mid)."""
+    out = []
+    for i, (title, value, sub, info, tone) in enumerate(items):
+        out.append(f'<div class="fp-card fp-scn fp-scn-{esc(tone)} fp-anim" style="--i:{i}">'
+                   f'<div class="fp-scn-t">{esc(title)}{info}</div><div class="fp-scn-v">{esc(value)}</div>'
+                   f'<div class="fp-scn-s">{esc(sub)}</div></div>')
+    st.html(f'<div class="fp-grid fp-scns">{"".join(out)}</div>')

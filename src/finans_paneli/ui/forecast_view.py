@@ -20,6 +20,7 @@ from .. import genc_pay as gp
 from .. import probabilistic as pr
 from ..cleaning import PRICE_ADJUSTED
 from . import components as ui
+from . import explain as ex
 from . import fmt
 
 REPORT = (Path(__file__).resolve().parents[3] / "reports"
@@ -104,9 +105,9 @@ def forecast(v, fc: pr.Forecast | None, error: str = "", kind: str = "v1") -> No
     where = scope(v.asset.symbol, h, v.quality.price_basis, v.full["price"], v.res.is_demo)
     ui.facts([("Son gözlem", fmt.day(fc.last_date)),
               ("Son fiyat", f"{fmt.num(fc.last_price, d)} {v.currency}"),
-              ("Oynaklık", f"Uzun dönemin {fmt.num(fc.state)} katı"),
-              ("Veri durumu", v.data_state[0]),
-              ("Doğrulama", where.label),
+              ("Oynaklık", f"Uzun dönemin {fmt.num(fc.state)} katı", ex.state(fc.state)),
+              ("Veri durumu", v.data_state[0], ex.data_state(v.data_state[0])),
+              ("Doğrulama", where.label, ex.validation_status(where.label, where.detail)),
               ("Üretim zamanı", fmt.stamp(fc.generated_at))])
     if where.warn:
         st.warning(f"{where.label}: {where.detail}")
@@ -121,21 +122,38 @@ def forecast(v, fc: pr.Forecast | None, error: str = "", kind: str = "v1") -> No
 
 
 def _fan(v, fc: pr.Forecast) -> None:
-    h, d, p, r = fc.horizon, v.decimals, fc.prices(), (np.exp(fc.returns()) - 1) * 100
+    h, d, cur, p, r = fc.horizon, v.decimals, v.currency, fc.prices(), (np.exp(fc.returns()) - 1) * 100
+    name = v.asset.name
     lo, hi = pr.BANDS[90]
+    ui.lesson("Bu bölüm ne anlatıyor?",
+              f"Önümüzdeki {h} işlem gününde fiyatın hangi aralıkta kalabileceğini olasılıklarıyla gösterir. "
+              "Yön tahmini yapmaz: “yükselir” ya da “düşer” demez, ne kadar oynayabileceğini söyler.",
+              f"{name} bugün {fmt.num(fc.last_price, d)} {cur}. {h} gün sonra %90 olasılıkla "
+              f"{fmt.num(p[lo], d)}–{fmt.num(p[hi], d)} {cur}: 10 benzer durumun yaklaşık 9'unda fiyat bu "
+              "aralıkta kalır.", icon="◔")
     ui.headline(f"{h} işlem günü sonra %90 olasılık aralığı", f"{fmt.num(p[lo], d)} – {fmt.num(p[hi], d)}",
-                v.currency)
+                cur, ex.interval(name, fc, d, cur))
+    ui.scenarios([
+        ("Kötü senaryo · %5", f"{fmt.num(p[lo], d)} {cur}", f"{fmt.pct(r[lo], 1, True)} · 20 durumdan 1'inde daha aşağı",
+         ex.scenario("down", name, fc, d, cur), "down"),
+        ("Orta değer", f"{fmt.num(p[pr.MEDIAN], d)} {cur}", f"{fmt.pct(r[pr.MEDIAN], 1, True)} · yön tahmini değildir",
+         ex.scenario("mid", name, fc, d, cur), "mid"),
+        ("İyi senaryo · %95", f"{fmt.num(p[hi], d)} {cur}", f"{fmt.pct(r[hi], 1, True)} · 20 durumdan 1'inde daha yukarı",
+         ex.scenario("up", name, fc, d, cur), "up"),
+    ])
     chart, ranges = st.columns([3, 2], gap="medium")
-    with chart:
+    with chart, st.container(key="reveal_fan"):
         st.plotly_chart(charts.fan_chart(v.full["price"], fc, d), width="stretch", theme=None,
                         config=charts.CONFIG, key="fan")
     with ranges:
+        plain = {50: "2 durumdan 1'inde", 80: "5 durumdan 4'ünde", 90: "10 durumdan 9'unda"}
         rows = [[f"%{level}", f"{fmt.num(p[a], d)} – {fmt.num(p[b], d)}",
-                 f"{fmt.pct(r[a], 1, True)} / {fmt.pct(r[b], 1, True)}"]
+                 f"{fmt.pct(r[a], 1, True)} / {fmt.pct(r[b], 1, True)}", plain[level]]
                 for level, (a, b) in pr.BANDS.items()]
-        rows.append(["Orta değer", fmt.num(p[pr.MEDIAN], d), fmt.pct(r[pr.MEDIAN], 1, True)])
-        ui.table(["Olasılık", f"Fiyat ({v.currency})", "Getiri"], rows)
-        ui.note("Orta değer bir yön tahmini değildir: yön öngörüsünde beceri bulunamadı.")
+        rows.append(["Orta değer", fmt.num(p[pr.MEDIAN], d), fmt.pct(r[pr.MEDIAN], 1, True), "yarı yarıya"])
+        ui.table(["Olasılık", f"Fiyat ({cur})", "Getiri", "Ne demek"], rows)
+        ui.note("Grafikte koyu bant %50, açılan bantlar %80 ve %90 aralıktır; kesikli çizgi orta değerdir. "
+                "Orta değer bir yön tahmini değildir: yön öngörüsünde beceri bulunamadı.")
 
 
 def young_forecast(v, fc: pr.Forecast, why: str) -> None:
@@ -147,7 +165,7 @@ def young_forecast(v, fc: pr.Forecast, why: str) -> None:
     d, h = v.decimals, fc.horizon
     ui.facts([("Son gözlem", fmt.day(fc.last_date)),
               ("Son fiyat", f"{fmt.num(fc.last_price, d)} {v.currency}"),
-              ("Oynaklık (yıllık)", fmt.pct(fc.annual_vol * 100, 1)),
+              ("Oynaklık (yıllık)", fmt.pct(fc.annual_vol * 100, 1), ex.annual_vol(fc.annual_vol, v.asset.name)),
               ("Gözlem", fmt.num(len(v.full), 0)),
               ("Doğrulama", "Kısa geçmiş modeli: doğrulandı"),
               ("Üretim zamanı", fmt.stamp(fc.generated_at))])
@@ -203,6 +221,13 @@ def history(v, bt: pr.Backtest | None) -> None:
                     "Riski olduğundan düşük gösterir.")
         else:
             text = f"%90'lık aralık bu varlıkta {fmt.pct(c90, 1)} tuttu ({period}, {bt.n} tahmin)."
+        hit = int(round(c90 / 100 * bt.n))
+        ui.lesson("Bu bölüm ne anlatıyor?",
+                  "Model geçmişte, her gün yalnızca o güne kadarki veriyle tahmin verseydi aralıklar ne sıklıkla "
+                  "tutardı? Hedef %90'lık aralığın gerçekten 10 durumun 9'unda tutmasıdır.",
+                  f"{v.asset.name}: {fmt.day(bt.start)} – {fmt.day(bt.end)} arasındaki {fmt.num(bt.n, 0)} tahminden "
+                  f"{fmt.num(hit, 0)} tanesinde fiyat %90 aralığın içinde kaldı ({fmt.pct(c90, 1)}).", icon="↺")
+        ui.section("Sonuç", info=ex.coverage(c90, bt.n, hit))
         ui.finding(text)
 
     if res:
@@ -211,6 +236,7 @@ def history(v, bt: pr.Backtest | None) -> None:
                  [[f"%{k}", own(k), fmt.pct(res["kapsam_yeni"][str(k)], 1),
                    fmt.pct(res["kapsam_eski"][str(k)], 1)] for k in pr.BANDS])
         names = ("Sakin piyasa", "Normal piyasa", "Çalkantılı piyasa")
+        ui.section("Piyasa durumuna göre", "Riskin yükseldiği anda aralık da genişliyor mu?", info=ex.regimes())
         ui.table(["%90 aralığın tutma oranı", "Bu model", "Önceki yöntem", "Sabit genişlikli referans"],
                  [[n, fmt.pct(a, 1), fmt.pct(b, 1), fmt.pct(c, 1)]
                   for n, a, b, c in zip(names, res["rejim90_yeni"], res["rejim90_eski"], res["rejim90_ref"])])
@@ -221,12 +247,14 @@ def history(v, bt: pr.Backtest | None) -> None:
         t = bt.table
         ui.note(f"Her gün o günkü veriyle verilen %80 ve %90 aralık ile {bt.horizon} gün sonra gerçekleşen "
                 "getiri (%). Turuncu noktalar %90 aralığın dışında kalanlardır.")
-        st.plotly_chart(charts.band_history(t), width="stretch", theme=None, config=charts.CONFIG,
-                        key="band_history")
+        with st.container(key="reveal_bands"):
+            st.plotly_chart(charts.band_history(t), width="stretch", theme=None, config=charts.CONFIG,
+                            key="band_history")
+        err = ex.median_error(bt.median_mae, bt.naive_mae)
         ui.facts([("Test dönemi", f"{fmt.day(bt.start)} – {fmt.day(bt.end)}"),
                   ("Tahmin sayısı", fmt.num(bt.n, 0)),
-                  ("Dağılım kazancı", fmt.pct(bt.skill, 1, True)),
-                  ("Orta değer hatası", fmt.num(bt.median_mae, 3)),
+                  ("Dağılım kazancı", fmt.pct(bt.skill, 1, True), ex.skill(bt.skill)),
+                  ("Orta değer hatası", fmt.num(bt.median_mae, 3), err),
                   ("Değişim yok hatası", fmt.num(bt.naive_mae, 3))])
         ui.note("Dağılım kazancı: sabit genişlikli referansa göre pinball kaybındaki azalma. Orta değerin "
                 "hatası “fiyat değişmez” varsayımıyla pratikte aynıdır: bu model fiyatı değil riski öngörür.")
@@ -276,8 +304,12 @@ def journal_section(v, fc: pr.Forecast | None, status: str, df: pd.DataFrame, ev
                     chain: tuple[bool, int, str]) -> None:
     from .. import journal as jr
     st.subheader("Canlı tahmin günlüğü")
-    ui.note("Geçmiş test, modelin geçmişte nasıl çalışacağını gösterir. Günlük ise tahmini sonuç belli olmadan "
-            "kaydeder ve vadesi dolunca gerçekleşenle puanlar. Gerçek başarının dürüst ölçüsü budur.")
+    ui.lesson("Bu bölüm ne anlatıyor?",
+              "Geçmiş test, modelin geçmişte nasıl çalışacağını gösterir. Günlük ise tahmini sonuç belli olmadan "
+              "kaydeder ve vadesi dolunca gerçekleşenle puanlar. Gerçek başarının dürüst ölçüsü budur.",
+              f"Bugün verilen {v.horizon} günlük tahmin kaydedilir; {v.horizon} işlem günü sonra fiyatın %90 "
+              "aralığa girip girmediği işaretlenir. Kayıtlar zincirlenir, sonradan değiştirilemez.", icon="≡")
+    ui.section("Kayıtlar", info=ex.journal())
     if status:
         ui.note(status)
     ok, n_rows, bad = chain
