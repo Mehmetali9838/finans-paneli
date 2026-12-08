@@ -39,9 +39,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/catalog.py": {
-    "mtime": 1795352502.506036,
-    "seen": 1795354482.3508217,
-    "ast_hash": "30ee066dd02f247c7c0fab7f0e68815d",
+    "mtime": 1796746946.8769665,
+    "seen": 1796747383.9675243,
+    "ast_hash": "6696958bb8071463b8efd36667c46915",
     "semantic_hash": ""
   },
   "src/finans_paneli/cleaning.py": {
@@ -111,9 +111,9 @@
     "semantic_hash": ""
   },
   "app.py": {
-    "mtime": 1796728946.0781417,
-    "seen": 1796729161.8227203,
-    "ast_hash": "74cd602a0f27c627b2729829f25e3d96",
+    "mtime": 1796747191.2549503,
+    "seen": 1796747383.9675243,
+    "ast_hash": "9096d843873f2c110549ffe040b9e836",
     "semantic_hash": ""
   },
   "src/finans_paneli/charts.py": {
@@ -219,9 +219,9 @@
     "semantic_hash": ""
   },
   "tests/test_symbol_resolution.py": {
-    "mtime": 1795260022.7041261,
-    "seen": 1795260338.897761,
-    "ast_hash": "5a1b60b2557e861af396826d67b16048",
+    "mtime": 1796746944.5661654,
+    "seen": 1796747383.9675243,
+    "ast_hash": "0336df6f56d90ee8fd8ab713fb93a80f",
     "semantic_hash": ""
   },
   "GRAPHIFY_LOG.md": {
@@ -351,9 +351,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/probabilistic.py": {
-    "mtime": 1795353342.5036385,
-    "seen": 1795354482.3508217,
-    "ast_hash": "67fa8258ce1cdfb55f14618984811c44",
+    "mtime": 1796747174.604499,
+    "seen": 1796747383.9675243,
+    "ast_hash": "5939994475c6dd926560653de7cfc475",
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/forecast_view.py": {
@@ -381,9 +381,9 @@
     "semantic_hash": ""
   },
   "tests/test_probabilistic.py": {
-    "mtime": 1795353323.5448773,
-    "seen": 1795354482.3508217,
-    "ast_hash": "39eec61a4c26c68ab8778ffc8cd59364",
+    "mtime": 1796747191.2549503,
+    "seen": 1796747383.9675243,
+    "ast_hash": "4112c2b271a071c940683f853131bdfe",
     "semantic_hash": ""
   },
   "tests/test_report_safety.py": {
@@ -504,6 +504,18 @@
     "mtime": 1796727703.1340122,
     "seen": 1796728058.1468782,
     "ast_hash": "892983c13fe61025adbbf1d0b14c1f38",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/kisa_gecmis.py": {
+    "mtime": 1796747191.1131568,
+    "seen": 1796747383.9675243,
+    "ast_hash": "b9821bb6bb9dc6903cbef59a7fcbf1d6",
+    "semantic_hash": ""
+  },
+  "tests/test_kisa_gecmis.py": {
+    "mtime": 1796747191.2564313,
+    "seen": 1796747383.9675243,
+    "ast_hash": "269c6d55a550b2cdc4b9567b558e3471",
     "semantic_hash": ""
   }
 }

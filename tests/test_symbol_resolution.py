@@ -41,7 +41,8 @@ def test_direct_symbol_does_not_blindly_append_is():
     assert [m.asset.symbol for m in r.direct] == ["XYZ.L"]      # son ekli girdiye .IS eklenmez
     r2 = resolve("ABCD")
     syms = [m.asset.symbol for m in r2.direct]
-    assert syms[0] == "ABCD" and "ABCD.IS" in syms              # .IS yalnızca ayrı aday
+    assert syms == ["ABCD.IS", "ABCD"]                          # .IS ayrı aday ve önce gelir (BIST payı)
+    assert "eksiz" in r2.direct[1].asset.name                   # eksiz aday ne olduğunu söyler
     assert r2.auto_selectable is None                           # kullanıcı seçmeli
 
 

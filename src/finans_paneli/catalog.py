@@ -189,23 +189,27 @@ def direct_symbol_candidates(query: str, known: set[str]) -> list[Match]:
     """Katalogda olmayan, sembole benzeyen girdi için DOĞRULANMAMIŞ adaylar.
 
     Girdi aynen aday olur. Son eki olmayan 3–6 harfli girdi için ayrıca "Borsa İstanbul adayı"
-    (``.IS``) önerilir — körlemesine eklenmez, kullanıcı seçer ve fiyat çekilince borsa/tür
-    sağlayıcı meta verisiyle doğrulanır.
+    (``.IS``) önerilir ve listede ÖNCE gelir: Yahoo'da BIST payları yalnızca ``.IS`` ekiyle bulunur, eksiz
+    hali (ör. BETAE) 404 verir. Eksiz aday ABD payı gibi semboller için altta kalır. Hiçbiri körlemesine
+    seçilmez; kullanıcı seçer ve fiyat çekilince borsa/tür sağlayıcı meta verisiyle doğrulanır.
     """
     q = query.strip()
     if not looks_like_symbol(q):
         return []
     sym = q.upper()
     out = []
-    if sym not in known:
-        out.append(Match(Asset(sym, f"{sym} (doğrulanmamış sembol)", BILINMIYOR, BILINMIYOR,
-                               BILINMIYOR, BILINMIYOR, source=SOURCE_USER,
-                               calendar="sağlayıcı verisindeki işlem günleri"), KIND_DIRECT, 10))
-    if re.fullmatch(r"[A-Za-z]{3,6}", q) and f"{sym}.IS" not in known:
-        out.append(Match(Asset(f"{sym}.IS", f"{sym}.IS (Borsa İstanbul adayı, doğrulanmamış)",
+    bist = re.fullmatch(r"[A-Za-z]{3,6}", q) is not None
+    if bist and f"{sym}.IS" not in known:
+        out.append(Match(Asset(f"{sym}.IS", f"{sym}.IS (Borsa İstanbul payıysa bunu seçin; doğrulanmamış)",
                                BILINMIYOR, "Borsa İstanbul (doğrulanmamış)", "Türkiye (doğrulanmamış)",
                                BILINMIYOR, source=SOURCE_USER, market="BIST", provider_exchange="IST",
-                               calendar="sağlayıcı verisindeki işlem günleri"), KIND_DIRECT, 9))
+                               calendar="sağlayıcı verisindeki işlem günleri"), KIND_DIRECT, 10))
+    if sym not in known:
+        name = (f"{sym} (eksiz sembol, ör. ABD payı; doğrulanmamış)" if bist
+                else f"{sym} (doğrulanmamış sembol)")
+        out.append(Match(Asset(sym, name, BILINMIYOR, BILINMIYOR,
+                               BILINMIYOR, BILINMIYOR, source=SOURCE_USER,
+                               calendar="sağlayıcı verisindeki işlem günleri"), KIND_DIRECT, 9 if bist else 10))
     return out
 
 

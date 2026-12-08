@@ -39,7 +39,7 @@ from finans_paneli.search_service import (ONLINE_COOLDOWN, ONLINE_NOT_REQUESTED,
                                           ONLINE_SKIPPED_EXACT, ONLINE_UNAVAILABLE, SymbolSearchService)
 from finans_paneli.tda import MAX_WINDOW, PROFILES, TDAParams, rolling_tda_features
 from finans_paneli.ui import components as ui
-from finans_paneli import crosscheck, journal, portfolio, risk
+from finans_paneli import crosscheck, journal, kisa_gecmis, portfolio, risk
 from finans_paneli.ui import fmt, forecast_view, glossary, portfolio_view, risk_view, views
 
 st.set_page_config(page_title="Finans Paneli", layout="wide", initial_sidebar_state="collapsed")
@@ -476,7 +476,10 @@ def get_forecast() -> tuple[probabilistic.Forecast | None, probabilistic.Backtes
     store_key = (res.provider, res.symbol, str(res.fetched_at), str(end), basis, horizon)
     store = ss.setdefault("forecast_store", {})
     if store_key not in store:
+        kisa = kisa_gecmis.message(history.index, horizon, view.ppy)
         try:
+            if kisa:
+                raise probabilistic.NotEnoughHistoryError(kisa)
             value = (probabilistic.forecast(history, horizon, view.ppy),
                      probabilistic.backtest(history, horizon), "")
         except probabilistic.NotEnoughHistoryError as exc:
