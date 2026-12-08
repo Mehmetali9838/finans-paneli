@@ -300,6 +300,27 @@ Yöntem, kanıt, sınırlar ve kaynaklar: [docs/TAHMIN_YONTEMI.md](docs/TAHMIN_Y
 Referans / AR(p) / ML / ML+TDA karşılaştırması Tahmin sekmesinde ayrı düğmededir. Aşağıdaki "Yöntem" ve
 "Sabit değerlendirme sonuçları" bölümleri o karşılaştırmayı anlatır.
 
+## Canlı tahmin günlüğü
+
+Geçmiş test, modelin geçmişte nasıl çalışacağını ölçer. Günlük ise tahmini **üretildiği anda** kaydeder ve
+vadesi dolunca gerçekleşenle puanlar (`src/finans_paneli/journal.py`, Tahmin sekmesinin altında).
+
+* **Kayıt:** Tahmin sekmesinde gösterilen her canlı tahmin otomatik yazılır. Anahtar (sembol, fiyat türü,
+  ufuk, köken günü); aynı anahtar ikinci kez yazılmaz, ilk kayıt geçerlidir. Satırda kayıt zamanı, köken
+  fiyatı, 19 kantil, koşulsuz dağılımın kantilleri (beceri referansı), veri kaynağı ve kalite notu bulunur.
+* **Canlı sayılmayan tahmin yazılmaz:** demo veri, eski veri, 4 günden eski son gözlem ya da geçmişe
+  çekilmiş bitiş tarihi. Bu durumlarda sonucun bir kısmı zaten gerçekleşmiş olur.
+* **Değiştirilemezlik:** `ozet_n = SHA256(ozet_{n−1} + satır)`. Geriye dönük her düzeltme zinciri bozar ve
+  panel bunu gösterir.
+* **Puanlama:** köken gününden sonra seride h gözlem oluşunca y = ln(P_{t+h}/P_t). Hesaplanan ölçüler:
+  pinball kaybı (19 kantil), koşulsuz dağılıma göre beceri, %50/%80/%90 kapsamı (binom testi) ve PIT
+  dağılımı. Ardışık günlerin vadeleri üst üste biner; isabetler bağımsız olmadığı için binom p iyimserdir.
+* **Dosyalar:** `data/journal/tahminler.jsonl` (yalnız eklenir) ve `puanlar.jsonl`. Dizin git dışındadır;
+  `FINANS_JOURNAL_DIR` ile değiştirilebilir.
+* **Panel açılmadan güncelleme:** `uv run python scripts/journal_update.py [--assets ...] [--horizons 1 5 20]`.
+  İzleme listesi için bugünkü tahmini yazar ve vadesi dolanları puanlar. Her iş günü kapanıştan sonra bir kez
+  çalıştırmak yeterlidir (ör. Windows Görev Zamanlayıcı).
+
 ## Risk sekmesi ve Sözlük
 
 Risk sekmesi (`src/finans_paneli/risk.py`, görünüm `ui/risk_view.py`) seçili varlığın tüm geçmişiyle, ~1–3 sn'de:

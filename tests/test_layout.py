@@ -68,9 +68,10 @@ def test_every_table_cell_has_a_label_for_narrow_screens(full_page):
     assert len(cells) > 40 and all('data-label="' in c for c in cells)
 
 
-def test_result_screen_keeps_four_sections_in_order(full_page):
-    assert [s.value for s in full_page.subheader][:4] == [
-        "Tahmin", "Geçmiş test başarısı", "TDA'nın ölçülen katkısı", "Veri ve model sınırlamaları"]
+def test_result_screen_keeps_sections_in_order(full_page):
+    assert [s.value for s in full_page.subheader][:5] == [
+        "Tahmin", "Geçmiş test başarısı", "Canlı tahmin günlüğü", "TDA'nın ölçülen katkısı",
+        "Veri ve model sınırlamaları"]
 
 
 def test_scientific_disclosures_survive_redesign(full_page):

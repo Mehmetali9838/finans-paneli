@@ -202,3 +202,65 @@ def record(v, fc: pr.Forecast, bt: pr.Backtest | None) -> dict:
             "kaynak": v.res.provider_label, "cekilme_zamani": v.res.fetched_at.isoformat(),
             "eski_veri": bool(v.res.is_stale), "dogrulama_durumu": where.label,
             "gecmis_kapsam": bt.coverage if bt else None}
+
+
+# ----------------------------------------------------------------- canlı tahmin günlüğü
+def journal_section(v, fc: pr.Forecast | None, status: str, df: pd.DataFrame, everything: pd.DataFrame,
+                    chain: tuple[bool, int, str]) -> None:
+    from .. import journal as jr
+    st.subheader("Canlı tahmin günlüğü")
+    ui.note("Geçmiş test, modelin geçmişte nasıl çalışacağını gösterir. Günlük ise tahmini sonuç belli olmadan "
+            "kaydeder ve vadesi dolunca gerçekleşenle puanlar. Gerçek başarının dürüst ölçüsü budur.")
+    if status:
+        ui.note(status)
+    ok, n_rows, bad = chain
+    if not ok:
+        st.error(f"Günlük zinciri bozuk: {bad} kimlikli satır ya da öncesi sonradan değiştirilmiş. "
+                 "Bu günlüğün sonuçlarına güvenmeyin.")
+    s = jr.summarize(df)
+    if s.n_total == 0:
+        return
+    ui.facts([("Bu varlıkta kayıt", fmt.num(s.n_total, 0)), ("Puanlanan", fmt.num(s.n_scored, 0)),
+              ("Vadesi bekleyen", fmt.num(s.n_pending, 0)),
+              ("Koşulsuz dağılıma göre beceri", fmt.pct(s.skill, 1, signed=True) if s.skill is not None else fmt.DASH)])
+    if s.n_scored:
+        hit90, n, _ = s.coverage[90]
+        ui.finding(f"Günlükte vadesi dolan {n} tahminin {hit90}'inde gerçekleşen değer %90'lık aralığın içinde kaldı "
+                   f"({fmt.pct(hit90 / n * 100, 0)}; hedef %90).")
+        ui.table(["Aralık", "Beklenen", "Gerçekleşen", "İsabet / tahmin", "Binom p"],
+                 [[f"%{lv}", fmt.pct(lv, 0), fmt.pct(h / max(m, 1) * 100, 1), f"{h} / {m}", fmt.num(p, 3)]
+                  for lv, (h, m, p) in s.coverage.items()])
+        ui.note("p < 0,05: aralıklar bu varlıkta beklenenden belirgin dar ya da geniş. Ardışık günlerin vadeleri üst "
+                f"üste bindiği için isabetler bağımsız değildir; p değeri iyimserdir. PIT dağılımı (5 dilim, iyi "
+                f"kalibrasyonda eşit): {' · '.join(str(x) for x in s.pit_hist)}.")
+    else:
+        first = pd.to_datetime(df["koken"]).min() + pd.offsets.BDay(int(df["ufuk"].min()))
+        ui.note(f"Henüz vadesi dolan tahmin yok; ilk puan yaklaşık {fmt.day(first)} sonrasında.")
+    with st.expander(f"Kayıtlar (son {min(len(df), 30)} / {len(df)})"):
+        rows = []
+        for _, e in df.sort_values("kayit_utc").iloc[::-1].iloc[:30].iterrows():
+            q = np.asarray(e["kantiller"], float)
+            lo, hi = pr.BANDS[90]
+            band = f"{fmt.num(e['koken_fiyat'] * np.exp(q[lo]), v.decimals)} – {fmt.num(e['koken_fiyat'] * np.exp(q[hi]), v.decimals)}"
+            scored = e.get("durum") == "puanlandı"
+            rows.append([f"{pd.Timestamp(e['kayit_utc']).tz_convert('Europe/Istanbul'):%d.%m.%Y %H:%M}", fmt.localize_dates(e["koken"]), str(e["ufuk"]),
+                         band,
+                         fmt.localize_dates(e["vade"]) if scored else ("puanlanamaz" if e.get("durum") == "puanlanamaz"
+                                                                      else "bekliyor"),
+                         fmt.pct((e["vade_fiyat_orani"] - 1) * 100, 2, signed=True) if scored else fmt.DASH,
+                         ("içinde" if e["icinde90"] else "dışında") if scored else fmt.DASH])
+        ui.table(["Kayıt (TSİ)", "Köken", "Ufuk", "%90 aralık (fiyat)", "Vade", "Gerçekleşen", "%90 aralık"], rows, text=True)
+        ui.note("Aralık köken günü fiyatına göredir. Gerçekleşen değişim puanlama anındaki seriden hesaplanır "
+                "(temettü düzeltmesi geçmiş fiyatları sonradan ölçekleyebilir, oranı değiştirmez).")
+    if everything is not None and len(everything) and everything["sembol"].nunique() > 1:
+        with st.expander("Tüm varlıklar"):
+            rows = []
+            for sym, g in everything.groupby("sembol"):
+                t = jr.summarize(g)
+                h90, n90, _ = t.coverage.get(90, (0, 0, 1.0))
+                rows.append([sym, fmt.num(t.n_total, 0), fmt.num(t.n_scored, 0),
+                             fmt.pct(h90 / n90 * 100, 1) if n90 else fmt.DASH,
+                             fmt.pct(t.skill, 1, signed=True) if t.skill is not None else fmt.DASH])
+            ui.table(["Sembol", "Kayıt", "Puanlanan", "%90 aralık tuttu", "Beceri"], rows, text=True)
+    ui.note(f"Günlük {n_rows} satır; her satır öncekinin özetini taşır (SHA-256 zinciri), sonradan düzeltme "
+            "fark edilir. Demo, eski ya da geçmişe çekilmiş veriyle üretilen tahmin yazılmaz. Dosya: data/journal/.")

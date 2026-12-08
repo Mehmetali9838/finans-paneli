@@ -39,7 +39,7 @@ from finans_paneli.search_service import (ONLINE_COOLDOWN, ONLINE_NOT_REQUESTED,
                                           ONLINE_SKIPPED_EXACT, ONLINE_UNAVAILABLE, SymbolSearchService)
 from finans_paneli.tda import MAX_WINDOW, PROFILES, TDAParams, rolling_tda_features
 from finans_paneli.ui import components as ui
-from finans_paneli import crosscheck, risk
+from finans_paneli import crosscheck, journal, risk
 from finans_paneli.ui import fmt, forecast_view, glossary, risk_view, views
 
 st.set_page_config(page_title="Finans Paneli", layout="wide", initial_sidebar_state="collapsed")
@@ -476,7 +476,34 @@ def get_forecast() -> tuple[probabilistic.Forecast | None, probabilistic.Backtes
     return ss.forecast_store[store_key]
 
 
-def get_risk() -> tuple[risk.RiskReport | None, str]:
+def journal_step(fc: probabilistic.Forecast):
+    """Canlı tahmini günlüğe yazar (koşullar sağlanıyorsa) ve vadesi dolanları puanlar. Oturumda aynı
+    tahmin ve veri için bir kez çalışır; günlük hatası tahmini durdurmaz."""
+    sig = (res.provider, res.symbol, str(res.fetched_at), basis, horizon, str(fc.last_date))
+    memo = ss.setdefault("journal_memo", {})
+    if sig not in memo:
+        try:
+            reason = journal.live_reason(res.is_demo, res.is_stale, fc.last_date, full.index[-1],
+                                         pd.Timestamp(today))
+            if reason:
+                status = reason
+            else:
+                entry = journal.make_entry(res.symbol, asset.name, basis, fc,
+                                           journal.reference(history, horizon), res.provider_label,
+                                           res.fetched_at.isoformat(), quality.grade)
+                new, row = journal.record(entry)
+                when = f"{pd.Timestamp(row['kayit_utc']).tz_convert('Europe/Istanbul'):%d.%m.%Y %H:%M} TSİ"
+                status = (f"Bu tahmin günlüğe yazıldı ({when}, özet {row['ozet'][:10]}…)." if new else
+                          f"Bu tahmin günlükte zaten kayıtlı (ilk kayıt {when}); yeniden yazılmadı.")
+            if not res.is_demo:
+                journal.score_symbol(res.symbol, basis, full["price"])
+        except (OSError, ValueError) as exc:
+            status = f"Günlüğe yazılamadı: {type(exc).__name__}: {exc}"
+        bounded_put("journal_memo", sig, status, 20)
+    return (ss.journal_memo[sig], journal.table(res.symbol, basis), journal.table(), journal.verify())
+
+
+def get_risk() ->tuple[risk.RiskReport | None, str]:
     """Risk sekmesi (~1–3 sn): veri değişmedikçe yeniden hesaplanmaz."""
     store_key = (res.provider, res.symbol, str(res.fetched_at), str(end), basis)
     store = ss.setdefault("risk_store", {})
@@ -519,6 +546,7 @@ with tab_forecast:
     forecast_view.forecast(view, fc, why)
     if fc is not None:
         forecast_view.history(view, bt)
+        forecast_view.journal_section(view, fc, *journal_step(fc))
         st.download_button("Tahmin kaydı (JSON)", mime="application/json", key="forecast_record",
                            data=json.dumps(forecast_view.record(view, fc, bt), ensure_ascii=False,
                                            indent=1).encode("utf-8"),
