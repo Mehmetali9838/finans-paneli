@@ -89,7 +89,7 @@ def young_validation() -> dict | None:
     return json.loads(files[-1].read_text(encoding="utf-8")) if files else None
 
 
-def forecast(v, fc: pr.Forecast | None, error: str = "", kind: str = "v1") -> None:
+def forecast(v, fc: pr.Forecast | None, error: str = "", kind: str = "v1", aci_info=None) -> None:
     st.subheader("Tahmin")
     from .views import quality_badge
     quality_badge(v)
@@ -100,6 +100,8 @@ def forecast(v, fc: pr.Forecast | None, error: str = "", kind: str = "v1") -> No
         young_forecast(v, fc, error)
         return
     h, d = fc.horizon, v.decimals
+    if aci_info is not None:
+        ui.explainers([("Bu payın isabetine göre ayarlandı", ex.aci(aci_info, v.asset.name))])
     _fan(v, fc)
 
     where = scope(v.asset.symbol, h, v.quality.price_basis, v.full["price"], v.res.is_demo)
@@ -108,7 +110,9 @@ def forecast(v, fc: pr.Forecast | None, error: str = "", kind: str = "v1") -> No
               ("Oynaklık", f"Uzun dönemin {fmt.num(fc.state)} katı", ex.state(fc.state)),
               ("Veri durumu", v.data_state[0], ex.data_state(v.data_state[0])),
               ("Doğrulama", where.label, ex.validation_status(where.label, where.detail)),
-              ("Üretim zamanı", fmt.stamp(fc.generated_at))])
+              ("Üretim zamanı", fmt.stamp(fc.generated_at))]
+             + ([("Kalibrasyon ayarı", f"×{fmt.num(aci_info.scale, 2)} (aci-v1)", ex.aci(aci_info, v.asset.name))]
+                if aci_info is not None else []))
     if where.warn:
         st.warning(f"{where.label}: {where.detail}")
     else:
@@ -204,7 +208,7 @@ def young_history(v) -> None:
         ])
 
 
-def history(v, bt: pr.Backtest | None) -> None:
+def history(v, bt: pr.Backtest | None, aci_info=None) -> None:
     st.subheader("Geçmiş test başarısı")
     report = validation()
     res = report["ufuklar"].get(str(v.horizon)) if report else None
@@ -237,6 +241,10 @@ def history(v, bt: pr.Backtest | None) -> None:
                    fmt.pct(res["kapsam_eski"][str(k)], 1)] for k in pr.BANDS])
         names = ("Sakin piyasa", "Normal piyasa", "Çalkantılı piyasa")
         ui.section("Piyasa durumuna göre", "Riskin yükseldiği anda aralık da genişliyor mu?", info=ex.regimes())
+        if aci_info is not None and aci_info.cover_aci is not None:
+            ui.note(f"Uyarlanır kalibrasyonla (aci-v1) %90 aralık bu payda aynı dönemde "
+                    f"{fmt.pct(aci_info.cover_aci, 1)} tuttu (ayarsız {fmt.pct(aci_info.cover_v1, 1)}, "
+                    f"{fmt.num(aci_info.n, 0)} tahmin).")
         ui.table(["%90 aralığın tutma oranı", "Bu model", "Önceki yöntem", "Sabit genişlikli referans"],
                  [[n, fmt.pct(a, 1), fmt.pct(b, 1), fmt.pct(c, 1)]
                   for n, a, b, c in zip(names, res["rejim90_yeni"], res["rejim90_eski"], res["rejim90_ref"])])

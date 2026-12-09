@@ -69,3 +69,19 @@ def test_summary_detects_better_calibration():
          "rejim_esikleri": [0.6, 1.2]}
     res = script.summarize(rows, p, boot=True)
     assert res["D"] > 3 and res["D_aralik"][0] > 0 and abs(res["beceri_vs_v1"]) < 1e-9
+
+
+def test_panel_apply_scales_forecast_and_reports_coverage():
+    from finans_paneli import aci_uygula
+    rng = np.random.default_rng(2)
+    n = 2200
+    idx = pd.bdate_range("2017-01-02", periods=n)
+    p = 100 * np.exp(np.cumsum(rng.standard_t(4, n) * 0.015))
+    df = pd.DataFrame({"open": p, "high": p * 1.01, "low": p * 0.99, "close": p, "price": p}, index=idx)
+    fc = pr.forecast(df, 5)
+    new, info = aci_uygula.apply(df, fc)
+    m = fc.quantiles[:, pr.MEDIAN:pr.MEDIAN + 1]
+    np.testing.assert_allclose(new.quantiles, m + info.scale * (fc.quantiles - m))
+    assert 0.3 < info.scale < 3 and info.cover_v1 is not None and info.misses_recent is not None
+    assert aci_uygula.applies(5, True) == bool(aci_uygula.model()["kabul"]["5"])
+    assert not aci_uygula.applies(5, False)

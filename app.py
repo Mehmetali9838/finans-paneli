@@ -39,7 +39,7 @@ from finans_paneli.search_service import (ONLINE_COOLDOWN, ONLINE_NOT_REQUESTED,
                                           ONLINE_SKIPPED_EXACT, ONLINE_UNAVAILABLE, SymbolSearchService)
 from finans_paneli.tda import MAX_WINDOW, PROFILES, TDAParams, rolling_tda_features
 from finans_paneli.ui import components as ui
-from finans_paneli import crosscheck, genc_pay, journal, kisa_gecmis, portfolio, risk
+from finans_paneli import aci_uygula, crosscheck, genc_pay, journal, kisa_gecmis, portfolio, risk
 from finans_paneli.ui import fmt, forecast_view, glossary, portfolio_view, risk_view, views
 
 st.set_page_config(page_title="Finans Paneli", layout="wide", initial_sidebar_state="collapsed")
@@ -529,6 +529,21 @@ def get_forecast() -> tuple[probabilistic.Forecast | None, probabilistic.Backtes
     return ss.forecast_store4[store_key]
 
 
+def get_aci(fc: probabilistic.Forecast | None, kind: str):
+    """Kabul edilen ufukta BIST payında v1 aralığını aci-v1 ölçeğiyle uyarlar. Günlük v1'i kaydeder."""
+    if fc is None or kind != "v1" or res.is_demo or not aci_uygula.applies(horizon, is_bist_share(asset)):
+        return fc, None
+    key = (res.provider, res.symbol, str(res.fetched_at), str(end), basis, horizon)
+    store = ss.setdefault("aci_store", {})
+    if key not in store:
+        try:
+            value = aci_uygula.apply(history, fc)
+        except Exception:                       # uyarlama başarısızsa v1 aynen gösterilir
+            value = (fc, None)
+        bounded_put("aci_store", key, value, 6)
+    return ss.aci_store[key]
+
+
 def journal_step(fc: probabilistic.Forecast):
     """Canlı tahmini günlüğe yazar (koşullar sağlanıyorsa) ve vadesi dolanları puanlar. Oturumda aynı
     tahmin ve veri için bir kez çalışır; günlük hatası tahmini durdurmaz."""
@@ -649,12 +664,13 @@ if tab_forecast.open:
         fc, bt, why, kind = get_forecast()
         if end < today - timedelta(days=5):
             st.info(f"Bitiş tarihi bugünden önce; tahmin {fmt.day(view.last_obs)} itibarıyladır.")
-        forecast_view.forecast(view, fc, why, kind)
+        shown, aci_info = get_aci(fc, kind)
+        forecast_view.forecast(view, shown, why, kind, aci_info)
         if fc is not None:
             if kind == "genc":
                 forecast_view.young_history(view)       # günlük yalnız doğrulanmış v1 tahminlerini kaydeder
             else:
-                forecast_view.history(view, bt)
+                forecast_view.history(view, bt, aci_info)
                 forecast_view.journal_section(view, fc, *journal_step(fc))
             st.download_button("Tahmin kaydı (JSON)", mime="application/json", key="forecast_record",
                                data=json.dumps(forecast_view.record(view, fc, bt, kind), ensure_ascii=False,

@@ -328,3 +328,20 @@ def diversification(x: float) -> str:
         f"{fmt.num(x, 2)}: portföy, varlıkların tek tek oynaklığının ortalamasından "
         f"%{fmt.num((1 - 1 / x) * 100 if x else 0, 0)} daha az oynak.",
         "Korelasyonlar değiştikçe bu oran da değişir.")
+
+
+# ----------------------------------------------------------------- uyarlanır kalibrasyon (aci-v1)
+def aci(info, name: str) -> str:
+    c = info.scale
+    way = ("genişletildi" if c > 1.005 else "daraltıldı" if c < 0.995 else "olduğu gibi bırakıldı")
+    cov = ""
+    if info.cover_v1 is not None and info.cover_aci is not None:
+        cov = (f" 2023'ten beri bu payda %90 aralık ayarsız {fmt.pct(info.cover_v1, 1)}, ayarlı "
+               f"{fmt.pct(info.cover_aci, 1)} tuttu.")
+    return info_html(
+        "Uyarlanır kalibrasyon (ACI)",
+        "Model her gün, bu payda önceki aralıkların ne sıklıkla tuttuğuna bakar. Aralık sık kaçıyorsa "
+        "genişletir, gereğinden sık tutuyorsa daraltır. Hedef, 10 durumdan 9'unda tutmasıdır.",
+        f"{name} için aralık ×{fmt.num(c, 2)} ile {way}.{cov}",
+        "Yalnız kilitli doğrulamada kabul edilen ufuklarda (1 ve 5 gün) ve Borsa İstanbul paylarında "
+        "uygulanır; 20 günde kabul edilmedi.")

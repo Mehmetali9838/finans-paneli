@@ -111,9 +111,9 @@
     "semantic_hash": ""
   },
   "app.py": {
-    "mtime": 1796771132.4233673,
-    "seen": 1796771345.1201391,
-    "ast_hash": "9cf3d7b1d9cb5d6332d8605461d81b0e",
+    "mtime": 1796805461.6279268,
+    "seen": 1796805825.3274164,
+    "ast_hash": "1c8f83294c33c1bfa9bb78a1fbd42708",
     "semantic_hash": ""
   },
   "src/finans_paneli/charts.py": {
@@ -357,9 +357,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/forecast_view.py": {
-    "mtime": 1796770768.778298,
-    "seen": 1796771093.8896875,
-    "ast_hash": "ed2ca1eacc79ba1c5c3aee6584052109",
+    "mtime": 1796805467.561391,
+    "seen": 1796805825.3274164,
+    "ast_hash": "0d03c2d96e2bbe074c453b3265842108",
     "semantic_hash": ""
   },
   "tests/test_adjusted_integrity.py": {
@@ -561,15 +561,105 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/explain.py": {
-    "mtime": 1796770591.1445246,
-    "seen": 1796771093.8896875,
-    "ast_hash": "6c69d552bbe0b20733051769a6277982",
+    "mtime": 1796805461.680961,
+    "seen": 1796805825.3274164,
+    "ast_hash": "cd7818e2f7266601ea1d1b31d845db88",
     "semantic_hash": ""
   },
   "tests/test_explain.py": {
     "mtime": 1796770489.6532328,
     "seen": 1796770502.9244647,
     "ast_hash": "45ea886c893450e03a62f2a541809f37",
+    "semantic_hash": ""
+  },
+  "config/protokol_aci_v1.json": {
+    "mtime": 1796805017.8754795,
+    "seen": 1796805825.3274164,
+    "ast_hash": "36f7abad49669f9a7784f2f543e03232",
+    "semantic_hash": ""
+  },
+  "config/protokol_kuyruk_gbm_v1.json": {
+    "mtime": 1796805362.8293166,
+    "seen": 1796805825.3274164,
+    "ast_hash": "7ecc8a50a38bafbecc6a2e93393c35d7",
+    "semantic_hash": ""
+  },
+  "config/protokol_oynaklik_gbm_v1.json": {
+    "mtime": 1796805801.6841722,
+    "seen": 1796805825.3274164,
+    "ast_hash": "58477006c5c15c0a2b1f1feb271cdbff",
+    "semantic_hash": ""
+  },
+  "reports/dogrulama_aci-v1__20261209-113633.json": {
+    "mtime": 1796805393.6326191,
+    "seen": 1796805825.3274164,
+    "ast_hash": "adddd65cf5f9d3ce48187bdf67ab44f9",
+    "semantic_hash": ""
+  },
+  "scripts/aci.py": {
+    "mtime": 1796805081.7346783,
+    "seen": 1796805825.3274164,
+    "ast_hash": "67d75b8eff1d0d43cbff3ad93ebfc5b4",
+    "semantic_hash": ""
+  },
+  "scripts/kuyruk.py": {
+    "mtime": 1796805346.8491857,
+    "seen": 1796805825.3274164,
+    "ast_hash": "5bf73390cbf121670d22506d7ed94394",
+    "semantic_hash": ""
+  },
+  "scripts/oynaklik.py": {
+    "mtime": 1796805239.5004227,
+    "seen": 1796805825.3274164,
+    "ast_hash": "636e4c05b8bcb2f64a079fb250c21fef",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/aci.py": {
+    "mtime": 1796804997.52757,
+    "seen": 1796805825.3274164,
+    "ast_hash": "cdc33f9314ee1f8fcdc72b4cefc4af2b",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/aci_uygula.py": {
+    "mtime": 1796805433.3258088,
+    "seen": 1796805825.3274164,
+    "ast_hash": "388e8e541d474f641c89b59a1c437d30",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/kuyruk.py": {
+    "mtime": 1796805317.8894272,
+    "seen": 1796805825.3274164,
+    "ast_hash": "5e4d61d835e81655ef752162b9685d9e",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/model_data/aci_v1.json": {
+    "mtime": 1796805393.6366296,
+    "seen": 1796805825.3274164,
+    "ast_hash": "8930537f21ec6ba9e62cbe7ceaddf4ea",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/oynaklik_gbm.py": {
+    "mtime": 1796805786.1319406,
+    "seen": 1796805825.3274164,
+    "ast_hash": "c4de1550cfd1c403c71c76b7ba2ef12c",
+    "semantic_hash": ""
+  },
+  "tests/test_aci.py": {
+    "mtime": 1796805467.6344483,
+    "seen": 1796805825.3274164,
+    "ast_hash": "722399610161bfa3195a1c4ea9921740",
+    "semantic_hash": ""
+  },
+  "tests/test_kuyruk.py": {
+    "mtime": 1796805371.7831638,
+    "seen": 1796805825.3274164,
+    "ast_hash": "6b472057e2b3dcd685f6829b0c2dd788",
+    "semantic_hash": ""
+  },
+  "tests/test_oynaklik_gbm.py": {
+    "mtime": 1796805272.6661134,
+    "seen": 1796805825.3274164,
+    "ast_hash": "dcb69496d810aaf0d8fe02ea8ac7d200",
     "semantic_hash": ""
   }
 }
