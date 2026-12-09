@@ -1,0 +1,26 @@
+{
+ "ad": "kuyruk-gbm-v1",
+ "kilit_commit": "87c8967539c6fa246370ccd2586e818eb7ca9aa2",
+ "rapor": "dogrulama_kuyruk-gbm-v1__20261209-114859.json",
+ "kabul": false,
+ "girdiler": [
+  "lv1",
+  "lv5",
+  "lv20",
+  "lv60",
+  "lv250",
+  "pk5",
+  "pk20",
+  "ret5",
+  "ret20",
+  "ret60",
+  "hacim",
+  "yas",
+  "m_lv5",
+  "m_lv20",
+  "m_lv60",
+  "m_ret20",
+  "goreli20",
+  "p_fhs"
+ ]
+}
