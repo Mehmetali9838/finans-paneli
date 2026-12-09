@@ -345,3 +345,17 @@ def aci(info, name: str) -> str:
         f"{name} için aralık ×{fmt.num(c, 2)} ile {way}.{cov}",
         "Yalnız kilitli doğrulamada kabul edilen ufuklarda (1 ve 5 gün) ve Borsa İstanbul paylarında "
         "uygulanır; 20 günde kabul edilmedi.")
+
+
+# ----------------------------------------------------------------- ortak oynaklık modeli (oynaklik-gbm-v1)
+def gbm_vol(gbm_annual: float, har_annual: float, name: str) -> str:
+    diff = gbm_annual - har_annual
+    return info_html(
+        "Ortak oynaklık modeli",
+        "Yalnız bu payın geçmişine değil, Borsa İstanbul'daki yüzlerce payın 2010–2021 geçmişine bakarak "
+        "öğrenilmiş bir makine öğrenmesi modeli (gradient boosting). Payın son 1 gün – 1 yıllık oynaklığı, "
+        "son getirileri, hacmi, yaşı ve BIST 100'ün durumu girdi olarak kullanılır.",
+        f"{name} için önümüzdeki 20 günün oynaklığı yıllık %{fmt.num(gbm_annual, 1)}; yalnız payın kendi "
+        f"geçmişini kullanan HAR %{fmt.num(har_annual, 1)} diyor ({fmt.num(diff, 1, signed=True)} puan fark).",
+        "Kilitli sınamada (2023–2026, 387 pay) HAR'dan ortalama %4,4 daha isabetli çıktı, ama 2023'te HAR "
+        "daha iyiydi. Yön söylemez; yalnız hareketin büyüklüğünü tahmin eder.")

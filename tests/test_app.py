@@ -155,7 +155,8 @@ def test_link_opens_asset_and_tab(fake_yahoo):
     at.query_params["tabs"] = "Risk"
     at.run()
     assert not at.exception, at.exception
-    assert "<b>FROTO.IS</b>" in page_html(at) and fake_yahoo["fetch"] == 1
+    # 2 istek: varlığın kendisi + BIST 100 (BIST payında ortak oynaklık modelinin piyasa girdisi)
+    assert "<b>FROTO.IS</b>" in page_html(at) and fake_yahoo["fetch"] == 2
     assert any("kötü bir günde" in s.value for s in at.subheader)     # Risk sekmesi açık
 
 

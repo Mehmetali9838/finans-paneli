@@ -28,7 +28,7 @@ def _plot(fig, key: str) -> None:
         st.plotly_chart(fig, width="stretch", theme=None, config=charts.CONFIG, key=key)
 
 
-def risk_tab(v, rep: RiskReport | None, error: str) -> None:
+def risk_tab(v, rep: RiskReport | None, error: str, gbm=None, gbm_error: str = "") -> None:
     with st.expander("Bu sekmedeki terimler ne demek? (kısa açıklama)"):
         render_terms("Temel kavramlar")
         render_terms("Risk ölçüleri")
@@ -51,18 +51,28 @@ def risk_tab(v, rep: RiskReport | None, error: str) -> None:
     # ----------------------------------------------------------------- oynaklık
     vol = rep.vol
     st.subheader("Önümüzdeki 20 işlem günü ne kadar oynak olabilir?")
-    level = ("uzun dönem ortalamasının üstünde" if vol.annual > vol.long_run_annual * 1.15 else
-             "uzun dönem ortalamasının altında" if vol.annual < vol.long_run_annual * 0.85 else
+    expected = gbm.annual if gbm is not None else vol.annual
+    level = ("uzun dönem ortalamasının üstünde" if expected > vol.long_run_annual * 1.15 else
+             "uzun dönem ortalamasının altında" if expected < vol.long_run_annual * 0.85 else
              "uzun dönem ortalamasına yakın")
-    ui.finding(f"Beklenen oynaklık yıllık {fmt.pct(vol.annual, 1)}: {level} "
+    if gbm is not None:
+        ui.explainers([("Ortak oynaklık modeli", ex.gbm_vol(gbm.annual, vol.annual, name))])
+    elif gbm_error:
+        ui.note(gbm_error)
+    ui.finding(f"Beklenen oynaklık yıllık {fmt.pct(expected, 1)}: {level} "
                f"({fmt.pct(vol.long_run_annual, 1)}). Bu bir yön tahmini değildir; yalnızca hareketlerin "
                "büyüklüğü hakkındadır.")
-    ui.facts([("Beklenen (yıllık)", fmt.pct(vol.annual, 1), ex.expected_vol(vol.annual, vol.long_run_annual,
-                                                                            vol.daily)),
-              ("%80 aralık", f"{fmt.pct(vol.low, 1)} – {fmt.pct(vol.high, 1)}"),
+    first = ([("Beklenen (yıllık, ortak model)", fmt.pct(gbm.annual, 1), ex.gbm_vol(gbm.annual, vol.annual, name)),
+              ("HAR tahmini (yalnız bu pay)", fmt.pct(vol.annual, 1),
+               ex.expected_vol(vol.annual, vol.long_run_annual, vol.daily))]
+             if gbm is not None else
+             [("Beklenen (yıllık)", fmt.pct(vol.annual, 1), ex.expected_vol(vol.annual, vol.long_run_annual,
+                                                                            vol.daily))])
+    ui.facts(first + [
+              ("HAR %80 aralık" if gbm is not None else "%80 aralık", f"{fmt.pct(vol.low, 1)} – {fmt.pct(vol.high, 1)}"),
               ("Son 20 gün (gerçekleşen)", fmt.pct(vol.current_annual, 1)),
               ("Uzun dönem", fmt.pct(vol.long_run_annual, 1)),
-              ("Tipik günlük hareket", "±" + fmt.pct(vol.daily, 2))])
+              ("Tipik günlük hareket", "±" + fmt.pct(gbm.daily if gbm is not None else vol.daily, 2))])
     gain = vol.test_gain
     ui.note(f"HAR modeli. Örneklem dışı testte ({vol.test_n} gün), “son 20 günün oynaklığı aynen sürer” "
             f"varsayımına göre hata {'%' + fmt.num(abs(gain), 1)} "

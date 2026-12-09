@@ -39,7 +39,7 @@ from finans_paneli.search_service import (ONLINE_COOLDOWN, ONLINE_NOT_REQUESTED,
                                           ONLINE_SKIPPED_EXACT, ONLINE_UNAVAILABLE, SymbolSearchService)
 from finans_paneli.tda import MAX_WINDOW, PROFILES, TDAParams, rolling_tda_features
 from finans_paneli.ui import components as ui
-from finans_paneli import aci_uygula, crosscheck, genc_pay, journal, kisa_gecmis, portfolio, risk
+from finans_paneli import aci_uygula, oynaklik_uygula, crosscheck, genc_pay, journal, kisa_gecmis, portfolio, risk
 from finans_paneli.ui import fmt, forecast_view, glossary, portfolio_view, risk_view, views
 
 st.set_page_config(page_title="Finans Paneli", layout="wide", initial_sidebar_state="collapsed")
@@ -627,6 +627,33 @@ def get_risk() -> tuple[risk.RiskReport | None, str]:
     return ss.risk_store[store_key]
 
 
+def market_history() -> pd.DataFrame:
+    """BIST 100 (ortak modellerin piyasa girdisi): önce önbellek, yoksa sağlayıcı."""
+    a = next((x for x in catalog.assets if x.symbol == oynaklik_uygula.MARKET_SYMBOL), None)
+    if a is None:
+        raise ValueError("BIST 100 katalogda yok.")
+    try:
+        r = get_cache_reader().fetch(a, cache_only=True)
+    except FinansError:
+        r = get_service().fetch(a)
+    return clean_fetched(r, PRICE_ADJUSTED)[0]
+
+
+def get_gbm_vol() -> tuple[oynaklik_uygula.GbmVol | None, str]:
+    """BIST paylarında ortak oynaklık modeli (kabul edildiyse). Hata olursa Risk sekmesi HAR ile sürer."""
+    if res.is_demo or not oynaklik_uygula.applies(is_bist_share(asset)):
+        return None, ""
+    key = (res.provider, res.symbol, str(res.fetched_at), str(end), basis)
+    store = ss.setdefault("gbm_store", {})
+    if key not in store:
+        try:
+            value = (oynaklik_uygula.forecast(history, market_history(), view.ppy), "")
+        except Exception as exc:
+            value = (None, f"Ortak oynaklık modeli çalışmadı ({type(exc).__name__}); HAR gösteriliyor.")
+        bounded_put("gbm_store", key, value, 6)
+    return ss.gbm_store[key]
+
+
 def run_models() -> None:
     errors = ss.setdefault("eval_error", {})
     errors.pop(run_key, None)
@@ -701,7 +728,8 @@ if tab_risk.open:
     with tab_risk:
         with st.spinner("Risk hesaplanıyor"):
             risk_report, risk_error = get_risk()
-        risk_view.risk_tab(view, risk_report, risk_error)
+            gbm_vol, gbm_error = get_gbm_vol() if risk_report is not None else (None, "")
+        risk_view.risk_tab(view, risk_report, risk_error, gbm_vol, gbm_error)
 if tab_pf.open:
     with tab_pf:
         pf_opts, pf_assets, pf_default = portfolio_options()

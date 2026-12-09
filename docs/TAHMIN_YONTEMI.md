@@ -100,6 +100,46 @@ Sınırlar: bugün işlem gören paylar (borsadan çıkanlar yok), başka pazard
 tavan serileri gibi yönlü hareketler öngörülmez, ara adımlar (h ≠ 1, 5, 20) ayrı doğrulanmadı.
 Yeniden üretim: `uv run python scripts/genc_pay.py evren | indir | envanter | dogrula`.
 
+## Uyarlanır kalibrasyon (aci-v1)
+
+v1 aralıkları havuzda iyi ayarlıdır, ama tek bir payda sapabilir (ör. THYAO'da %90 aralık 2023'ten beri
+%93,4 tuttu). aci-v1, Gibbs ve Candès (2021) uyarlanır uyumlu çıkarımının ölçek biçimidir:
+
+    q'_τ = m + c_t (q_τ − m)                    m: v1 medyanı
+    log c_{t+1} = log c_t + (0,05/√h) (e_s − 0,10)    e_s: köken s = t−h'nin %90 aralığı dışında kaldı mı
+
+Yalnız sonucu bilinen kökenler kullanılır; log c ∈ [−1, 1]. Kilitli protokol (`config/protokol_aci_v1.json`,
+commit 22d1bec) v1'de hiç kullanılmamış 445 BIST payında, 2023-01 – 2026-11 kökenleriyle sınandı:
+
+| Ufuk | Ortalama \|kapsam − 90\| (v1 → ACI) | Pinball, v1'e göre | Çalkantılı dönemde %90 kapsam | Karar |
+|---|---|---|---|---|
+| 1 gün | 1,38 → 0,28 puan | +%0,20 (0,07 … 0,34) | %85,6 → %90,4 | kabul |
+| 5 gün | 1,93 → 0,93 puan | +%0,09 (−0,11 … 0,40) | %86,9 → %89,5 | kabul |
+| 20 gün | 3,12 → 2,20 puan (aralık 0'ı içeriyor) | −%0,36 (−0,56 … −0,18) | %88,4 → %89,6 | ret |
+
+Panel, kabul edilen ufuklarda yalnız Borsa İstanbul paylarında uyarlanmış aralığı gösterir; günlük, kilitli
+v1 tahminini kaydetmeye devam eder. Rapor: `reports/dogrulama_aci-v1__20261209-113633.json`.
+
+## Ortak BIST oynaklık modeli (oynaklik-gbm-v1)
+
+Risk sekmesinin "önümüzdeki 20 günün oynaklığı" için, her payı ayrı ayrı modelleyen HAR yerine tüm BIST
+paylarından birlikte öğrenen bir gradient boosting (scikit-learn `HistGradientBoostingRegressor`, sabit
+hiperparametreler). Girdiler: payın 1–250 günlük oynaklığı, Parkinson gün içi aralığı, 5/20/60 günlük
+getiri, hacim oranı, yaş ve BIST 100'ün durumu. Hedef ve ölçü:
+
+    y = log √((1/20) Σ r²_{t+k}),  σ̂² = exp(2ŷ)·κ,  QLIKE = RV/σ̂² − log(RV/σ̂²) − 1
+
+Model 2021-11'e kadarki, κ 2021-12 – 2022-11 kökenleriyle; sınama 2023-01 – 2026-10'da, v1'de görülmemiş
+387 payda (kilit 87c8967). Pay başına HAR'a göre QLIKE kazancı **+%4,4 (0,9 … 7,9)**, ortalama RV/σ̂² 0,98:
+**kabul**. Havuz HAR'a göre +%3,4 (−0,7 … 7,1); 2023'te −%3,8, çalkantılı dönemlerde +%11,6. Panel BIST
+paylarında bu değeri gösterir, HAR karşılaştırma olarak yanında kalır.
+
+## Sert düşüş olasılığı (kuyruk-gbm-v1): kabul edilmedi
+
+"5 günde %10'dan fazla düşüş" olasılığı için sınıflandırıcı, FHS'ye göre Brier'de −%1,1 (−2,9 … 0,3) ve
+olasılıkları gerçekleşenin yalnız 0,56'sı kadar verdi: 2021 öncesinin düşük olay sıklığını (%4,1) öğrenmiş,
+2023–2026'da olay oranı %7,4'tü. Protokol gereği panel bu sayıyı göstermez.
+
 ## Kaynaklar ve ne kadar okundukları
 
 Literatürün tamamı değildir; ana çalışmalar ve karşı kanıtlarıdır. Çoğu tam metin okunmadı:
