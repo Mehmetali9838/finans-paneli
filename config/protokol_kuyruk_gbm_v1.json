@@ -1,0 +1,30 @@
+{
+ "ad": "kuyruk-gbm-v1",
+ "kilit": "Bu dosya, src/finans_paneli/kuyruk.py ve scripts/kuyruk.py, model eğitilmeden ve sınama sonuçları hesaplanmadan ÖNCE commit'lenir. Olay eşiği, ufuk ve hiperparametreler (kuyruk.PARAMS) sonuca göre değiştirilmez.",
+ "soru": "Tüm BIST paylarından öğrenen bir sınıflandırıcı, 'önümüzdeki 5 işlem gününde %10'dan fazla düşüş' olasılığını, payın kendi geçmişine dayalı süzülmüş tarihsel benzetimden (FHS) daha isabetli verir mi?",
+ "olay": "E_t = 1{ln(P_t+5 / P_t) < ln(0,90)}",
+ "modeller": {
+  "gbm": "sklearn HistGradientBoostingClassifier (log kaybı), kuyruk.PARAMS; girdiler oynaklik_gbm.FEATURES + p_FHS; tüm evren payları, tek model",
+  "fhs": "KARŞILAŞTIRMA: EWMA(0,94) oynaklıklı FHS, son 1250 bilinen kökenin standart 5 günlük getirileri (olasılıksal v1 bileşeni)",
+  "iklim": "İKİNCİL: payın son 1250 bilinen kökenindeki olay sıklığı"
+ },
+ "egitim": {
+  "model_koken_bitis": "2021-11-30",
+  "kalibrasyon_koken_bitis": "2022-11-30",
+  "kalibrasyon_not": "2021-12 – 2022-11 yalnız raporlanır (ortalama olasılık / gerçekleşen); yeniden ölçekleme yapılmaz",
+  "seyreltme": 5
+ },
+ "puanlama": {"baslangic": "2023-01-01", "bitis": "2026-10-31", "paylar": "olasılıksal v1'de kullanılmamış evren payları; 2018 sonrası |günlük log getiri| > 0,5 olanlar ana sonuçtan dışlanır, duyarlılıkta dahil edilir"},
+ "dislama": {"en_az_tahmin": 250},
+ "olcu": "Brier skoru; beceri = 1 - ΣBrier(model)/ΣBrier(karşılaştırma), yüzde",
+ "cikarim": {"yontem": "dairesel tarih bloklu bootstrap", "blok_gun": 40, "tekrar": 2000, "tohum": 20261211, "anlamlilik": 0.05, "hipotez_sayisi": 2, "duzeltme": "Bonferroni"},
+ "hipotezler": {"H1": "GBM'nin FHS'ye göre Brier becerisi > 0", "H2": "GBM'nin iklime göre Brier becerisi > 0 (bilgi amaçlı)"},
+ "kabul": {"H1": "Bonferroni güven aralığının alt sınırı > 0", "ort_olasilik_bolu_oran": [0.8, 1.25], "karar": "İki koşul da sağlanırsa kabul."},
+ "ikincil_raporlar": ["log kaybı", "güvenilirlik tablosu (olasılık dilimine göre gerçekleşen)", "yıllara göre beceri", "FHS'nin iklime göre becerisi", "sıçramalı paylar dahil beceri"],
+ "kabulde_panel": "Kabul edilirse Risk sekmesinde Borsa İstanbul payları için '5 gün içinde %10'dan fazla düşüş olasılığı' ve payın olağan düzeyi (iklim) gösterilir. Ret: panel bu sayıyı göstermez.",
+ "bilinen_sinirlar": [
+  "Evren bugün işlem gören paylardır: hayatta kalma yanlılığı; borsadan çıkan payların çöküşleri yoktur.",
+  "Olay seyrektir; çıkarım tarih bloklarıyla yapılır ve kriz dönemleri sonucu belirler.",
+  "Sınama dönemi 2023-2026: piyasa geneli biliniyor; bu payların sonuçları görülmedi."
+ ]
+}
