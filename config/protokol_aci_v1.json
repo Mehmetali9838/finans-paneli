@@ -1,0 +1,58 @@
+{
+ "ad": "aci-v1",
+ "kilit": "Bu dosya, src/finans_paneli/aci.py ve scripts/aci.py, doğrulama sonuçları hesaplanmadan ÖNCE commit'lenir. Sonuçlara göre değiştirilmez; γ dahil hiçbir parametre ayarlanmaz. Değişiklik yeni sürüm ve yeni dönem gerektirir.",
+ "soru": "Olasılıksal v1 aralıkları havuzda iyi ayarlı (%90 aralık ~%91 tutuyor) ama tek tek varlıklarda sapabiliyor (ör. %93-94). Varlığın kendi geçmiş isabetine göre ölçeği çevrimiçi düzelten ACI, varlık bazında kalibrasyonu iyileştirir mi, dağılım isabetini (pinball) bozmadan?",
+ "model": {
+  "temel": "olasiliksal-v1 (kilitli, değiştirilmez)",
+  "uyarlama": "q'_τ = m + c_t (q_τ - m); log c_{t+1} = clip(log c_t + γ_h (e_s - 0,10), -1, 1); e_s, sonucu t'de bilinen en yeni kökenin (s = t-h) %90 aralığı dışında kalması, s'de kullanılan c_s ile",
+  "gamma": "γ_h = 0,05 / √h",
+  "baslangic": "her varlıkta v1 tahmininin ilk üretilebildiği kökende log c = 0; puanlama dönemine kadar ısınır"
+ },
+ "evren": {
+  "kaynak": "config/genc_pay_evren.json (İş Yatırım, bugün işlem gören BIST payları), veri data/cache/genc_pay (2010 sonrası, düzeltilmiş kapanış)",
+  "dislanan": "olasılıksal v1'in geliştirme (10) ve doğrulama (95) varlıkları: onların 2023-2026 sonuçları görülmüştü",
+  "en_az_tahmin": 250,
+  "buyuk_hareket_disla": "2018-01-01 sonrasında |günlük log getiri| > 0,5 olan paylar (v1 kuralı); duyarlılıkta dahil edilerek de raporlanır"
+ },
+ "ufuklar": [1, 5, 20],
+ "puanlama": {"baslangic": "2023-01-01", "bitis": "2026-11-30", "not": "köken tarihleri; hedefi verinin sonundan önce bilinen kökenler"},
+ "rejim_esikleri": [0.6, 1.2],
+ "olcu": {
+  "kalibrasyon": "varlık başına %90 kapsam; S = varlıklar üzerinde ortalama |kapsam_i - 90| (yüzde puan)",
+  "isabet": "19 kantilde ortalama pinball kaybı (havuz)"
+ },
+ "hipotezler": {
+  "H1": "Kalibrasyon kazancı D = S(v1) - S(ACI) > 0",
+  "H2": "Eşdeğerlikten kötü değil: beceri = 1 - pinball(ACI)/pinball(v1) (yüzde) > -0,5"
+ },
+ "cikarim": {
+  "yontem": "dairesel tarih bloklu bootstrap (tüm varlıklar aynı tarih bloklarıyla)",
+  "blok_gun": 40,
+  "tekrar": 2000,
+  "tohum": 20261209,
+  "anlamlilik": 0.05,
+  "hipotez_sayisi": 6,
+  "duzeltme": "Bonferroni: iki yanlı güven aralığı, kuyruk 0,05/6/2"
+ },
+ "kabul": {
+  "H1": "D güven aralığının alt sınırı > 0",
+  "H2": "beceri güven aralığının alt sınırı > -0,5",
+  "kapsam90_havuz": [87, 93],
+  "rejim_sapma_en_fazla": 5,
+  "karar": "Bir ufuk ancak dört koşulun hepsi sağlanırsa kabul edilir."
+ },
+ "ikincil_raporlar": [
+  "havuz %50 ve %80 kapsamı",
+  "%90 kapsamı [85, 95] dışında kalan varlık oranı (v1 ve ACI)",
+  "γ duyarlılığı: 0,02/√h ve 0,1/√h (kabulde kullanılmaz)",
+  "büyük hareketli paylar dahil sonuç",
+  "koşulsuz dağılıma göre beceri (v1 ve ACI)"
+ ],
+ "kabulde_panel": "Kabul edilen ufukta panel, Borsa İstanbul paylarında v1 aralıklarını ACI ölçeğiyle gösterir ve ölçeği (c) açıklar. Doğrulama yalnız BIST paylarında yapıldığından endeks, döviz, emtia ve yabancı paylarda v1 aynen kalır. Kabul edilmeyen ufukta v1 aynen kalır.",
+ "bilinen_sinirlar": [
+  "Evren bugün işlem gören paylardır: hayatta kalma yanlılığı.",
+  "2023-2026 dönemi kör değildir: v1 doğrulamasında bu dönemin piyasa geneli sonuçları görüldü; ancak bu evrendeki payların v1 ya da ACI sonuçları görülmedi.",
+  "Aynı veri genc-pay-v1 havuzunda kullanıldı (yalnız payların ilk 504 gözlemi, normalize hatalar); ACI sonuçlarına dair bilgi taşımaz.",
+  "Paylar birbiriyle ilişkilidir; çıkarım tarih bloklarıyla yapılır."
+ ]
+}
