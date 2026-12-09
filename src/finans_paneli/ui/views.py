@@ -294,6 +294,55 @@ def price(v: View) -> None:
               ("Başlangıç", fmt.day(p.index[0])), ("Gözlem", fmt.num(len(p), 0))])
     ui.note(f"{v.basis_text.capitalize()}, {v.currency}."
             + ("" if v.quality.volume_available else " Sağlayıcı bu enstrüman için hacim vermiyor."))
+    patterns(v)
+
+
+def patterns(v: View) -> None:
+    """Grafik formasyonları: tespit ve BIST'te ölçülmüş etki. Tahmin olarak sunulmaz."""
+    from .. import formasyon as fm
+    from ..data import is_bist_share
+    from . import explain as ex
+    st.subheader("Grafik formasyonları")
+    ui.lesson("Bu bölüm ne anlatıyor?",
+              "Omuz-baş-omuz, ikili dip gibi klasik teknik analiz şekillerini fiyat grafiğinde kurallarla bulur ve "
+              "bu şekillerin BIST'te geçmişte gerçekten ne yaptığını gösterir. Formasyon bir tahmin değildir.",
+              "77 BIST payında 2005–2026 arasında 10 formasyonun 30 testinden yalnız 2'si anlamlı çıktı (ters "
+              "omuz-baş-omuz ve üçgen dip, ertesi gün yaklaşık +%0,1); onlarda bile sinyallerin yarısından azı "
+              "beklenen yönde gitti.", icon="⌇")
+    try:
+        found = fm.tara(v.price, son_gun=250)
+    except Exception as exc:                                   # tespit hatası sekmeyi durdurmasın
+        ui.note(f"Formasyon taraması yapılamadı ({type(exc).__name__}).")
+        return
+    if not found:
+        ui.note("Son bir yılda tamamlanmış formasyon bulunmadı.")
+        return
+    bist = is_bist_share(v.asset)
+    etki = fm.etkiler()["etki"] if bist else {}
+    last = found[-1]
+    age = int((v.price.index > last.tarih).sum())
+    when = "bugün" if age == 0 else f"{age} işlem günü önce"
+    ui.explainers([(last.ad, ex.pattern(last.kod, last.ad, etki.get(last.kod)))])
+    ui.finding(f"En son formasyon: {last.ad}, {fmt.day(last.tarih)} tarihinde tamamlandı ({when}). Teknik analiz "
+               f"ardından {'yükseliş' if fm.YON[last.kod] > 0 else 'düşüş'} bekler; aşağıdaki tablo bunun BIST'te "
+               "geçmişte ne kadar tuttuğunu gösterir.")
+    lo = v.price.index.get_loc(last.uc_tarihleri[0])
+    window = v.price.iloc[max(0, lo - 15): v.price.index.get_loc(last.tarih) + 1 + 10]
+    plot(charts.pattern_chart(window, last.uc_tarihleri, last.uc_fiyatlari, last.ad, fm.YON[last.kod] > 0,
+                              v.decimals), "pattern")
+    rows = []
+    for s in reversed(found[-8:]):
+        e = etki.get(s.kod, {}).get("1")
+        rows.append([fmt.day(s.tarih), s.ad, "yükseliş" if fm.YON[s.kod] > 0 else "düşüş",
+                     fmt.pct(e["fazla_bp"] / 100, 2, signed=True) if e else fmt.DASH,
+                     fmt.pct(e["isaret_uyumu"] * 100, 0) if e else fmt.DASH,
+                     ("anlamlı (küçük)" if e["p_holm"] < 0.05 else "anlamlı değil") if e else "ölçülmedi"])
+    ui.table(["Tamamlandığı gün", "Formasyon", "TA'nın beklediği", "BIST'te ertesi gün (piyasaya göre)",
+              "Beklenen yönde giden", "Sonuç"], rows,
+             caption=f"Son bir yılda {len(found)} formasyon; en yeni 8'i. Ölçüm: 77 BIST payı, 2005–2026, Holm düzeltmesi")
+    ui.note("Tespit: Lo, Mamaysky ve Wang (2000) kuralları; 38 günlük pencere, çekirdek düzeltme, formasyon son 3 "
+            "günde tamamlanmış olmalı, yalnız o güne kadarki fiyatlar. Ölçüm ve kurallar bağlı araştırmanın kilitli "
+            "9. adımından" + ("." if bist else "; ölçüm yalnız BIST paylarına aittir, bu varlık için etki bilinmiyor."))
 
 
 # ---------------------------------------------------------------- İstatistik

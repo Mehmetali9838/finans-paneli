@@ -117,9 +117,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/charts.py": {
-    "mtime": 1796727780.5742788,
-    "seen": 1796728058.1468782,
-    "ast_hash": "45fe3f8b8a5a2c78fcd37c8f85b92295",
+    "mtime": 1796812835.808137,
+    "seen": 1796813097.940325,
+    "ast_hash": "4b9ae9f9559250c0281f48cc3e36540b",
     "semantic_hash": ""
   },
   "tests/test_app.py": {
@@ -291,9 +291,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/views.py": {
-    "mtime": 1796770768.7749937,
-    "seen": 1796771093.8896875,
-    "ast_hash": "2be6000188d5d50136b51a01ee6d83bb",
+    "mtime": 1796812835.9793093,
+    "seen": 1796813097.940325,
+    "ast_hash": "77feb42e5e35217bc2bfd64d130bfa19",
     "semantic_hash": ""
   },
   "tests/test_layout.py": {
@@ -561,9 +561,9 @@
     "semantic_hash": ""
   },
   "src/finans_paneli/ui/explain.py": {
-    "mtime": 1796806148.8619077,
-    "seen": 1796806665.2935896,
-    "ast_hash": "4a84e7776b2ddc6b1dedfb11a015b511",
+    "mtime": 1796812848.678713,
+    "seen": 1796813097.940325,
+    "ast_hash": "534e83638210938913ca8691a8db9de2",
     "semantic_hash": ""
   },
   "tests/test_explain.py": {
@@ -696,6 +696,24 @@
     "mtime": 1796806149.0488265,
     "seen": 1796806665.2954264,
     "ast_hash": "9b14347233fef34e17c35fe5f36f153f",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/formasyon.py": {
+    "mtime": 1796812790.3660975,
+    "seen": 1796813097.940325,
+    "ast_hash": "297ac45798ca13a67fecb9309bf7c52c",
+    "semantic_hash": ""
+  },
+  "src/finans_paneli/model_data/formasyon_bist_etki.json": {
+    "mtime": 1796812766.9123945,
+    "seen": 1796813097.940325,
+    "ast_hash": "33714727ee2ce8a377b2523ca1a87b47",
+    "semantic_hash": ""
+  },
+  "tests/test_formasyon.py": {
+    "mtime": 1796812848.7193017,
+    "seen": 1796813097.940325,
+    "ast_hash": "ab67d5becc30873c87c0116220ce87a7",
     "semantic_hash": ""
   }
 }

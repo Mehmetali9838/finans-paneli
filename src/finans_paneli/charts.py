@@ -326,3 +326,18 @@ def contribution_chart(t: pd.DataFrame, names: dict[str, str]) -> go.Figure:
     fig.update_yaxes(autorange="reversed", showgrid=False)
     fig.update_xaxes(ticksuffix="%", zeroline=True, zerolinecolor=AXIS)
     return _layout(fig, 70 + 52 * len(labels), legend=True)
+
+
+def pattern_chart(price: pd.Series, dates: tuple, values: tuple, name: str, bullish: bool,
+                  decimals: int, height: int = 260) -> go.Figure:
+    """Formasyon: fiyat (formasyon çevresi) + kullanılan uç noktalar ve onları birleştiren çizgi."""
+    fig = go.Figure()
+    value = f"%{{y:,.{decimals}f}}"
+    fig.add_trace(go.Scatter(x=price.index, y=price, name="Fiyat", hovertemplate=value,
+                             line=dict(color=TEXT, width=1.5)))
+    color = SLOTS[2] if bullish else SLOTS[1]
+    fig.add_trace(go.Scatter(x=list(dates), y=list(values), name=name, mode="lines+markers",
+                             hovertemplate=value, line=dict(color=color, width=2),
+                             marker=dict(size=9, color=color, line=dict(color=SURFACE, width=2))))
+    fig.update_yaxes(side="right")
+    return _layout(fig, height, dates=True, legend=True, hover="x unified")

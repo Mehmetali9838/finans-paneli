@@ -359,3 +359,25 @@ def gbm_vol(gbm_annual: float, har_annual: float, name: str) -> str:
         f"geçmişini kullanan HAR %{fmt.num(har_annual, 1)} diyor ({fmt.num(diff, 1, signed=True)} puan fark).",
         "Kilitli sınamada (2023–2026, 387 pay) HAR'dan ortalama %4,4 daha isabetli çıktı, ama 2023'te HAR "
         "daha iyiydi. Yön söylemez; yalnız hareketin büyüklüğünü tahmin eder.")
+
+
+# ----------------------------------------------------------------- formasyonlar
+def pattern(kod: str, ad: str, etki: dict | None) -> str:
+    from ..formasyon import YON
+    beklenen = "yükseliş" if YON[kod] > 0 else "düşüş"
+    if not etki:
+        return info_html(ad, f"Teknik analizde ardından {beklenen} beklenen bir grafik şekli.",
+                         warn="Etkisi yalnız BIST paylarında ölçüldü; bu varlık için ölçüm yok.")
+    e1, e5 = etki["1"], etki["5"]
+    anlamli = e1["p_holm"] < 0.05 or e5["p_holm"] < 0.05
+    return info_html(
+        ad,
+        f"Teknik analizde ardından {beklenen} beklenen bir grafik şekli. Panel onu kurallarla (Lo, Mamaysky ve "
+        "Wang 2000) son 38 günün düzeltilmiş fiyat eğrisindeki tepe ve diplerden bulur.",
+        f"77 BIST payında 2005–2026'da {fmt.num(e1['n'], 0)} kez görüldü. Ertesi gün fiyat, o günkü piyasa "
+        f"ortalamasına göre ortalama {fmt.pct(e1['fazla_bp'] / 100, 2, True)} ayrıştı; beklenen yönde "
+        f"giden sinyal oranı %{fmt.num(e1['isaret_uyumu'] * 100, 0)}. 5 günde "
+        f"{fmt.pct(e5['fazla_bp'] / 100, 2, True)}.",
+        ("Çoklu test düzeltmesinden sonra anlamlı, ama etki çok küçük ve sinyallerin yarısından azında yön "
+         "tutuyor: işlem kararı için yeterli değil." if anlamli else
+         "Çoklu test düzeltmesinden sonra anlamlı değil: bu şekil BIST'te sonraki getiri hakkında bilgi taşımadı."))
