@@ -1,0 +1,55 @@
+{
+ "ad": "olasiliksal-v2",
+ "kilit": "Bu dosya, src/finans_paneli/olasiliksal_v2.py ve scripts/olasiliksal_v2.py, ABD verisi indirilmeden ve hiçbir aday sonucu hesaplanmadan ÖNCE commit'lenir. Adaylar, sabitler ve kabul kuralları sonuçlara göre değiştirilmez. Canlı BIST sınaması da aynı kilitle, belirtilen tarihten önce çalıştırılamaz.",
+ "soru": "v1'in EWMA-FHS bileşeni (a) GJR-GARCH oynaklığıyla, (b) daha hızlı EWMA ile ya da (c) Student-t kuyrukla değiştirilirse, özellikle çalkantılı dönemlerde aralıklar daha iyi ayarlı ve dağılım tahmini daha isabetli olur mu?",
+ "adaylar": {
+  "A": "GJR-GARCH(1,1)-t ölçeği (63 günde bir, en çok son 2500 getiriyle yeniden kestirim) + FHS kuyruk",
+  "B": "EWMA λ = 0,90 ölçeği + FHS kuyruk",
+  "C": "v1 EWMA ölçeği + Student-t kuyruk (21 günde bir, son 1250 bilinen standart artıkla kestirim)",
+  "ortak": "R (HExp-FHS, v1'in dondurulmuş katsayıları) ve C (son 1250 gözlemin koşulsuz kantilleri) aynen; üç bileşen eşit ağırlık"
+ },
+ "karsilastirma": "olasiliksal-v1 (kilitli, değiştirilmez)",
+ "ufuklar": [1, 5, 20],
+ "olcu": "19 kantilde ortalama pinball kaybı; beceri = 1 - kayıp(aday)/kayıp(v1), yüzde",
+ "rejim_esikleri": [0.6, 1.2],
+ "rejim_not": "durum = √(EWMA(0,94) r² / uzun dönem r²), v1 ile aynı",
+ "cikarim": {
+  "yontem": "dairesel tarih bloklu bootstrap (tüm varlıklar aynı tarih bloklarıyla)",
+  "blok_gun": 40,
+  "tekrar": 2000,
+  "tohum": 20261212,
+  "anlamlilik": 0.05,
+  "hipotez_sayisi": 9,
+  "duzeltme": "Bonferroni (3 aday × 3 ufuk)"
+ },
+ "kabul": {
+  "beceri": "Bonferroni güven aralığının alt sınırı > 0",
+  "kapsam90_havuz": [87, 93],
+  "rejim_sapma_en_fazla": 5,
+  "calkantili": "çalkantılı dönemde |%90 kapsam - 90| v1'inkinden büyük olmamalı",
+  "karar": "Bir aday bir ufukta dört koşulun hepsini sağlarsa kabul. Aynı ufukta birden çok aday kabul edilirse en yüksek beceri noktası seçilir."
+ },
+ "sinamalar": {
+  "abd": {
+   "evren": ["ABBV", "ABT", "ACN", "ADBE", "AIG", "AMD", "AMGN", "AMT", "AVGO", "AXP", "BA", "BAC", "BK", "BKNG", "BLK", "BMY", "BRK-B", "C", "CAT", "CHTR", "CL", "CMCSA", "COF", "COP", "COST", "CRM", "CSCO", "CVS", "CVX", "DE", "DHR", "DIS", "DUK", "EMR", "EXC", "FDX", "GD", "GE", "GILD", "GM", "GS", "HD", "HON", "IBM", "INTC", "INTU", "ISRG", "JNJ", "JPM", "KO", "LIN", "LLY", "LMT", "LOW", "MA", "MCD", "MDLZ", "MDT", "MET", "META", "MMM", "MO", "MRK", "MS", "NEE", "NFLX", "NKE", "ORCL", "PEP", "PFE", "PG", "PM", "PYPL", "QCOM", "RTX", "SBUX", "SCHW", "SO", "SPG", "T", "TGT", "TMO", "TMUS", "TSLA", "TXN", "UNH", "UNP", "UPS", "USB", "V", "VZ", "WFC", "WMT", "XOM"],
+   "evren_not": "S&P 100 benzeri büyük ABD payları; olasılıksal v1'in geliştirme (AAPL) ve doğrulama (MSFT, NVDA, AMZN, GOOGL, F) varlıkları çıkarıldı. Bugünkü liste: hayatta kalma yanlılığı.",
+   "kaynak": "Yahoo (panelin YahooProvider'ı), düzeltilmiş kapanış, 2010 sonrası",
+   "puanlama": {"baslangic": "2023-01-01", "bitis": "2026-11-30"},
+   "en_az_tahmin": 250,
+   "panel": "ABD sınaması tek başına paneli değiştirmez (panelin ana kullanımı BIST)."
+  },
+  "canli_bist": {
+   "evren": "config/genc_pay_evren.json payları (İş Yatırım), en az 1250 gözlem geçmişli",
+   "puanlama": {"baslangic": "2026-12-10"},
+   "en_erken_calistirma": "2027-09-30",
+   "en_az_tahmin": 120,
+   "panel": "Bir aday bir ufukta ABD'de VE canlı BIST'te kabul edilirse panel o ufukta BIST paylarında v2'yi kullanır (ACI kalibrasyonu yeniden sınanmadan v2 üstüne uygulanmaz). Aksi halde v1 kalır."
+  }
+ },
+ "bilinen_sinirlar": [
+  "ABD payları BIST'ten farklı dinamiklere sahiptir; ABD sonucu BIST için yalnız ön kanıttır.",
+  "2023-2026 dönemi kör değildir: piyasa geneli biliniyor; bu ABD paylarında hiçbir model sonucu görülmedi.",
+  "Canlı BIST sınaması ~9 aylık veriyle sınırlıdır; çalkantılı dönem az olabilir.",
+  "Paylar birbiriyle ilişkilidir; çıkarım tarih bloklarıyla yapılır."
+ ]
+}
