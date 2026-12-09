@@ -1,0 +1,57 @@
+{
+ "ad": "oynaklik-gbm-v1",
+ "kilit": "Bu dosya, src/finans_paneli/oynaklik_gbm.py ve scripts/oynaklik.py, model eğitilmeden ve sınama sonuçları hesaplanmadan ÖNCE commit'lenir. Hiperparametreler (oynaklik_gbm.PARAMS) önceden sabittir; arama yapılmaz, sonuca göre değiştirilmez.",
+ "soru": "Tüm BIST paylarının geçmişinden birlikte öğrenen gradient boosting, önümüzdeki 20 işlem gününün oynaklığını paneldeki pay başına HAR'dan daha iyi tahmin eder mi?",
+ "hedef": "y_t = log √((1/20) Σ_{k=1..20} r²_{t+k}); değerlendirme varyans ölçeğinde: RV = exp(2y), σ̂² = exp(2ŷ)·κ",
+ "olcu": "QLIKE (Patton 2011): RV/σ̂² - log(RV/σ̂²) - 1; beceri = 1 - ΣQLIKE(model)/ΣQLIKE(karşılaştırma), yüzde",
+ "modeller": {
+  "gbm": "sklearn HistGradientBoostingRegressor, oynaklik_gbm.PARAMS, girdiler oynaklik_gbm.FEATURES (pay + BIST 100 + yaş + hacim), tüm evren paylarıyla tek model",
+  "har": "KARŞILAŞTIRMA (panelin bugünkü yöntemi): pay başına log-HAR (5, 20, 60 gün), genişleyen pencere, 63 işlem gününde bir yeniden kestirim, yalnız hedefi bilinen satırlar; κ kendi eğitim artıklarından",
+  "havuz_har": "İKİNCİL KARŞILAŞTIRMA: aynı üç HAR girdisiyle tüm paylarda tek doğrusal model (kazancın havuzlamadan mı doğrusal olmayanlıktan mı geldiğini ayırmak için)"
+ },
+ "egitim": {
+  "evren": "config/genc_pay_evren.json payları (v1 varlıkları dahil: eğitim dönemi 2022 öncesi)",
+  "model_koken_bitis": "2021-11-30",
+  "kappa_koken_bitis": "2022-11-30",
+  "kappa": "κ = ort(exp(2 e)), modelin görmediği 2021-12 – 2022-11 kökenlerinin artıklarıyla",
+  "seyreltme": 5,
+  "not": "ardışık kökenlerin hedefleri üst üste bindiğinden her 5. köken"
+ },
+ "har": {"yeniden_kestirim_gun": 63},
+ "puanlama": {
+  "baslangic": "2023-01-01",
+  "bitis": "2026-10-31",
+  "paylar": "olasılıksal v1'de kullanılmamış evren payları; 2018 sonrası |günlük log getiri| > 0,5 olanlar ana sonuçtan dışlanır, duyarlılıkta dahil edilir"
+ },
+ "dislama": {
+  "en_kucuk_rv": 1e-06,
+  "en_kucuk_rv_not": "günlük oynaklığı %0,1'in altında kalan (fiyatı donmuş) dönemler: QLIKE tanımsıza yaklaşır",
+  "en_az_tahmin": 250
+ },
+ "cikarim": {
+  "yontem": "dairesel tarih bloklu bootstrap (tüm paylar aynı tarih bloklarıyla)",
+  "blok_gun": 40,
+  "tekrar": 2000,
+  "tohum": 20261210,
+  "anlamlilik": 0.05,
+  "hipotez_sayisi": 2,
+  "duzeltme": "Bonferroni"
+ },
+ "hipotezler": {
+  "H1": "GBM'nin pay başına HAR'a göre QLIKE becerisi > 0",
+  "H2": "GBM'nin havuz HAR'a göre QLIKE becerisi > 0 (bilgi amaçlı; kabulde kullanılmaz)"
+ },
+ "kabul": {
+  "H1": "Bonferroni güven aralığının alt sınırı > 0",
+  "ort_rv_bolu_var": [0.8, 1.25],
+  "karar": "İki koşul da sağlanırsa kabul."
+ },
+ "ikincil_raporlar": ["log ölçekte MSE", "yıllara göre beceri", "sakin/normal/çalkantılı döneme göre beceri", "HAR'dan iyi olan pay oranı", "sıçramalı paylar dahil beceri", "girdi önemi (permütasyon)"],
+ "kabulde_panel": "Kabul edilirse Risk sekmesinde Borsa İstanbul paylarının 'beklenen oynaklık' değeri bu modelden gelir; HAR değeri karşılaştırma olarak yanında kalır. Endeks, döviz, emtia ve yabancı paylarda HAR sürer. Ret: panel değişmez.",
+ "bilinen_sinirlar": [
+  "Evren bugün işlem gören paylardır: hayatta kalma yanlılığı.",
+  "Sınama dönemi 2023-2026: bu dönemin piyasa geneli oynaklığı önceki çalışmalardan biliniyor; ancak bu payların HAR/GBM sonuçları görülmedi.",
+  "Piyasa girdisi Yahoo BIST 100 serisidir; tarih eşleşmesi gün bazında yapılır.",
+  "Paylar birbiriyle ilişkilidir; çıkarım tarih bloklarıyla yapılır."
+ ]
+}
