@@ -1,0 +1,12 @@
+{
+ "ad": "aci-v1",
+ "kilit_commit": "22d1beca3e5b102d1cdfed5360e6328e64043c3a",
+ "rapor": "dogrulama_aci-v1__20261209-113633.json",
+ "kabul": {
+  "1": true,
+  "5": true,
+  "20": false
+ },
+ "gamma": 0.05,
+ "alfa": 0.1
+}
