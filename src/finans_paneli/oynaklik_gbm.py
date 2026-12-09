@@ -5,7 +5,8 @@ Hedef (paneldeki HAR ile aynı): y_t = log √( (1/20) Σ_{k=1..20} r²_{t+k} ).
 σ̂²_t = exp(2 ŷ_t) · κ; κ = ort(exp(2 e)) eğitim artıklarından (log ölçekten varyansa yanlılık düzeltmesi).
 
 Girdiler t anında bilinir (t dahil, sonrası yok):
-* payın gerçekleşen oynaklığı: log_rv 1, 5, 20, 60, 250 gün; gün içi aralık (Garman-Klass) 5 ve 20 gün
+* payın gerçekleşen oynaklığı: log_rv 1, 5, 20, 60, 250 gün; gün içi aralık (Parkinson: yalnız en yüksek ve
+  en düşük; İş Yatırım verisinde açılış yok) 5 ve 20 gün
 * geçmiş getiriler 5, 20, 60 gün (düşüşte oynaklığın artması: kaldıraç etkisi)
 * hacim: son 5 günün son 60 güne oranı (log)
 * yaş: o güne kadarki gözlem sayısı (log)
@@ -23,7 +24,7 @@ from .risk import log_rv
 
 AD = "oynaklik-gbm-v1"
 H = 20
-FEATURES = ["lv1", "lv5", "lv20", "lv60", "lv250", "gk5", "gk20", "ret5", "ret20", "ret60", "hacim",
+FEATURES = ["lv1", "lv5", "lv20", "lv60", "lv250", "pk5", "pk20", "ret5", "ret20", "ret60", "hacim",
             "yas", "m_lv5", "m_lv20", "m_lv60", "m_ret20", "goreli20"]
 PARAMS = dict(loss="squared_error", learning_rate=0.05, max_iter=400, max_leaf_nodes=31, min_samples_leaf=500,
               l2_regularization=1.0, early_stopping=False, random_state=20261209)
@@ -46,12 +47,12 @@ def features(df: pd.DataFrame, market: pd.DataFrame) -> pd.DataFrame:
     """``cleaning.clean_prices`` çıktısı → girdiler + hedef ``y`` (son 20 satırda NaN)."""
     df = _naive(df)
     r = np.log(df["price"]).diff()
-    o, h, lo, c = (df[k].where(df[k] > 0) for k in ("open", "high", "low", "close"))
-    gk = (0.5 * np.log(h / lo) ** 2 - (2 * np.log(2) - 1) * np.log(c / o) ** 2).clip(lower=0)
-    gk = gk.where((h > lo) & np.isfinite(gk))
+    h, lo = (df[k].where(df[k] > 0) for k in ("high", "low"))
+    pk = np.log(h / lo) ** 2 / (4 * np.log(2))           # Parkinson (1980) günlük varyans
+    pk = pk.where((h > lo) & np.isfinite(pk))
     f = pd.DataFrame({f"lv{d}": log_rv(r, d) for d in (1, 5, 20, 60, 250)}, index=df.index)
     for d in (5, 20):
-        f[f"gk{d}"] = 0.5 * np.log(gk.rolling(d, min_periods=max(2, d // 2)).mean() + 1e-12)
+        f[f"pk{d}"] = 0.5 * np.log(pk.rolling(d, min_periods=max(2, d // 2)).mean() + 1e-12)
     for d in (5, 20, 60):
         f[f"ret{d}"] = r.rolling(d).sum()
     if "volume" in df and df["volume"].notna().any():

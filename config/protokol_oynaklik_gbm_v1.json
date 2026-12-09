@@ -17,7 +17,9 @@
   "seyreltme": 5,
   "not": "ardışık kökenlerin hedefleri üst üste bindiğinden her 5. köken"
  },
- "har": {"yeniden_kestirim_gun": 63},
+ "har": {
+  "yeniden_kestirim_gun": 63
+ },
  "puanlama": {
   "baslangic": "2023-01-01",
   "bitis": "2026-10-31",
@@ -43,15 +45,28 @@
  },
  "kabul": {
   "H1": "Bonferroni güven aralığının alt sınırı > 0",
-  "ort_rv_bolu_var": [0.8, 1.25],
+  "ort_rv_bolu_var": [
+   0.8,
+   1.25
+  ],
   "karar": "İki koşul da sağlanırsa kabul."
  },
- "ikincil_raporlar": ["log ölçekte MSE", "yıllara göre beceri", "sakin/normal/çalkantılı döneme göre beceri", "HAR'dan iyi olan pay oranı", "sıçramalı paylar dahil beceri", "girdi önemi (permütasyon)"],
+ "ikincil_raporlar": [
+  "log ölçekte MSE",
+  "yıllara göre beceri",
+  "sakin/normal/çalkantılı döneme göre beceri",
+  "HAR'dan iyi olan pay oranı",
+  "sıçramalı paylar dahil beceri",
+  "girdi önemi (permütasyon)"
+ ],
  "kabulde_panel": "Kabul edilirse Risk sekmesinde Borsa İstanbul paylarının 'beklenen oynaklık' değeri bu modelden gelir; HAR değeri karşılaştırma olarak yanında kalır. Endeks, döviz, emtia ve yabancı paylarda HAR sürer. Ret: panel değişmez.",
  "bilinen_sinirlar": [
   "Evren bugün işlem gören paylardır: hayatta kalma yanlılığı.",
   "Sınama dönemi 2023-2026: bu dönemin piyasa geneli oynaklığı önceki çalışmalardan biliniyor; ancak bu payların HAR/GBM sonuçları görülmedi.",
   "Piyasa girdisi Yahoo BIST 100 serisidir; tarih eşleşmesi gün bazında yapılır.",
   "Paylar birbiriyle ilişkilidir; çıkarım tarih bloklarıyla yapılır."
+ ],
+ "duzeltmeler": [
+  "2026-12-09: ilk çalıştırma model eğitiminde hata verdi (hiçbir sonuç hesaplanmadan): İş Yatırım verisinde açılış fiyatı yok, Garman-Klass girdileri tamamen boştu. Girdi, yalnız en yüksek/en düşük kullanan Parkinson ölçüsüyle değiştirildi (gk5/gk20 → pk5/pk20). Başka değişiklik yok."
  ]
 }
